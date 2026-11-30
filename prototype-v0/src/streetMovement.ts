@@ -1,7 +1,7 @@
 /** A provider label is evidence about movement, not proof of bicycle access.
  * In particular OSRM's `pushing bike` can hide a ferry (retained Bosco case).
  * Keep it distinct from checked pushing inferred from mapped land-way tags. */
-export type StreetMovement = "cycling" | "walking" | "unverified-pushing" | "ferry" | "vehicle" | "unknown";
+type StreetMovement = "cycling" | "walking" | "unverified-pushing" | "ferry" | "vehicle" | "unknown";
 export type StreetStepEvidence = {
   index: number;
   providerMode: string | null;

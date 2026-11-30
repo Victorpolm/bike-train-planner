@@ -4,7 +4,7 @@
   "part": 1,
   "recorded_date": "2026-11-30",
   "status": "application-import-complete-draft-validation-pending",
-  "scope": "Frozen application import, limited install/build checks, GitHub-only preservation, and durable handoff. No merge or Site deployment. Includes the bounded formatting-only follow-up; comprehensive validation remains pending.",
+  "scope": "Frozen application import, limited install/build checks, GitHub-only preservation, and durable handoff. No merge or Site deployment. Includes the bounded formatting and unused-export follow-ups; comprehensive validation remains pending.",
   "source": {
     "project_id": "appgprj_6a9bdfc1819481918c7085729f869ca9",
     "site_version": 118,
@@ -31,7 +31,7 @@
   },
   "summary": {
     "source_application_files": 508,
-    "byte_identical_to_source": 503,
+    "byte_identical_to_source": 499,
     "intentional_source_merges": 3,
     "additional_preservation_regressions": 1,
     "total_application_files": 511,
@@ -41,7 +41,8 @@
     "source_files_deferred": 731,
     "preserved_repository_files": 175,
     "preservation_artifacts": 19,
-    "intentional_source_formatting": 2
+    "intentional_source_formatting": 2,
+    "intentional_source_export_cleanup": 4
   },
   "file_mappings": [
     {
@@ -5516,13 +5517,14 @@
       "source_mode": "100644",
       "source_size_bytes": 11666,
       "destination_path": "prototype-v0/src/passengerTickets.ts",
-      "destination_sha256": "38f8febd798d2021b50ead52308a992ba7d119418133b8574915fb9a42978960",
-      "destination_blob_sha1": "6766a68a96020bf67b06426a3d3c4dc22db64616",
+      "destination_sha256": "045e4143a3a9f556964a4f4d9d81878626b8ac7dd555d85c2e9fcceafcd23dd2",
+      "destination_blob_sha1": "859c36118c6e46c47aa3245cab4a3060ceaf4f92",
       "destination_mode": "100644",
-      "size_bytes": 11666,
+      "size_bytes": 11659,
       "base_blob_sha1": null,
       "change_from_base": "added",
-      "disposition": "exact-source"
+      "disposition": "unused-export-cleanup",
+      "reason": "Make the rate table module-local; fixedPassengerDayPasses is its only consumer. All prices and fare logic remain unchanged."
     },
     {
       "source_path": "src/places.test.ts",
@@ -6176,13 +6178,14 @@
       "source_mode": "100644",
       "source_size_bytes": 4472,
       "destination_path": "prototype-v0/src/routingRevision.ts",
-      "destination_sha256": "1073e50242df064bc47ff8f99353a0d06d1b79621b5eb8d59278a8bd07dc6e4f",
-      "destination_blob_sha1": "d552be440ca840b2563f2feca737c86a7d28988a",
+      "destination_sha256": "7937cdb982042ba40191c22cac422936a3dcbf5c481bdcc9c4feef02bb2e1952",
+      "destination_blob_sha1": "9c72da3f9496eeb9a80faceb22df0e5494b3e6e2",
       "destination_mode": "100644",
-      "size_bytes": 4472,
+      "size_bytes": 4465,
       "base_blob_sha1": null,
       "change_from_base": "added",
-      "disposition": "exact-source"
+      "disposition": "unused-export-cleanup",
+      "reason": "Make the helper module-local; RoutingRevisions.key is its only consumer. The function body and cache evidence validity logic remain unchanged."
     },
     {
       "source_path": "src/savedJourneys.ts",
@@ -6656,13 +6659,14 @@
       "source_mode": "100644",
       "source_size_bytes": 2926,
       "destination_path": "prototype-v0/src/streetMovement.ts",
-      "destination_sha256": "bc61f302cb57e96a6ccab47806825c7b77468e74436dfe53388f8bb7dc3ff29a",
-      "destination_blob_sha1": "471d58a7f84d04fbfd07b30e13c361dc81974d0a",
+      "destination_sha256": "70e2a3cd19e1a87850b63f172bbdcfe92f6fb68e9130cf63408402e984b5f89d",
+      "destination_blob_sha1": "e0013ee63a4f0d92b5b47a01664413c6a706c25e",
       "destination_mode": "100644",
-      "size_bytes": 2926,
+      "size_bytes": 2919,
       "base_blob_sha1": null,
       "change_from_base": "added",
-      "disposition": "exact-source"
+      "disposition": "unused-export-cleanup",
+      "reason": "Make the union type module-local; it remains used by StreetStepEvidence and inspectStreetSteps. The exported structural evidence type and runtime behavior remain unchanged."
     },
     {
       "source_path": "src/streetRouting.ts",
@@ -6761,13 +6765,14 @@
       "source_mode": "100644",
       "source_size_bytes": 5071,
       "destination_path": "prototype-v0/src/ticinoBicycleRules.ts",
-      "destination_sha256": "c27ac07a69b0ed8b08cd6105b62ecdae9d9a73d8f59b2360dc158328f0c7e098",
-      "destination_blob_sha1": "e9fdf386b9d8bc076627eb790e31d6bf189fd674",
+      "destination_sha256": "825ec32db8e2be2314535fa2ac5491e718593616f3c42cd7f8ed47341a550398",
+      "destination_blob_sha1": "2bee1a4a9234cfd1453c0a8d2ba918622e444b88",
       "destination_mode": "100644",
-      "size_bytes": 5071,
+      "size_bytes": 4853,
       "base_blob_sha1": null,
       "change_from_base": "added",
-      "disposition": "exact-source"
+      "disposition": "unused-export-cleanup",
+      "reason": "Remove the two unused aliases and their orphaned comment. Actual FLP/FART validity logic already reads OPERATIONAL_RULE_REVIEWS and operationalRuleCurrent directly; dates and rules remain unchanged."
     },
     {
       "source_path": "src/timetable.ts",
@@ -16307,7 +16312,7 @@
     ],
     "integrity": {
       "frozen_source_files_accounted_for": 1239,
-      "source_application_exact": 503,
+      "source_application_exact": 499,
       "source_application_merged": 3,
       "all_base_root_files_preserved": true,
       "unintended_deletions": 0,
@@ -16315,7 +16320,8 @@
       "tree_sha": "26ffc9db21676eea913d5b9d2c4c4fa655b04a15",
       "whitespace": "Active import and preservation snapshots pass git diff --check; the exact archived .patch retains standard blank context-line spaces.",
       "source_application_formatted": 2,
-      "tree_check_scope": "tree_sha and github_application_tree_matches_staged_tree retain the historical Part 1 import verification; source-relationship counts include the formatting-only follow-up."
+      "tree_check_scope": "tree_sha and github_application_tree_matches_staged_tree retain the historical Part 1 import verification; source-relationship counts include the formatting and unused-export follow-ups.",
+      "source_application_export_cleanup": 4
     },
     "credential_literal_scan": {
       "status": "passed",
@@ -16336,7 +16342,6 @@
       "full JavaScript suite",
       "full Python suite",
       "all presentation checks",
-      "Knip",
       "live provider validation",
       "browser or phone acceptance",
       "dependency vulnerability audit"
@@ -16360,9 +16365,9 @@
   },
   "remaining_tasks": {
     "part2": [
-      "Read HANDOFF, verify this manifest, and refresh the existing branch/PR and main; the bounded follow-up refreshed head 0a19988 and the unchanged base.",
-      "The two formatting failures are corrected and the full formatting gate passes locally; inspect the new PR CI run for the enclosing commit and scope only its next demonstrated failure before further changes.",
-      "Run full JS/Python tests, Knip, presentation checks (including empty-results), and build; diagnose demonstrated failures",
+      "Read HANDOFF, verify this manifest, and refresh the existing branch/PR and main; the Knip follow-up started at 650adf5 with the unchanged recorded base.",
+      "The two formatting failures and five Knip findings are resolved locally. Inspect the new PR CI run for the enclosing commit and scope the next task to its first demonstrated failing category.",
+      "Complete full JS/Python tests, presentation checks (including empty-results), and build in later bounded work; retain passing format/Knip gates and diagnose demonstrated failures only.",
       "Review the three preservation merges and archived GitHub regression coverage without restoring superseded controls",
       "Verify frozen Zurich-Laax cases and affected bicycle-custody, routing, acquisition, reservation, time-budget and cancellation behavior",
       "Review runtime-index validity, fixture coverage and CI completeness; preserve existing trigger decisions",
@@ -16442,8 +16447,112 @@
     },
     "post_push_ci": {
       "workflow": "Test and build",
-      "status": "Pending the automatic PR run for the enclosing commit; observe its result after the single push.",
-      "stop_condition": "Report the run result and next failure, then stop before fixing another failure category. Do not rerun the workflow."
+      "status": "completed",
+      "stop_condition": "Report the run result and next failure, then stop before fixing another failure category. Do not rerun the workflow.",
+      "status_at_commit_time": "Pending the automatic PR run for the enclosing commit; observe its result after the single push.",
+      "commit_sha": "650adf5711ec7c1e41b1c92540bbce447f176171",
+      "run_id": 46449182375,
+      "run_url": "https://github.com/Victorpolm/bike-train-planner/actions/runs/46449182375",
+      "job_id": 141954686015,
+      "conclusion": "failure",
+      "passed_steps": [
+        "npm ci",
+        "npm run format:check"
+      ],
+      "failed_step": "npm run check:unused",
+      "findings": [
+        "PASSENGER_DAY_PASS_RATES",
+        "routingEvidenceClock",
+        "StreetMovement",
+        "TICINO_REVIEW_FROM",
+        "TICINO_REVIEW_THROUGH"
+      ],
+      "later_checks": "JavaScript/Python tests, presentation checks and build were skipped.",
+      "observation": "Refreshed during the bounded unused-export follow-up; original local formatting and Part 1 evidence remain historical."
+    }
+  },
+  "knip_follow_up": {
+    "recorded_date": "2026-11-30",
+    "scope": "Resolve only the five reported unused exports/types, record four source-file deviations, and observe one new automatic PR CI run after one push.",
+    "starting_head_sha": "650adf5711ec7c1e41b1c92540bbce447f176171",
+    "observed_main_sha": "07926e5e0f244893545f4aaa144cd4056e309eed",
+    "starting_ci_run_id": 46449182375,
+    "export_intent_review": "Searched application, tests, server, scripts, repository documentation and Git history. No named external consumer or documented public API contract was found; package.json marks the application private. Existing internal consumers were preserved.",
+    "decisions": [
+      {
+        "destination_path": "prototype-v0/src/passengerTickets.ts",
+        "symbols": [
+          "PASSENGER_DAY_PASS_RATES"
+        ],
+        "decision": "Make the rate table module-local; fixedPassengerDayPasses is its only consumer. All prices and fare logic remain unchanged."
+      },
+      {
+        "destination_path": "prototype-v0/src/routingRevision.ts",
+        "symbols": [
+          "routingEvidenceClock"
+        ],
+        "decision": "Make the helper module-local; RoutingRevisions.key is its only consumer. The function body and cache evidence validity logic remain unchanged."
+      },
+      {
+        "destination_path": "prototype-v0/src/streetMovement.ts",
+        "symbols": [
+          "StreetMovement"
+        ],
+        "decision": "Make the union type module-local; it remains used by StreetStepEvidence and inspectStreetSteps. The exported structural evidence type and runtime behavior remain unchanged."
+      },
+      {
+        "destination_path": "prototype-v0/src/ticinoBicycleRules.ts",
+        "symbols": [
+          "TICINO_REVIEW_FROM",
+          "TICINO_REVIEW_THROUGH"
+        ],
+        "decision": "Remove the two unused aliases and their orphaned comment. Actual FLP/FART validity logic already reads OPERATIONAL_RULE_REVIEWS and operationalRuleCurrent directly; dates and rules remain unchanged."
+      }
+    ],
+    "source_provenance": "All original source_* fields, base hashes and source/base/import commit/tree references remain unchanged, as do prior preservation merges and formatting deviations. No Knip configuration or suppression changes.",
+    "installation": {
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "directory": "prototype-v0",
+      "exit_code": 0,
+      "packages_added": 104,
+      "cache": "explicit scratch cache; not committed"
+    },
+    "verification": {
+      "knip": {
+        "command": "npm run check:unused",
+        "directory": "prototype-v0",
+        "version": "6.39.0",
+        "exit_code": 0
+      },
+      "formatting": {
+        "command": "npm run format:check",
+        "directory": "prototype-v0",
+        "exit_code": 0
+      },
+      "focused_regressions": {
+        "command": "node --test --test-reporter=spec src/passengerTickets.test.ts src/routingRevision.test.ts src/ticinoBicycleRules.test.ts src/streetMovement.test.ts",
+        "directory": "prototype-v0",
+        "passed": 28,
+        "failed": 0,
+        "exit_code": 0
+      },
+      "manifest": {
+        "command": "python3 docs/migrations/site-v118/verify_manifest.py",
+        "exit_code": 0,
+        "files": 703,
+        "application_files": 511
+      },
+      "diff_check": {
+        "command": "git diff --check",
+        "exit_code": 0
+      },
+      "inventory_metadata": "Destination SHA-256, Git blob SHA-1 and byte sizes recalculated for exactly four mappings; unchanged mappings and frozen provenance checked against the starting head.",
+      "limits": "No new local full-suite, Python, presentation, production-build, live-provider or browser acceptance result; no additional failure category fixed."
+    },
+    "post_push_ci": {
+      "workflow": "Test and build",
+      "status": "Pending the automatic PR run for the enclosing commit; observe after the single push.",
+      "stop_condition": "Report the run URL, conclusion and next failing category, then stop without fixing another category or rerunning CI."
     }
   }
 }

@@ -39,7 +39,7 @@ The repository is the durable source of truth. Read root `AGENTS.md`, `README.md
 | Existing GitHub application README | Retained at `prototype-v0/README.md` |
 | Site project prose and benchmark material | Excluded from the application import; inventoried for later review |
 
-The final application contains **511 files**. It includes **508 source application files**: **503 exact copies**, **3 explicitly merged files**, and **2 formatting-only differences** after the bounded follow-up below. The remaining three files are the retained GitHub README, the retained GitHub-only routing regression file, and one new focused preservation regression file.
+The final application contains **511 files**. It includes **508 source application files**: **499 exact copies**, **3 explicitly merged files**, **2 formatting-only differences**, and **4 unused-export cleanup differences** after the bounded follow-ups below. The remaining three files are the retained GitHub README, the retained GitHub-only routing regression file, and one new focused preservation regression file.
 
 Relative to the fresh GitHub base, application changes comprise **123 added files, 153 modified files, and no deletions**. Existing destination-only files were reviewed and retained. Installation directories, caches, credentials, and build output are not application deliverables.
 
@@ -94,11 +94,30 @@ Existing GitHub CI configuration is unchanged and runs automatically for applica
 
 **Refreshed intake:** PR #3 remains a draft on `sync/site-v118`, with starting head `0a19988e5c461e2252b389c9f1478bd654fb3798`. Fresh `main` remains the recorded base `07926e5e0f244893545f4aaa144cd4056e309eed`. [Head CI run 46444611315](https://github.com/Victorpolm/bike-train-planner/actions/runs/46444611315) failed at `npm run format:check` for exactly these two files; later gates were skipped. The pre-edit manifest verified all 703 inventoried files and 511 application files.
 
-**Intentional differences:** Locked Prettier `3.9.9`, using the existing configuration, wraps the price-label conditional in `prototype-v0/src/JourneyPrice.tsx` and reflows the quota-storage paragraph in `prototype-v0/src/PrivacyNotice.tsx`. Expressions and rendered wording are unchanged. Their manifest dispositions are now `formatted-source`; destination SHA-256, Git blob SHA-1 and byte sizes are updated programmatically. All frozen-source hashes, source sizes/modes, base hashes, original import references, and the three existing preservation merges remain unchanged. The current source relationship is 503 exact copies + 3 preservation merges + 2 formatting-only differences.
+**Intentional differences:** Locked Prettier `3.9.9`, using the existing configuration, wraps the price-label conditional in `prototype-v0/src/JourneyPrice.tsx` and reflows the quota-storage paragraph in `prototype-v0/src/PrivacyNotice.tsx`. Expressions and rendered wording are unchanged. Their manifest dispositions are now `formatted-source`; destination SHA-256, Git blob SHA-1 and byte sizes are updated programmatically. All frozen-source hashes, source sizes/modes, base hashes, original import references, and the three existing preservation merges remain unchanged. At completion of the formatting follow-up, the source relationship was 503 exact copies + 3 preservation merges + 2 formatting-only differences.
 
 **Local verification:** `npm ci --ignore-scripts --no-audit --no-fund` installed 104 packages into the checkout using a scratch cache; lifecycle scripts were not run. `npm run format:check` passes for all application TSX files. TypeScript `5.9.3` transpilation followed by structural comparison of the emitted JavaScript ASTs matches the starting head for both changed files, including JSX-derived text. The updated manifest verifier passes all 703 inventoried files / 511 application files, and `git diff --check` passes. No additional local full-suite, Knip, presentation, production-build, live-provider or browser acceptance result is claimed by this follow-up.
 
-**CI handoff:** The enclosing commit will be pushed once to this existing branch/PR. Its automatic `Test and build` PR run is pending at commit time. Observe that one new run, report its URL, conclusion and next failing gate, and stop before fixing another failure category. Do not rerun CI or make a second documentation push solely to record its result. The original Part 1 CI/build evidence above remains historical; it is not a result for the follow-up commit.
+**Observed CI result:** The formatting follow-up was pushed as `650adf5711ec7c1e41b1c92540bbce447f176171`. [Automatic PR run 46449182375](https://github.com/Victorpolm/bike-train-planner/actions/runs/46449182375), refreshed during the next bounded task, passed installation and formatting, then failed at `npm run check:unused` with four unused exports and one unused exported type. JavaScript/Python tests, presentation checks and build were skipped. The original commit recorded this run as pending; this later observation completes that record without rewriting its local verification evidence.
+
+## 30 November 2026 — bounded Knip follow-up
+
+**Scope and intake:** Resolve only the five findings from PR run 46449182375 on starting head `650adf5711ec7c1e41b1c92540bbce447f176171`. The branch/PR remain `sync/site-v118` / draft #3, and fresh `main` still matches `07926e5e0f244893545f4aaa144cd4056e309eed`.
+
+**Export-intent review and decisions:** Repository-wide symbol and module-consumer searches, tests, documentation and Git history showed no named external consumer or documented public API contract for these exports; the application package is private.
+
+| File under `prototype-v0/src/` | Bounded correction and preserved behavior |
+| --- | --- |
+| `passengerTickets.ts` | Make `PASSENGER_DAY_PASS_RATES` module-local; retain its data and internal fare-calculation use. |
+| `routingRevision.ts` | Make `routingEvidenceClock` module-local; retain its body and use by `RoutingRevisions.key`. |
+| `streetMovement.ts` | Make `StreetMovement` a local type; retain the union, runtime logic and exported `StreetStepEvidence` structure. |
+| `ticinoBicycleRules.ts` | Remove unused `TICINO_REVIEW_FROM` / `TICINO_REVIEW_THROUGH` aliases and their orphaned comment. Actual FLP/FART validity still reads the shared review registry and `operationalRuleCurrent` directly. |
+
+No suppression or Knip configuration change is needed. All four files remain classified as added relative to the original GitHub base. Their new `unused-export-cleanup` dispositions, reasons, destination SHA-256/blob hashes and byte sizes are recorded programmatically. Frozen source/base/import references, source hashes, existing preservation merges and the two prior formatting deviations remain unchanged. Current source relationships are 499 exact + 3 merged + 2 formatted + 4 export-cleanup files, totaling 508 source application files / 511 application files.
+
+**Verification:** Locked dependency installation (`npm ci --ignore-scripts --no-audit --no-fund`, scratch cache) passed. Knip `6.39.0` (`npm run check:unused`) and `npm run format:check` pass. The four existing `passengerTickets`, `routingRevision`, `ticinoBicycleRules` and `streetMovement` test files pass all 28 tests. The updated manifest verifies all 703 inventoried files / 511 application files; `git diff --check` passes. No new local full-suite, Python, presentation, production-build or live/browser acceptance result is claimed.
+
+**CI handoff:** Push the enclosing commit once to the existing branch/PR and observe its automatic `Test and build` PR run. The run is pending at commit time. Report its URL, conclusion and next failing category, then stop before fixing another category. Do not rerun CI or make another documentation push solely to record its result.
 
 ## Resume from GitHub
 
@@ -132,7 +151,7 @@ If source reacquisition is needed, request source repository access for the exac
 
 ## Part 2 — comprehensive validation and preservation review
 
-1. Refresh GitHub branch/PR and CI state, verify the committed manifest, and inspect any changes to `main` since the recorded base. The bounded follow-up above resolves the two formatting failures and records their intentional source differences. Inspect the new automatic PR run for that commit and bound the next task to its first demonstrated failing category before proceeding to other checks.
+1. Refresh GitHub branch/PR and CI state, verify the committed manifest, and inspect any changes to `main` since the recorded base. The bounded follow-ups above resolve the two formatting failures and five Knip findings, recording all intentional source differences. Inspect the new automatic PR run for the Knip correction and bound the next task to its first demonstrated failing category before proceeding to other checks.
 2. Run `npm test`, `npm run format:check`, `npm run check:unused`, Python importer tests, every relevant presentation check, and the production build. Record exact failures and their causes; preserve source/runtime data and fixture provenance.
 3. Review all three runtime preservation merges and the retained GitHub-only test. Adapt the archived action/navigation callback checks to v118 and confirm that physical custody changes only after explicit confirmation, including resume and legacy-pickup cases.
 4. Review the remaining archived tests and the backport patch. Distinguish useful independent regressions from coverage already present and assertions superseded by later explicit Site decisions. Do not restore removed product controls solely to satisfy old wording.

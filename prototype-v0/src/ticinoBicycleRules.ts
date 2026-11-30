@@ -5,8 +5,6 @@ import type { OperatorBicycleRule } from "./operatorBicycleRules.ts";
 import type { TransitLeg } from "./routing.ts";
 import { OPERATIONAL_RULE_REVIEWS, operationalRuleCurrent } from "./operationalRuleReviews.ts";
 
-// These are review boundaries, not asserted expiry dates of the operator rules.
-export const TICINO_REVIEW_FROM = OPERATIONAL_RULE_REVIEWS.flp.from, TICINO_REVIEW_THROUGH = OPERATIONAL_RULE_REVIEWS.flp.usableThrough;
 const flpSource = { title: "FLP S60 bicycle regulations", url: "https://flpsa.ch/index/en/regulation/", checked: "2026-11-28" };
 const fartSource = { title: "FART bicycle carriage: buses and domestic R70", url: "https://fartiamo.ch/en/bicycle/", checked: "2026-11-28" };
 // Official canton calendar: https://www4.ti.ch/dfe/de/uil/legge-lavoro/giorni-festivi-in-ticino-1

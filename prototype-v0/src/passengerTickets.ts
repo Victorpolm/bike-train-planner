@@ -19,7 +19,7 @@ export type PassengerFareComparison = {
 // These are local evidence-review boundaries, not publisher expiry dates.
 // The announced December prices do not extend the reviewed network coverage.
 export const PASSENGER_DAY_PASS_REVIEW = { checked: "2026-11-18", from: "2026-11-18", through: "2026-12-12" };
-export const PASSENGER_DAY_PASS_RATES = [
+const PASSENGER_DAY_PASS_RATES = [
   { from: "2026-11-18", halfFare: { second: 78, first: 128 }, child: { second: 19, first: 33 }, friends: { second: 80, first: 120 } },
   { from: "2026-12-13", halfFare: { second: 81, first: 134 }, child: { second: 19, first: 33 }, friends: { second: 80, first: 120 } },
 ] as const;

@@ -58,7 +58,7 @@ export class MutationRevision {
 
 /** Formation evidence can become stale without any graph mutation. Include its
  * actual validity state, including both the future-clock and expiry boundaries. */
-export function routingEvidenceClock(network: Network, now = Date.now()): string {
+function routingEvidenceClock(network: Network, now = Date.now()): string {
   let key = "";
   for (const edge of network.edges.values()) key += freshFormation(edge.leg.bicycleEvidence?.formation, now) ? "1" : "0";
   return key;
