@@ -39,7 +39,7 @@ it("preserves a stop action through text edits, selected places and map moves", 
 });
 
 it("clearing an action removes stale fields from a restored or map-backed place", async () => {
-  const place: Place = { ...stop, bicycleAction: "collect" };
+  const place: Place = { ...stop, bicycleAction: "collect", bicyclePickup: true };
   const cleared = { id: "bike", value: { text: place.label, place } };
   assert.deepEqual(await resolveWaypointInputs([cleared], async () => stop), [stop]);
   await assert.rejects(resolveWaypointInputs([{ id: "empty", value: { text: " " }, bicycleAction: "park" }], async () => stop), /Choose a location/);
@@ -56,20 +56,27 @@ it("restores explicit actions separately from location values without changing s
   assert.deepEqual(points, before);
 });
 
-it("does not invent pickup stops from starting status, riding placement or carriage preferences", () => {
-  for (const bicycleAtOrigin of [false, true]) for (const takeBikeOnTransit of [false, true]) {
-    const options = { ...DEFAULT_OPTIONS, bicycleAtOrigin, takeBikeOnTransit, cyclingPosition: "end-only" as const };
-    assert.deepEqual(restoreWaypointInputs([], options, () => "unused"), []);
-    assert.equal(restoreWaypointInputs([stop], options, () => "ordinary")[0].bicycleAction, undefined);
-  }
+it("migrates an explicit legacy pickup to one visible collection stop on restore", () => {
+  const options = { ...DEFAULT_OPTIONS, bicycleAtOrigin: false, bicyclePickup: stop };
+  const restored = restoreWaypointInputs([origin], options, () => "restored");
+  assert.equal(restored.length, 2);
+  assert.equal(restored[1].bicycleAction, "collect");
+  assert.equal(restored[1].value.place!.bicyclePickup, undefined);
+  const marked = restoreWaypointInputs([origin, { ...stop, bicyclePickup: true }], options, () => "restored");
+  assert.equal(marked.length, 2, "The option and legacy marker refer to the same stop");
+  const explicit = restoreWaypointInputs([{ ...stop, bicycleAction: "collect" }], options, () => "restored");
+  assert.equal(explicit.length, 1);
+  assert.equal(options.bicyclePickup, stop, "The historical options object is not rewritten");
+  const noPickup = restoreWaypointInputs([], { ...DEFAULT_OPTIONS, bicycleAtOrigin: false, takeBikeOnTransit: false }, () => "restored");
+  assert.equal(noPickup.length, 0, "No pickup is invented from starting status or carriage permission");
+  assert.equal(restoreWaypointInputs([], { ...options, bicycleCollectedAt: stop }, () => "restored").length, 0);
 });
 
-it("preserves every requested stop and action during restoration", () => {
-  const points: Place[] = [origin, { ...stop, bicycleAction: "park" }, destination, { ...stop, bicycleAction: "collect" }];
-  const restored = restoreWaypointInputs(points, DEFAULT_OPTIONS, () => "restored");
-  assert.equal(restored.length, 4);
-  assert.deepEqual(restored.map(p => p.bicycleAction), [undefined, "park", undefined, "collect"]);
-  assert.deepEqual(restored.map(p => waypointPlace(p, p.value.place!)), points);
+it("preserves every stop when a legacy hidden pickup exceeds today's ordinary stop limit", () => {
+  const ordinary = Array.from({ length: 4 }, (_, i) => ({ ...origin, label: `Stop ${i + 1}` }));
+  const restored = restoreWaypointInputs(ordinary, { ...DEFAULT_OPTIONS, bicycleAtOrigin: false, bicyclePickup: stop }, () => "restored");
+  assert.equal(restored.length, 5, "Validation can explain the limit; restoration must not discard a requested place");
+  assert.equal(restored[4].bicycleAction, "collect");
 });
 
 it("reverses pickup and leave actions at their original locations and starts with final possession", () => {
@@ -107,6 +114,6 @@ it("turning carriage off preserves the user's bicycle acceptance scope for later
     "end-only", undefined, undefined, false);
   assert.equal(options.takeBikeOnTransit, false);
   assert.equal(options.bicycleScope, "confirmed");
-  assert.equal(options.bicycleAtOrigin, true, "The default starting bicycle remains with the traveller independently of carriage and placement");
+  assert.equal(options.bicycleAtOrigin, undefined, "Carriage and cycling placement do not choose starting possession");
   assert.equal(options.maxBikeMinutes, 30);
 });

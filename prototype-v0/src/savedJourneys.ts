@@ -1,10 +1,12 @@
-import { bicyclePossessionAtStages, hasBicycleStopActions, hasOriginBicycle } from "./bicycleAvailability.ts";
 import { navigationTrip, type NavigationInput } from "./navigation.ts";
 import { validateOptions, type Options } from "./model.ts";
 import { validateRequiredStops } from "./requiredVisits.ts";
 import type { BikeParking } from "./bikeParking.ts";
 import type { Place, Point, TransitLeg } from "./routing.ts";
 import { validOfficialEvidence } from "./officialCycling.ts";
+import { bicyclePossessionAtStages } from "./bicycleAvailability.ts";
+import { bicycleContinuityIssue } from "./bicycleContinuity.ts";
+import { cyclingEndpointAccessMatches, ENDPOINT_MATCH_TOLERANCE_METRES, STATION_COORDINATE_TOLERANCE_METRES } from "./endpointAccess.ts";
 
 export const JOURNEY_STORAGE_KEY = "reroute-journeys-v1";
 export const MAX_SAVED_JOURNEYS = 12;
@@ -22,22 +24,47 @@ function route(r: any) {
   if (r?.officialRoute !== undefined && !validOfficialEvidence(r.officialRoute)) throw new Error("Invalid saved official-route evidence");
   if (!r || !point(r.from) || !point(r.to) || !number(r.minutes) || !number(r.distanceKm) || !Array.isArray(r.points) || !r.points.every(point))
     throw new Error("Invalid saved path");
+  if (r.approximateStationAccess !== undefined) {
+    const access = r.approximateStationAccess;
+    if (!access || typeof access !== "object" || Array.isArray(access) || !Object.keys(access).length
+      || Object.entries(access).some(([side, metres]) => !["start", "end"].includes(side) || !number(metres)
+        || (metres as number) <= ENDPOINT_MATCH_TOLERANCE_METRES || (metres as number) > STATION_COORDINATE_TOLERANCE_METRES + 1e-7)
+      || !cyclingEndpointAccessMatches(r, r.from, r.to)) throw new Error("Invalid saved station access");
+  }
+  if (r.endpointWalking !== undefined) {
+    if (!r.endpointWalking || typeof r.endpointWalking !== "object" || Array.isArray(r.endpointWalking)
+      || Object.keys(r.endpointWalking).some(k => !["start", "end"].includes(k))) throw new Error("Invalid saved walking approach");
+    for (const approach of Object.values(r.endpointWalking) as any[]) {
+      if (!approach || approach.source !== "OSRM foot" || approach.endpointWalking !== undefined) throw new Error("Invalid saved walking approach");
+      route(approach);
+    }
+  }
 }
-export function validateSavedTrip(trip: NavigationInput) {
+function validateSavedOptions(options: Options, allowLegacyBicyclePickup = false) {
+  // v100 end-only snapshots did not store a bicycle location. Keep those exact
+  // snapshots readable, without authorizing a new search or inventing pickup.
+  const legacy = allowLegacyBicyclePickup && options?.takeBikeOnTransit === false && options.cyclingPosition === "end-only"
+    && !options.walkingOnly && options.bicyclePickup === undefined;
+  validateOptions(legacy ? { ...options, takeBikeOnTransit: true } : options);
+}
+export function validateSavedTrip(trip: NavigationInput, allowLegacyBicyclePickup = false) {
   if (!trip || !place(trip.origin) || !place(trip.destination) || !date(trip.start) || !["baseline", "extended"].includes(trip.mode)
     || !Array.isArray(trip.waypoints) || !trip.waypoints.every(place) || (!!trip.journey === !!trip.cycling)) throw new Error("Invalid saved journey");
-  validateOptions(trip.options); validateRequiredStops(trip.waypoints);
-  bicyclePossessionAtStages([trip.origin, ...trip.waypoints, trip.destination], trip.options);
+  validateSavedOptions(trip.options, allowLegacyBicyclePickup); validateRequiredStops(trip.waypoints);
+  if (trip.waypoints.some(point => point.bicycleAction !== undefined))
+    bicyclePossessionAtStages([trip.origin, ...trip.waypoints, trip.destination], trip.options);
   const checkLeg = (leg: TransitLeg) => {
     if (!leg || !["bike", "walk", "stop", "transit", "unknown"].includes(leg.mode) || typeof leg.service !== "string"
       || leg.departure !== null && !date(leg.departure) || leg.arrival !== null && !date(leg.arrival)
       || leg.departure && leg.arrival && +leg.arrival < +leg.departure) throw new Error("Invalid saved section");
-    if (leg.bicycleOnBoard !== undefined && typeof leg.bicycleOnBoard !== "boolean"
-      || leg.bicycleWithTraveller !== undefined && typeof leg.bicycleWithTraveller !== "boolean"
-      || leg.bicycleAction !== undefined && (leg.mode !== "stop" || !["park", "collect"].includes(leg.bicycleAction) || !point(leg.toPoint)))
-      throw new Error("Invalid saved bicycle status");
     if (leg.cyclingRoute) route(leg.cyclingRoute); if (leg.walkingRoute) route(leg.walkingRoute);
     if (leg.geometry && (!Array.isArray(leg.geometry) || !leg.geometry.every(point))) throw new Error("Invalid saved geometry");
+    if (leg.bicycleAction !== undefined && (!["park", "collect"].includes(leg.bicycleAction)
+      || leg.mode !== "stop" || !point(leg.fromPoint) || !point(leg.toPoint))) throw new Error("Invalid saved bicycle action");
+    if (leg.bicycleOnBoard !== undefined && (typeof leg.bicycleOnBoard !== "boolean" || leg.mode !== "transit"))
+      throw new Error("Invalid saved bicycle custody");
+    if (leg.bicycleWithTraveller !== undefined && typeof leg.bicycleWithTraveller !== "boolean")
+      throw new Error("Invalid saved bicycle custody");
     if (leg.facilityVisit) validateRequiredStops([{ ...leg.facilityVisit, label: leg.facilityVisit.name, visit: leg.facilityVisit }]);
   };
   const j = trip.journey;
@@ -49,28 +76,12 @@ export function validateSavedTrip(trip: NavigationInput) {
       if (s.cyclingRoute) route(s.cyclingRoute); if (s.walkingRoute) route(s.walkingRoute);
     }
     j.transitLegs.forEach(checkLeg);
-    if (hasBicycleStopActions(trip.waypoints) || j.transitLegs.some(leg => leg.bicycleAction)) {
-      const actions = trip.waypoints.filter(point => point.bicycleAction);
-      let actionIndex = 0, withBicycle = hasOriginBicycle(trip.options);
-      for (const leg of j.transitLegs) {
-        if (leg.bicycleAction) {
-          const requested = actions[actionIndex++];
-          if (!requested || leg.bicycleAction !== requested.bicycleAction || !leg.toPoint
-            || Math.abs(leg.toPoint.lat - requested.lat) > 1e-7 || Math.abs(leg.toPoint.lon - requested.lon) > 1e-7)
-            throw new Error("Saved bicycle actions do not match the requested stops");
-          withBicycle = leg.bicycleAction === "collect";
-        }
-        if (leg.mode === "transit" && leg.bicycleOnBoard !== withBicycle
-          || leg.mode === "bike" && !withBicycle && leg.departure && leg.arrival && +leg.arrival > +leg.departure)
-          throw new Error("Saved journey uses a bicycle before pickup or after leaving it");
-      }
-      if (actionIndex !== actions.length) throw new Error("Saved journey is missing a bicycle action");
-    }
+    const custodyIssue = bicycleContinuityIssue(trip);
+    if (!allowLegacyBicyclePickup && custodyIssue) throw new Error(custodyIssue);
     if(j.recovery && (typeof j.recovery.originalJourneyId!=="string" || typeof j.recovery.from!=="string" || !Number.isFinite(Date.parse(j.recovery.confirmedAt)) || j.recovery.originalPriceReusable!==false || !Array.isArray(j.recovery.completed) || j.recovery.completed.length>100 || j.recovery.completed.some(s=>!s||!number(s.minutes)||typeof s.title!=="string"||typeof s.from!=="string"||typeof s.to!=="string"))) throw new Error("Invalid onward recovery history");
     if (j.waypoints && (!Array.isArray(j.waypoints) || !j.waypoints.every(v => place(v.place) && date(v.arrival)))) throw new Error("Invalid saved stops");
   }
   if (trip.cycling) {
-    if (!hasOriginBicycle(trip.options) || hasBicycleStopActions(trip.waypoints)) throw new Error("A cycling-only journey cannot change bicycle status.");
     const c = trip.cycling;
     if (!date(c.arrival) || c.departure !== undefined && !date(c.departure) || !number(c.minutes) || !number(c.distanceKm)
       || !Array.isArray(c.routes) || !c.routes.length) throw new Error("Invalid saved cycling journey");
@@ -110,14 +121,14 @@ export function parseJourneyLibrary(raw: string | null): JourneyLibrary {
   for (const saved of value.journeys) {
     if (!saved || typeof saved.id !== "string" || !saved.id || ids.has(saved.id) || typeof saved.name !== "string" || !saved.name.trim() || saved.name.length > 100
       || !date(saved.savedAt) || !Number.isInteger(saved.stage) || saved.stage < 0) throw new Error("Invalid saved journey entry");
-    validateSavedTrip(saved.trip); if (saved.stage >= navigationTrip(saved.trip).stages.length) throw new Error("Invalid saved stage");
+    validateSavedTrip(saved.trip, true); if (saved.stage >= navigationTrip(saved.trip).stages.length) throw new Error("Invalid saved stage");
     ids.add(saved.id);
   }
   if (value.parked !== null) {
     const p = value.parked;
     if (!p || !place(p.place) || !date(p.parkedAt) || p.collectionAt !== undefined && !date(p.collectionAt)
       || p.returnTo !== undefined && !place(p.returnTo)) throw new Error("Invalid parked bicycle");
-    if (p.cyclingOptions) validateOptions(p.cyclingOptions);
+    if (p.cyclingOptions) validateSavedOptions(p.cyclingOptions, true);
     if (p.facility && (!point(p.facility) || typeof p.facility.id !== "string" || typeof p.facility.name !== "string"
       || !Array.isArray(p.facility.traits) || !p.facility.traits.every(t => typeof t === "string")
       || p.facility.tags && (typeof p.facility.tags !== "object" || !Object.values(p.facility.tags).every(v => typeof v === "string"))

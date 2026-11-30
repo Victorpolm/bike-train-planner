@@ -1,5 +1,6 @@
 import type { CyclingRoute } from "./cycling.ts";
 import type { Journey } from "./routing.ts";
+import { journeyAllowance } from "./journeyAllowance.ts";
 
 export type HillPreferences = { mode: "none" | "gentler"; maxUphillPercent: number; extraMinutes: number };
 export const DEFAULT_HILLS: HillPreferences = { mode: "none", maxUphillPercent: 6, extraMinutes: 15 };
@@ -7,7 +8,6 @@ export const DEFAULT_HILLS: HillPreferences = { mode: "none", maxUphillPercent: 
 // and exact Pareto resources; apply these tolerances only to the extra card.
 const CLIMBING_TRADEOFF = {
   minimumMetres: 50, minimumFraction: .25,
-  maximumExtraMinutes: 30, maximumExtraFraction: .25,
   minutesPer100Metres: 5,
 } as const;
 export function climbingTradeoff(reference: Journey, candidate: Journey, extraTimeLimit: number, arriveBy = false) {
@@ -17,8 +17,7 @@ export function climbingTradeoff(reference: Journey, candidate: Journey, extraTi
   if (savedMetres < Math.max(CLIMBING_TRADEOFF.minimumMetres, baseline.ascent * CLIMBING_TRADEOFF.minimumFraction)) return null;
   const extraMinutes = arriveBy ? (+reference.startTime - +candidate.startTime) / 60_000
     : candidate.totalMinutes - reference.totalMinutes;
-  const allowance = Math.min(extraTimeLimit, CLIMBING_TRADEOFF.maximumExtraMinutes,
-    reference.totalMinutes * CLIMBING_TRADEOFF.maximumExtraFraction);
+  const allowance = Math.min(extraTimeLimit, journeyAllowance(reference.totalMinutes));
   const score = extraMinutes - savedMetres / 100 * CLIMBING_TRADEOFF.minutesPer100Metres;
   // A tie favours the ordinary reference, avoiding an extra card for no gain.
   if (extraMinutes > allowance || score >= 0) return null;

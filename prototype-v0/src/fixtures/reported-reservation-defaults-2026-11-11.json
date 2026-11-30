@@ -1,0 +1,1176 @@
+{
+  "observedOn": "2026-11-11",
+  "scope": "Unmodified transit legs extracted from production OJP responses. IC61 is the observed 17:04 departure, not the reported 16:34. The Ticino capture covers 12 November; the confirmed original date was 11 November. Date-boundary variants are tested separately, not represented as live captures. No fares or credentials included.",
+  "checked": "2026-11-11T14:37:29Z",
+  "warnings": [],
+  "legs": [
+    {
+      "realtime": {
+        "checkedAt": "2026-11-11T14:35:39.337Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": "2026-11-11T16:04:42.000Z",
+        "estimatedArrival": "2026-11-11T16:53:30.000Z",
+        "departurePlatform": "8",
+        "arrivalPlatform": "1",
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [
+        {
+          "point": {
+            "lat": 46.94883,
+            "lon": 7.43912
+          },
+          "toRef": "ch:1:sloid:7000:4:8",
+          "seconds": 300,
+          "departure": "2026-11-11T16:04:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:35:37.540Z"
+        },
+        {
+          "point": {
+            "lat": 46.94883,
+            "lon": 7.43912
+          },
+          "toRef": "ch:1:sloid:7000:4:8",
+          "seconds": 300,
+          "departure": "2026-11-11T16:04:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:35:39.337Z"
+        }
+      ],
+      "mode": "transit",
+      "from": {
+        "id": "ch:1:sloid:7000",
+        "name": "Bern",
+        "lat": 46.94864,
+        "lon": 7.43677
+      },
+      "to": {
+        "id": "ch:1:sloid:7493",
+        "name": "Interlaken West",
+        "lat": 46.68263,
+        "lon": 7.85146
+      },
+      "departure": "2026-11-11T16:04:00.000Z",
+      "arrival": "2026-11-11T16:53:00.000Z",
+      "service": "IC61",
+      "transferRules": [],
+      "serviceName": "IC61",
+      "category": "IC",
+      "operator": "ojp:11",
+      "direction": "Interlaken West",
+      "departurePlatform": "8",
+      "arrivalPlatform": "1",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:977-001",
+        "operatingDay": "2026-11-11",
+        "fromRef": "ch:1:sloid:7000:4:8",
+        "toRef": "ch:1:sloid:7493:0:470772",
+        "fromOrder": 1,
+        "toOrder": 4,
+        "departure": "2026-11-11T16:04:00.000Z",
+        "arrival": "2026-11-11T16:53:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__FS",
+            "text": "Gratis-Internet mit der App SBB FreeSurf",
+            "scope": "service"
+          },
+          {
+            "code": "A__BZ",
+            "text": "Businesszone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__FA",
+            "text": "Familienwagen mit Spielplatz",
+            "scope": "service"
+          },
+          {
+            "code": "A__RZ",
+            "text": "Ruhezone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__WS",
+            "text": "Bistro",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung m\u00f6glich",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91061AH_InfoCall356_111055_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91061AH_InfoCall356_111104_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91061AH_InfoCall356_111340_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91061AH_InfoCall356_111344_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__FS",
+            "text": "Gratis-Internet mit der App SBB FreeSurf",
+            "scope": "service"
+          },
+          {
+            "code": "A__BZ",
+            "text": "Businesszone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__FA",
+            "text": "Familienwagen mit Spielplatz",
+            "scope": "service"
+          },
+          {
+            "code": "A__RZ",
+            "text": "Ruhezone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__WS",
+            "text": "Bistro",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung m\u00f6glich",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91061AH_InfoCall356_111055_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91061AH_InfoCall356_111104_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91061AH_InfoCall356_111340_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91061AH_InfoCall356_111344_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-11T14:35:39.337Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": "2026-11-11T16:34:42.000Z",
+        "estimatedArrival": "2026-11-11T17:03:54.000Z",
+        "departurePlatform": "7",
+        "arrivalPlatform": "3",
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [
+        {
+          "point": {
+            "lat": 46.94883,
+            "lon": 7.43912
+          },
+          "toRef": "ch:1:sloid:7000:4:7",
+          "seconds": 300,
+          "departure": "2026-11-11T16:34:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:35:37.540Z"
+        },
+        {
+          "point": {
+            "lat": 46.94883,
+            "lon": 7.43912
+          },
+          "toRef": "ch:1:sloid:7000:4:7",
+          "seconds": 300,
+          "departure": "2026-11-11T16:34:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:35:39.337Z"
+        }
+      ],
+      "mode": "transit",
+      "from": {
+        "id": "ch:1:sloid:7000",
+        "name": "Bern",
+        "lat": 46.94864,
+        "lon": 7.43677
+      },
+      "to": {
+        "id": "ch:1:sloid:7483",
+        "name": "Spiez",
+        "lat": 46.6866,
+        "lon": 7.67978
+      },
+      "departure": "2026-11-11T16:34:00.000Z",
+      "arrival": "2026-11-11T17:03:00.000Z",
+      "service": "IC6",
+      "transferRules": [],
+      "serviceName": "IC6",
+      "category": "IC",
+      "operator": "ojp:11",
+      "direction": "Brig",
+      "departurePlatform": "7",
+      "arrivalPlatform": "3",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:629-001",
+        "operatingDay": "2026-11-11",
+        "fromRef": "ch:1:sloid:7000:4:7",
+        "toRef": "ch:1:sloid:7483:0:954324",
+        "fromOrder": 1,
+        "toOrder": 3,
+        "departure": "2026-11-11T16:34:00.000Z",
+        "arrival": "2026-11-11T17:03:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__FS",
+            "text": "Gratis-Internet mit der App SBB FreeSurf",
+            "scope": "service"
+          },
+          {
+            "code": "A__BZ",
+            "text": "Businesszone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__FA",
+            "text": "Familienwagen mit Spielplatz",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__WS",
+            "text": "Bistro",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung m\u00f6glich",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91006HR_InfoCall403_111055_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91006HR_InfoCall403_111104_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91006HR_InfoCall403_111340_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__FS",
+            "text": "Gratis-Internet mit der App SBB FreeSurf",
+            "scope": "service"
+          },
+          {
+            "code": "A__BZ",
+            "text": "Businesszone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__FA",
+            "text": "Familienwagen mit Spielplatz",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__WS",
+            "text": "Bistro",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung m\u00f6glich",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91006HR_InfoCall403_111055_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91006HR_InfoCall403_111104_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91006HR_InfoCall403_111340_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-11T14:35:39.337Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": null,
+        "estimatedArrival": null,
+        "departurePlatform": null,
+        "arrivalPlatform": null,
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [],
+      "mode": "transit",
+      "from": {
+        "id": "ch:1:sloid:76333",
+        "name": "Spiez, Bahnhof",
+        "lat": 46.68623,
+        "lon": 7.68055
+      },
+      "to": {
+        "id": "ch:1:sloid:79332",
+        "name": "Interlaken, Rugenparkstrasse",
+        "lat": 46.68195,
+        "lon": 7.85182
+      },
+      "departure": "2026-11-11T17:08:00.000Z",
+      "arrival": "2026-11-11T17:32:00.000Z",
+      "service": "B 60",
+      "transferRules": [
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100001:629-001",
+          "incomingOperatingDay": "2026-11-11",
+          "operatingDay": "2026-11-11",
+          "fromRef": "ch:1:sloid:7483:0:954324",
+          "toRef": "ch:1:sloid:76333:0:676508",
+          "arrival": "2026-11-11T17:03:00.000Z",
+          "departure": "2026-11-11T17:08:00.000Z",
+          "seconds": 240,
+          "kind": "walk",
+          "checked": "2026-11-11T14:35:37.540Z"
+        },
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100001:629-001",
+          "incomingOperatingDay": "2026-11-11",
+          "operatingDay": "2026-11-11",
+          "fromRef": "ch:1:sloid:7483:0:954324",
+          "toRef": "ch:1:sloid:76333:0:676508",
+          "arrival": "2026-11-11T17:03:00.000Z",
+          "departure": "2026-11-11T17:08:00.000Z",
+          "seconds": 240,
+          "kind": "walk",
+          "checked": "2026-11-11T14:35:39.337Z"
+        }
+      ],
+      "serviceName": "60",
+      "category": "B",
+      "operator": "ojp:801",
+      "direction": "Interlaken West",
+      "departurePlatform": "B",
+      "arrivalPlatform": "K",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100602:1b057cce-98f8-4edd-94f4-ce5fff9e2c82",
+        "operatingDay": "2026-11-11",
+        "fromRef": "ch:1:sloid:76333:0:676508",
+        "toRef": "ch:1:sloid:79332:0:11322",
+        "fromOrder": 1,
+        "toOrder": 15,
+        "departure": "2026-11-11T17:08:00.000Z",
+        "arrival": "2026-11-11T17:32:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-11T14:37:22.080Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": null,
+        "estimatedArrival": null,
+        "departurePlatform": null,
+        "arrivalPlatform": null,
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [
+        {
+          "point": {
+            "lat": 46.68344,
+            "lon": 7.85174
+          },
+          "toRef": "ch:1:sloid:71310:0:460629",
+          "seconds": 60,
+          "departure": "2026-11-11T17:38:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:37:20.420Z"
+        },
+        {
+          "point": {
+            "lat": 46.68344,
+            "lon": 7.85174
+          },
+          "toRef": "ch:1:sloid:71310:0:460629",
+          "seconds": 60,
+          "departure": "2026-11-11T17:38:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:37:22.080Z"
+        }
+      ],
+      "mode": "transit",
+      "from": {
+        "id": "ch:1:sloid:71310",
+        "name": "Interlaken West, Bahnhof",
+        "lat": 46.68336,
+        "lon": 7.85171
+      },
+      "to": {
+        "id": "ch:1:sloid:76374",
+        "name": "Interlaken, Kursaal",
+        "lat": 46.68749,
+        "lon": 7.86034
+      },
+      "departure": "2026-11-11T17:38:00.000Z",
+      "arrival": "2026-11-11T17:40:00.000Z",
+      "service": "B 108",
+      "transferRules": [],
+      "serviceName": "108",
+      "category": "B",
+      "operator": "ojp:801",
+      "direction": "Matten Bahnhof",
+      "departurePlatform": "B",
+      "arrivalPlatform": null,
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100602:2f9d4559-dc6d-4511-9c41-0348a888c99c",
+        "operatingDay": "2026-11-11",
+        "fromRef": "ch:1:sloid:71310:0:460629",
+        "toRef": "ch:1:sloid:76374:0:804506",
+        "fromOrder": 1,
+        "toOrder": 3,
+        "departure": "2026-11-11T17:38:00.000Z",
+        "arrival": "2026-11-11T17:40:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-11T14:37:25.366Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": null,
+        "estimatedArrival": null,
+        "departurePlatform": null,
+        "arrivalPlatform": null,
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [
+        {
+          "point": {
+            "lat": 46.00449,
+            "lon": 8.9476
+          },
+          "toRef": "ch:1:sloid:5391::48101",
+          "seconds": 120,
+          "departure": "2026-11-11T23:09:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:37:23.876Z"
+        },
+        {
+          "point": {
+            "lat": 46.00449,
+            "lon": 8.9476
+          },
+          "toRef": "ch:1:sloid:5391::48101",
+          "seconds": 120,
+          "departure": "2026-11-11T23:09:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:37:25.366Z"
+        }
+      ],
+      "mode": "transit",
+      "from": {
+        "id": "ch:1:sloid:5391",
+        "name": "Lugano FLP",
+        "lat": 46.00417,
+        "lon": 8.94775
+      },
+      "to": {
+        "id": "ch:1:sloid:5395",
+        "name": "Agno",
+        "lat": 45.99629,
+        "lon": 8.9013
+      },
+      "departure": "2026-11-11T23:09:00.000Z",
+      "arrival": "2026-11-11T23:25:00.000Z",
+      "service": "S60",
+      "transferRules": [],
+      "serviceName": "S60",
+      "category": "S",
+      "operator": "ojp:47",
+      "direction": "Ponte Tresa",
+      "departurePlatform": "11",
+      "arrivalPlatform": null,
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100028:263564ed-e7f2-48c7-891b-0b152060301f",
+        "operatingDay": "2026-11-11",
+        "fromRef": "ch:1:sloid:5391::48101",
+        "toRef": "ch:1:sloid:5395::48801",
+        "fromOrder": 1,
+        "toOrder": 8,
+        "departure": "2026-11-11T23:09:00.000Z",
+        "arrival": "2026-11-11T23:25:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A___2",
+            "text": "Nur 2. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A___2",
+            "text": "Nur 2. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-11T14:37:28.483Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": null,
+        "estimatedArrival": null,
+        "departurePlatform": null,
+        "arrivalPlatform": null,
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [
+        {
+          "point": {
+            "lat": 45.99635,
+            "lon": 8.90123
+          },
+          "toRef": "ch:1:sloid:75394:0:885874",
+          "seconds": 60,
+          "departure": "2026-11-12T04:30:00.000Z",
+          "operatingDay": "2026-11-12",
+          "checked": "2026-11-11T14:37:26.826Z"
+        },
+        {
+          "point": {
+            "lat": 45.99635,
+            "lon": 8.90123
+          },
+          "toRef": "ch:1:sloid:75394:0:885874",
+          "seconds": 60,
+          "departure": "2026-11-12T04:30:00.000Z",
+          "operatingDay": "2026-11-12",
+          "checked": "2026-11-11T14:37:28.483Z"
+        }
+      ],
+      "mode": "transit",
+      "from": {
+        "id": "ch:1:sloid:75394",
+        "name": "Agno, Stazione",
+        "lat": 45.9963,
+        "lon": 8.90121
+      },
+      "to": {
+        "id": "ch:1:sloid:5886",
+        "name": "Aranno, Paese",
+        "lat": 46.01805,
+        "lon": 8.8706
+      },
+      "departure": "2026-11-12T04:30:00.000Z",
+      "arrival": "2026-11-12T04:55:00.000Z",
+      "service": "B 424",
+      "transferRules": [],
+      "serviceName": "424",
+      "category": "B",
+      "operator": "ojp:801",
+      "direction": "Cademario, Kurhaus",
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100602:55234b22-31b0-4d0a-b831-7f8857b98812",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:75394:0:885874",
+        "toRef": "ch:1:sloid:5886:0:965963",
+        "fromOrder": 1,
+        "toOrder": 17,
+        "departure": "2026-11-12T04:30:00.000Z",
+        "arrival": "2026-11-12T04:55:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "I_1r8",
+            "text": "Sedie a rotelle e passeggini hanno la priorit\u00e0",
+            "scope": "service"
+          },
+          {
+            "code": "I_1Pa",
+            "text": "Gruppi: da riservare con almeno 2 giorni lavorativi di preavviso. Vale anche per gruppi con Ticino-Ticket",
+            "scope": "service"
+          },
+          {
+            "code": "I_1QH",
+            "text": "A Cademario alcune le corse proseguono come linea 422 in direzione di Lugano",
+            "scope": "service"
+          },
+          {
+            "code": "A__VB",
+            "text": "VELOS: Platzzahl eingeschr\u00e4nkt",
+            "scope": "service"
+          },
+          {
+            "code": "A__GR",
+            "text": "GRUPPEN: Reservierung obligatorisch",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "I_1r8",
+            "text": "Sedie a rotelle e passeggini hanno la priorit\u00e0",
+            "scope": "service"
+          },
+          {
+            "code": "I_1Pa",
+            "text": "Gruppi: da riservare con almeno 2 giorni lavorativi di preavviso. Vale anche per gruppi con Ticino-Ticket",
+            "scope": "service"
+          },
+          {
+            "code": "I_1QH",
+            "text": "A Cademario alcune le corse proseguono come linea 422 in direzione di Lugano",
+            "scope": "service"
+          },
+          {
+            "code": "A__VB",
+            "text": "VELOS: Platzzahl eingeschr\u00e4nkt",
+            "scope": "service"
+          },
+          {
+            "code": "A__GR",
+            "text": "GRUPPEN: Reservierung obligatorisch",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "capacity": {
+          "subjectToSpace": true
+        },
+        "basis": "service-rule",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [
+          "Bicycle carriage is subject to limited space."
+        ],
+        "attributes": [
+          {
+            "code": "A__VB",
+            "text": "VELOS: Platzzahl eingeschr\u00e4nkt",
+            "scope": "service"
+          },
+          {
+            "code": "A__VB",
+            "text": "VELOS: Platzzahl eingeschr\u00e4nkt",
+            "scope": "service"
+          }
+        ],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-11T14:35:39.337Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": "2026-11-11T17:04:42.000Z",
+        "estimatedArrival": "2026-11-11T17:53:00.000Z",
+        "departurePlatform": "8",
+        "arrivalPlatform": "1",
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [
+        {
+          "point": {
+            "lat": 46.94883,
+            "lon": 7.43912
+          },
+          "toRef": "ch:1:sloid:7000:4:8",
+          "seconds": 300,
+          "departure": "2026-11-11T17:04:00.000Z",
+          "operatingDay": "2026-11-11",
+          "checked": "2026-11-11T14:35:39.337Z"
+        }
+      ],
+      "mode": "transit",
+      "from": {
+        "id": "ch:1:sloid:7000",
+        "name": "Bern",
+        "lat": 46.94864,
+        "lon": 7.43677
+      },
+      "to": {
+        "id": "ch:1:sloid:7493",
+        "name": "Interlaken West",
+        "lat": 46.68263,
+        "lon": 7.85146
+      },
+      "departure": "2026-11-11T17:04:00.000Z",
+      "arrival": "2026-11-11T17:53:00.000Z",
+      "service": "ICE",
+      "transferRules": [],
+      "serviceName": "ICE",
+      "category": "ICE",
+      "operator": "ojp:11",
+      "direction": "Interlaken West",
+      "departurePlatform": "8",
+      "arrivalPlatform": "1",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:107-002",
+        "operatingDay": "2026-11-11",
+        "fromRef": "ch:1:sloid:7000:4:8",
+        "toRef": "ch:1:sloid:7493:0:470772",
+        "fromOrder": 1,
+        "toOrder": 4,
+        "departure": "2026-11-11T17:04:00.000Z",
+        "arrival": "2026-11-11T17:53:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__BA",
+            "text": "Fahrplan\u00e4nderung",
+            "scope": "service"
+          },
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          },
+          {
+            "code": "A__WV",
+            "text": "WLAN Hotspot verf\u00fcgbar",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung m\u00f6glich",
+            "scope": "service"
+          },
+          {
+            "code": "A__FZ",
+            "text": "Familienzone ohne Spielplatz",
+            "scope": "service"
+          },
+          {
+            "code": "A__RZ",
+            "text": "Ruhezone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__VR",
+            "text": "VELOS: Reservierung obligatorisch",
+            "scope": "service"
+          },
+          {
+            "code": "A__WR",
+            "text": "Restaurant",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91003YR_InfoCall93_111055_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91003YR_InfoCall93_111104_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91003YR_InfoCall93_111340_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91003YR_InfoCall93_111344_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "service-rule",
+        "bikeReservation": "required",
+        "reservationUnspecified": false,
+        "notes": [
+          "Reserve a bicycle space before boarding. The reservation is separate from the bike ticket.",
+          "The Swiss HRDF timetable (30.10.2026 20:20:17) requires a bicycle reservation on this dated section."
+        ],
+        "attributes": [
+          {
+            "code": "A__VR",
+            "text": "VELOS: Reservierung obligatorisch",
+            "scope": "service"
+          }
+        ],
+        "reservationTimetable": {
+          "status": "matched",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-11T14:35:37.540Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": "2026-11-11T16:23:36.000Z",
+        "estimatedArrival": "2026-11-11T16:43:24.000Z",
+        "departurePlatform": "3",
+        "arrivalPlatform": "2",
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [],
+      "mode": "transit",
+      "from": {
+        "id": "ch:1:sloid:7483",
+        "name": "Spiez",
+        "lat": 46.68651,
+        "lon": 7.67963
+      },
+      "to": {
+        "id": "ch:1:sloid:7493",
+        "name": "Interlaken West",
+        "lat": 46.68264,
+        "lon": 7.85126
+      },
+      "departure": "2026-11-11T16:23:00.000Z",
+      "arrival": "2026-11-11T16:43:00.000Z",
+      "service": "PE GPX",
+      "transferRules": [
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100015:4179-001",
+          "incomingOperatingDay": "2026-11-11",
+          "operatingDay": "2026-11-11",
+          "fromRef": "ch:1:sloid:7483:0:954324",
+          "toRef": "ch:1:sloid:7483:0:954324",
+          "arrival": "2026-11-11T16:10:00.000Z",
+          "departure": "2026-11-11T16:23:00.000Z",
+          "seconds": 240,
+          "kind": "walk",
+          "checked": "2026-11-11T14:35:37.540Z"
+        }
+      ],
+      "serviceName": "GPX",
+      "category": "PE",
+      "operator": "ojp:33",
+      "direction": "Interlaken West",
+      "departurePlatform": "3",
+      "arrivalPlatform": "2",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100015:4078-002",
+        "operatingDay": "2026-11-11",
+        "fromRef": "ch:1:sloid:7483:0:954324",
+        "toRef": "ch:1:sloid:7493:0:602252",
+        "fromOrder": 1,
+        "toOrder": 2,
+        "departure": "2026-11-11T16:23:00.000Z",
+        "arrival": "2026-11-11T16:43:00.000Z",
+        "bikeFiltered": false,
+        "attributes": [
+          {
+            "code": "A__RE",
+            "text": "Platzreservierung empfohlen",
+            "scope": "service"
+          },
+          {
+            "code": "A__PA",
+            "text": "Panoramawagen",
+            "scope": "service"
+          },
+          {
+            "code": "A___P",
+            "text": "Premium Class",
+            "scope": "service"
+          },
+          {
+            "code": "A__MP",
+            "text": "Minibar / Snack",
+            "scope": "service"
+          },
+          {
+            "code": "A__SC",
+            "text": "1. Klasse Service am Platz",
+            "scope": "service"
+          },
+          {
+            "code": "A__BL",
+            "text": "GEP\u00c4CK : Transport eingeschr\u00e4nkt",
+            "scope": "service"
+          },
+          {
+            "code": "A__GR",
+            "text": "GRUPPEN: Reservierung obligatorisch",
+            "scope": "service"
+          },
+          {
+            "code": "A__VN",
+            "text": "VELOS: Keine Bef\u00f6rderung m\u00f6glich",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91GPXAR_InfoCall65_111340_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91GPXAR_InfoCall65_111344_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "prohibited",
+        "basis": "service-rule",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [
+          "Bicycles cannot be carried on this service."
+        ],
+        "attributes": [
+          {
+            "code": "A__VN",
+            "text": "VELOS: Keine Bef\u00f6rderung m\u00f6glich",
+            "scope": "service"
+          }
+        ],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      }
+    }
+  ]
+}

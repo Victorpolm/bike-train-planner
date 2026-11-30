@@ -1,7 +1,7 @@
-import { bicycleOnTransitLeg } from "./bicycleAvailability";
 import { useId, useState } from "react";
 import { carriageForLeg } from "./bicycleCarriage";
 import { journeyDataReport } from "./journeyDataQuality";
+import { reservationCoverage, reservationGap } from "./reservationCoverage";
 import type { Journey } from "./routing";
 import type { FareProfile } from "./fares";
 import type { OnlineFare } from "./onlineFare";
@@ -20,9 +20,13 @@ export default function JourneyDataQuality({
   const id = useId(),
     [observation, setObservation] = useState(""),
     [minutes, setMinutes] = useState("");
-  const services = journey.transitLegs.filter((l) => bicycleOnTransitLeg(l, takeBikeOnTransit)),
+  const services = journey.transitLegs.filter((l) => l.mode === "transit"),
     rules = services.map((leg) => carriageForLeg(leg, profile));
   const missing = services.filter((_, i) => rules[i].permission === "uncertain");
+  const coverage = reservationCoverage(services, profile);
+  const gaps = services
+    .map((leg) => ({ leg, gap: reservationGap(leg, profile) }))
+    .filter((item) => item.gap);
   const report = () => {
     const blob = new Blob(
       [
@@ -51,14 +55,23 @@ export default function JourneyDataQuality({
   return (
     <details className="journey-data-quality">
       <summary>Data quality and corrections</summary>
-      {services.length > 0 && (
+      {takeBikeOnTransit && (
         <p>
           {missing.length
             ? `Bicycle permission needs checking on ${missing.map((l) => l.service).join(", ")}.`
             : "Bicycle permission has been assessed for each service; available space is not checked."}{" "}
-          {rules.filter((r) => r.bikeReservation === "unknown").length} services have unknown
-          reservation requirements.
+          {coverage.required + coverage.notRequired} of {coverage.total - coverage.notApplicable}{" "}
+          applicable services have a resolved reservation requirement.
         </p>
+      )}
+      {takeBikeOnTransit && gaps.length > 0 && (
+        <ul>
+          {gaps.map(({ leg, gap }, i) => (
+            <li key={i}>
+              {leg.service}: {gap!.message}
+            </li>
+          ))}
+        </ul>
       )}
       <p>
         Experimental online quotes are disabled. Reviewed standard tariffs and explicit entitlements

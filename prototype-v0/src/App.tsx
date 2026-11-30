@@ -1,19 +1,5 @@
-import { haversineKm } from "./routing";
-import {
-  bicycleOnTransitLeg,
-  hasBicycleStopActions,
-  hasOriginBicycle,
-} from "./bicycleAvailability";
-import {
-  bicycleAtDestination,
-  restoreWaypointInputs,
-  resolveWaypointInputs,
-  reverseWaypointInputs,
-  waypointPlace,
-  type WaypointInput,
-} from "./waypointInputs";
-import { geocode } from "./places";
 import { cyclingEffort } from "./cycling";
+import SbbJourneyLinks from "./ui/SbbJourneyLinks";
 import OnwardRecovery, { type RecoveryRequest } from "./OnwardRecovery";
 import { readFareProfile } from "./fares";
 import { travelProfileKey } from "./travelProfile";
@@ -21,6 +7,8 @@ import { cyclingAmountForPreset, cyclingDurationFits, type CyclingAmount } from 
 import { currentLocation } from "./currentLocation";
 import type { SearchTimingReport } from "./searchTiming";
 import SearchTimingSummary from "./ui/SearchTimingSummary";
+import EmptyResults from "./ui/EmptyResults";
+import NearbyCyclingAccess from "./ui/NearbyCyclingAccess";
 import FacilityStopSummary from "./FacilityStopSummary";
 import JourneyNavigation from "./JourneyNavigation";
 import { useJourneyNavigation } from "./useJourneyNavigation";
@@ -41,6 +29,15 @@ import {
   type ParkedBicycle,
 } from "./savedJourneys";
 import { canFollowWithBicycle } from "./bicycleContinuity";
+import { bicycleOnTransitLeg, hasOriginBicycle } from "./bicycleAvailability";
+import {
+  bicycleAtDestination,
+  resolveWaypointInputs,
+  restoreWaypointInputs,
+  reverseWaypointInputs,
+  waypointPlace,
+  type WaypointInput,
+} from "./waypointInputs";
 import { reopenJourney } from "./reopenJourney";
 import type { BikeParking } from "./bikeParking";
 import { useRealtimeJourney } from "./useRealtimeJourney";
@@ -63,8 +60,8 @@ import TripPresetPicker from "./ui/TripPresetPicker";
 import TripPreferences from "./ui/TripPreferences";
 import JourneyObjectives from "./ui/JourneyObjectives";
 import {
-  DEFAULT_OBJECTIVES,
   objectiveLabels,
+  requestedObjectives,
   wantsObjective,
   type JourneyObjective,
 } from "./journeyObjectives";
@@ -82,8 +79,15 @@ import {
 import { TRIP_PRESETS, type TripPreset } from "./tripPresets";
 import { type RoutePreference } from "./cyclingPreferences";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { extend, plan, searchWarnings, updateBicycleEvidence, type SearchSession } from "./api";
-import { firstBoarding, laterDepartures } from "./laterDepartures";
+import {
+  extend,
+  geocode,
+  plan,
+  searchWarnings,
+  updateBicycleEvidence,
+  type SearchSession,
+} from "./api";
+import { originDeparture, laterDepartures } from "./laterDepartures";
 import type { Journey } from "./routing";
 import {
   metrics,
@@ -105,12 +109,13 @@ import JourneyTimeSummary from "./ui/JourneyTimeSummary";
 import { journeyTiming } from "./journeyTiming";
 import JourneyPrice from "./JourneyPrice";
 import CyclingDetails, { type CycleFocus, type NamedCycleRoute } from "./CyclingDetails";
-import { formatMinutes, type CyclingComparison, type Point } from "./routing";
+import { formatMinutes, haversineKm, type CyclingComparison, type Point } from "./routing";
 import { journeySteps } from "./itinerary";
 import { exploredStops } from "./mapData";
 import type { PlaceValue } from "./PlaceInput";
 import { KNOWN_PLACES, mapPlace, nameMapPlace, MAX_WAYPOINTS } from "./places";
-import { slopeSpeedKmh, type CyclingPace, type CyclingPreset } from "./cyclingPace";
+import { type CyclingPace, type CyclingPreset } from "./cyclingPace";
+import { automaticCyclingOptions, automaticCyclingTrip } from "./uiTripOptions";
 import { preferenceOptions, type CyclingPreference } from "./preferences";
 import { parseSwissDateTime, swissDateTimeInput } from "./departure";
 import { bicycleJourneySummary } from "./bicycleCarriage";
@@ -142,6 +147,7 @@ function CyclingCard({
   fastest,
   arriveBy,
   cyclingPosition,
+  bicycleAtStart = true,
   onSelect,
 }: {
   comparison: CyclingComparison;
@@ -152,6 +158,7 @@ function CyclingCard({
   fastest: boolean;
   arriveBy?: string;
   cyclingPosition: CyclingPosition;
+  bicycleAtStart?: boolean;
   onSelect: () => void;
 }) {
   return (
@@ -215,6 +222,11 @@ function CyclingCard({
           {cyclingPosition === "start-only" ? "before" : "after"} public transport.
         </span>
       )}
+      {!bicycleAtStart && (
+        <span className="comparison-caution">
+          Reference only: following this ride requires a bicycle at the starting point.
+        </span>
+      )}
       <span className="journey-plan-toggle">View cycling journey →</span>
     </button>
   );
@@ -228,7 +240,6 @@ function JourneyCard({
   comparison,
   fareProfile,
   takeBikeOnTransit = true,
-  extraTimeMinutes,
   hills,
   arriveBy,
   onSelect,
@@ -240,7 +251,6 @@ function JourneyCard({
   comparison: CyclingComparison | null;
   fareProfile: FareProfile;
   takeBikeOnTransit?: boolean;
-  extraTimeMinutes: number;
   hills?: HillPreferences;
   arriveBy?: string;
   onSelect: () => void;
@@ -254,17 +264,16 @@ function JourneyCard({
         win.extraMinutes === wins[0].extraMinutes &&
         win.climbingSaved === wins[0].climbingSaved,
     );
-  const prohibited = j.transitLegs.some(
-    (leg) =>
-      bicycleOnTransitLeg(leg, takeBikeOnTransit) &&
-      bicyclePermission(leg, fareProfile) === "prohibited",
+  const bicycleTransit = j.transitLegs.filter((leg) => bicycleOnTransitLeg(leg, takeBikeOnTransit));
+  const prohibited = bicycleTransit.some(
+    (leg) => bicyclePermission(leg, fareProfile) === "prohibited",
   );
   const m = metrics(j);
   const timing = journeyTiming(j, boardingMinutes, requestedStart);
-  const busSummary = bicycleJourneySummary(j.transitLegs, fareProfile, takeBikeOnTransit);
-  const verified = j.transitLegs
-    .filter((l) => bicycleOnTransitLeg(l, takeBikeOnTransit))
-    .every((l) => bicyclePermission(l, fareProfile) === "confirmed");
+  const busSummary = bicycleJourneySummary(bicycleTransit, fareProfile);
+  const verified = bicycleTransit.every(
+    (leg) => bicyclePermission(leg, fareProfile) === "confirmed",
+  );
   return (
     <button
       type="button"
@@ -277,22 +286,9 @@ function JourneyCard({
         <span className={`scope-win scope-${win.scope}`} key={win.scope}>
           <span className="category-badges">
             {win.categories.map((c) => (
-              <span key={c}>
-                {c === "Fastest"
-                  ? m.boardings
-                    ? "Earliest arrival with transit"
-                    : "Earliest arrival"
-                  : c}
-              </span>
+              <span key={c}>{c === "Fastest" ? "Earliest arrival with transit" : c}</span>
             ))}
           </span>
-          {win.categories.some((c) => c.startsWith("Least cycling")) && (
-            <span className="comparison-caution">
-              {arriveBy
-                ? `Among journeys leaving up to ${extraTimeMinutes} minutes before the latest departure in this group.`
-                : `Among journeys arriving up to ${extraTimeMinutes} minutes after the earliest arrival in this group.`}
-            </span>
-          )}
           {win.extraMinutes > 0 && (
             <span className="tradeoff">
               {arriveBy
@@ -313,7 +309,7 @@ function JourneyCard({
           ))}
         </span>
       ))}
-      {busSummary && (
+      {takeBikeOnTransit && busSummary && (
         <span
           className={`journey-permission permission-${prohibited ? "prohibited" : verified ? "confirmed" : "uncertain"}`}
         >
@@ -434,7 +430,9 @@ export default function App() {
   const [followSignedRoutes, setFollowSignedRoutes] = useState(false);
   const [routePreference, setRoutePreference] = useState<RoutePreference>("simplest");
   const [tripPreset, setTripPreset] = useState<TripPreset>("commuter");
-  const [objectives, setObjectives] = useState<readonly JourneyObjective[]>(DEFAULT_OBJECTIVES);
+  const [objectives, setObjectives] = useState<readonly JourneyObjective[]>(
+    TRIP_PRESETS.commuter.objectives,
+  );
   const [profileOpen, setProfileOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [mobileView, setMobileView] = useState<"planning" | "map" | "journey">("planning");
@@ -516,14 +514,13 @@ export default function App() {
     setPreferencesOpen(false);
   }
   const [endpoint, setEndpoint] = useState<EndpointPreference>("none");
-  const [cyclingPosition, setCyclingPosition] = useState<CyclingPosition>("anywhere");
   const [takeBikeOnTransit, setTakeBikeOnTransit] = useState(true);
   const [bicycleAtOrigin, setBicycleAtOrigin] = useState(!storedJourneys.library.parked);
-  const [maxWalkingMinutes, setMaxWalkingMinutes] = useState(30);
+  const [rainMode, setRainMode] = useState(false);
   const [bicycleScope, setBicycleScope] = useState<BicycleScope>("allow-uncertain");
   const [departureMode, setDepartureMode] = useState<"now" | "scheduled" | "arrival">("now");
   const [departureInput, setDepartureInput] = useState(() => swissDateTimeInput(new Date()));
-  const options = useMemo(() => {
+  const requestedOptions = useMemo(() => {
     const base = restoredOptions ?? {
       ...preferenceOptions(
         cycling,
@@ -532,19 +529,21 @@ export default function App() {
         bicycleScope,
         cyclingPace,
         routePreference,
-        cyclingPosition,
+        "anywhere",
         hills,
         climbOptimization,
         takeBikeOnTransit,
-        maxWalkingMinutes,
+        "unlimited",
         cyclingAmount,
-        bicycleAtOrigin,
       ),
       objectives,
       followSignedRoutes,
+      rainMode,
+      bicycleAtOrigin,
+      walkingOnly: false,
       fareProfile,
     };
-    return base;
+    return automaticCyclingOptions(base);
   }, [
     cycling,
     endpoint,
@@ -552,18 +551,17 @@ export default function App() {
     cyclingPace,
     routePreference,
     followSignedRoutes,
-    cyclingPosition,
     hills,
     climbOptimization,
     takeBikeOnTransit,
     bicycleAtOrigin,
-    maxWalkingMinutes,
+    rainMode,
     cyclingAmount,
     objectives,
     restoredOptions,
-    journeyLibrary.parked,
     fareProfile,
   ]);
+  const options = requestedOptions;
   const [session, setSession] = useState<SearchSession | null>(null);
   const [laterBatches, setLaterBatches] = useState<
     { key: string; session: SearchSession; categories: string[] }[]
@@ -582,17 +580,13 @@ export default function App() {
   const runId = useRef(0);
   const solution =
     mode === "extended" ? (session?.extended ?? session?.baseline) : session?.baseline;
-  const exclusions =
-    session &&
-    hasOriginBicycle(session.options) &&
-    session.options.takeBikeOnTransit !== false &&
-    !hasBicycleStopActions(session.waypoints ?? [])
-      ? bicycleExclusions(
-          [...session.network.edges.values()].map((e) => e.leg),
-          session.options.bicycleScope ?? "allow-uncertain",
-          session.options.fareProfile,
-        )
-      : null;
+  const exclusions = session
+    ? bicycleExclusions(
+        [...session.network.edges.values()].map((e) => e.leg),
+        session.options.bicycleScope ?? "allow-uncertain",
+        session.options.fareProfile,
+      )
+    : null;
   const confirmedSolution =
     mode === "extended"
       ? (session?.confirmed?.extended ?? session?.confirmed?.baseline)
@@ -696,7 +690,9 @@ export default function App() {
   }, [recommendation, session, laterBatches, mode, customJourneys, objectiveFares.context]);
   const proposals = proposalEntries.map((entry) => entry.proposal);
   const missingClimbing = climbingNotice(session?.options ?? options, proposals);
-  const cyclingReference = customCycling ?? session?.cyclingComparison ?? null;
+  const cyclingReference = session?.options.cyclingFinished
+    ? null
+    : (customCycling ?? session?.cyclingComparison ?? null);
   const cyclingFastest =
     (session?.options.cyclingPosition ?? "anywhere") === "anywhere" &&
     !!session &&
@@ -712,19 +708,28 @@ export default function App() {
         ? !!cyclingReference.departure && +cyclingReference.departure >= +p.journey.startTime
         : cyclingReference.minutes <= p.journey.totalMinutes,
     );
+  const selectedJourneyUnavailable =
+    selectedId !== null &&
+    selectedId !== BIKE_ONLY_ID &&
+    !proposals.some((proposal) => proposal.journey.id === selectedId);
   const rawSelected =
-    selectedId === BIKE_ONLY_ID || (selectedId === null && cyclingFastest)
+    selectedJourneyUnavailable ||
+    (selectedId === BIKE_ONLY_ID && !!cyclingReference) ||
+    (selectedId === null && cyclingFastest)
       ? null
       : (proposals.find((p) => p.journey.id === selectedId)?.journey ??
         proposals[0]?.journey ??
         null);
-  const bikeOnlySelected = !!session && rawSelected === null;
+  const bikeOnlySelected =
+    !selectedJourneyUnavailable && !!session && !!cyclingReference && rawSelected === null;
   const selectedSource =
     proposalEntries.find((entry) => entry.proposal.journey.id === rawSelected?.id)?.source ??
     session;
   const navigationKey = selectedSource
     ? JSON.stringify([
-        rawSelected?.id ?? BIKE_ONLY_ID,
+        selectedJourneyUnavailable
+          ? `unavailable:${selectedId}`
+          : (rawSelected?.id ?? BIKE_ONLY_ID),
         selectedSource.start,
         selectedSource.origin.lat,
         selectedSource.origin.lon,
@@ -771,7 +776,9 @@ export default function App() {
           cycling: bikeOnlySelected ? cyclingReference : null,
           origin: selectedSource.origin,
           destination: selectedSource.destination,
-          waypoints: selectedSource.waypoints ?? [],
+          waypoints: bikeOnlySelected
+            ? (selectedSource.waypoints ?? []).filter((point) => !point.bicyclePickup)
+            : (selectedSource.waypoints ?? []),
           options: selectedSource.options,
           mode,
           start: selectedSource.start,
@@ -823,24 +830,30 @@ export default function App() {
       setFareProfile(readFareProfile(next.fareProfile));
       setAge(next.fareProfile.age ?? null);
     }
-    setRestoredOptions(next);
+    // Legacy pickup is restored as an ordinary visible stop. Saved snapshots
+    // keep their original options; only subsequent form requests use this copy.
+    setRestoredOptions({
+      ...next,
+      bicycleAtOrigin: hasOriginBicycle(next),
+      walkingOnly: false,
+      bicyclePickup: undefined,
+    });
     setTripPreset("personalized");
     setCyclingAmount(
       (next.minBikeMinutes ?? 0) > 0
         ? { mode: "at-least", minutes: next.minBikeMinutes! }
         : { mode: "at-most", minutes: next.maxBikeMinutes },
     );
-    setCyclingPosition(next.cyclingPosition ?? "anywhere");
     setTakeBikeOnTransit(next.takeBikeOnTransit !== false);
     setBicycleAtOrigin(hasOriginBicycle(next));
-    setMaxWalkingMinutes(next.maxWalkingMinutes ?? 30);
+    setRainMode(next.rainMode ?? false);
     setEndpoint(next.endpointPreference);
     setBicycleScope(next.bicycleScope ?? "allow-uncertain");
     setRoutePreference(next.cyclingRoutePreference ?? "simplest");
     setFollowSignedRoutes(next.followSignedRoutes ?? false);
     setHills({ ...(next.hills ?? DEFAULT_HILLS) });
     setClimbOptimization(next.climbOptimization ?? false);
-    setObjectives(next.objectives ?? DEFAULT_OBJECTIVES);
+    setObjectives(requestedObjectives(next));
     if (next.cyclingPace) {
       setCyclingPace({ ...next.cyclingPace });
       setRidingPreset("custom");
@@ -908,9 +921,9 @@ export default function App() {
     };
     invalidate();
     const saved = rememberParking(parked);
-    setBicycleAtOrigin(false);
     setFromInput({ text: place.label, place });
     setViaInputs([]);
+    setBicycleAtOrigin(false);
     setDepartureMode("now");
     showMobileView("planning");
     return saved;
@@ -946,10 +959,10 @@ export default function App() {
     const parked = journeyLibrary.parked;
     if (!parked || loading) return;
     invalidate();
-    setBicycleAtOrigin(false);
     setToInput({ text: parked.place.label, place: parked.place });
     setFromInput({ text: "" });
     setViaInputs([]);
+    setBicycleAtOrigin(false);
     setDepartureMode("now");
     setBikeNotice(
       "Finding your current departure point. Review From and the travel time, then Find journey to return to your bicycle.",
@@ -962,13 +975,14 @@ export default function App() {
     if (!parked || loading) return;
     invalidate();
     rememberParking(null);
-    if (parked.cyclingOptions)
-      restoreRoutingOptions({
-        ...parked.cyclingOptions,
-        bicycleAtOrigin: true,
-        walkingOnly: false,
-      });
-    setBicycleAtOrigin(true);
+    const collectedOptions = parked.cyclingOptions ?? requestedOptions;
+    restoreRoutingOptions({
+      ...collectedOptions,
+      bicycleAtOrigin: true,
+      bicycleCollectedAt: parked.place,
+      bicyclePickup: undefined,
+      walkingOnly: false,
+    });
     setFromInput({ text: parked.place.label, place: parked.place });
     if (parked.returnTo) setToInput({ text: parked.returnTo.label, place: parked.returnTo });
     setViaInputs([]);
@@ -1013,7 +1027,7 @@ export default function App() {
     let request;
     try {
       request = navigationReplan(
-        active.trip,
+        automaticCyclingTrip(active.trip),
         active.index,
         active.onboard,
         active.progress,
@@ -1045,6 +1059,8 @@ export default function App() {
       const choices =
         request.mode === "extended" ? (result.extended ?? result.baseline) : result.baseline;
       const cyclingFits =
+        !request.options.cyclingFinished &&
+        hasOriginBicycle(request.options) &&
         !!result.cyclingComparison?.routes?.length &&
         !result.cyclingComparison.outsideTimeWindow &&
         cyclingDurationFits(
@@ -1134,12 +1150,19 @@ export default function App() {
       );
       return;
     }
-    updateBicycleEvidence(source, leg, evidence, (next) => {
-      if (batch)
-        setLaterBatches((current) =>
-          current.map((item) => (item.key === batch ? { ...item, session: next } : item)),
-        );
-      else setSession((current) => (current?.network === source.network ? next : current));
+    void Promise.resolve(
+      updateBicycleEvidence(source, leg, evidence, (next) => {
+        if (batch)
+          setLaterBatches((current) =>
+            current.map((item) => (item.key === batch ? { ...item, session: next } : item)),
+          );
+        else setSession((current) => (current?.network === source.network ? next : current));
+      }),
+    ).catch((failure: unknown) => {
+      if (failure instanceof Error && failure.name === "AbortError") return;
+      setError(
+        "The bicycle check could not refresh the journey options. Search again to use the latest conditions.",
+      );
     });
   }
   function applyCyclingChange(edit: AppliedCyclingEdit) {
@@ -1297,15 +1320,7 @@ export default function App() {
                 ...current,
                 origin: current.origin === place ? named : current.origin,
                 destination: current.destination === place ? named : current.destination,
-                waypoints: current.waypoints?.map((p) =>
-                  p === place
-                    ? {
-                        ...named,
-                        ...(p.bicycleAction ? { bicycleAction: p.bicycleAction } : {}),
-                        ...(p.visit ? { visit: p.visit } : {}),
-                      }
-                    : p,
-                ),
+                waypoints: current.waypoints?.map((p) => (p === place ? { ...p, ...named } : p)),
               }
             : current,
         );
@@ -1364,6 +1379,10 @@ export default function App() {
     try {
       const start = departureMode === "now" ? new Date() : parseSwissDateTime(departureInput);
       bicycleAtDestination(viaInputs, hasOriginBicycle(options));
+      const waypoints = await resolveWaypointInputs(viaInputs, (text) =>
+        geocode(text, abort.signal),
+      );
+      if (abort.signal.aborted) return;
       const next = await plan(
         fromInput.place ?? fromInput.text.trim(),
         toInput.place ?? toInput.text.trim(),
@@ -1378,7 +1397,8 @@ export default function App() {
         },
         {
           ...(departureMode === "arrival" ? { arriveBy: start } : { start }),
-          waypoints: await resolveWaypointInputs(viaInputs, (text) => geocode(text, abort.signal)),
+          waypoints,
+          acquisitionDepth: "initial",
           onTiming: (report) => {
             if (timingController.current === abort) setTimingReport(report);
           },
@@ -1391,6 +1411,60 @@ export default function App() {
     } catch (e) {
       if (id === runId.current && !abort.signal.aborted)
         setError(e instanceof Error ? e.message : "Search failed. Please try again.");
+    } finally {
+      if (id === runId.current) setLoading(false);
+    }
+  }
+  async function searchMoreAlternatives() {
+    if (loading || !session?.moreAlternativesAvailable) return;
+    const previous = session,
+      abort = new AbortController(),
+      id = ++runId.current;
+    controller.current?.abort();
+    controller.current = abort;
+    timingController.current = abort;
+    setError("");
+    setLoading(true);
+    setProgress("Comparing more boarding points and cycling finishes…");
+    let publishedReplacement = false;
+    try {
+      const next = await plan(
+        previous.origin,
+        previous.destination,
+        mode,
+        previous.options,
+        abort.signal,
+        (message) => {
+          if (id === runId.current) setProgress(message);
+        },
+        (result) => {
+          if (id !== runId.current) return;
+          // Keep the initial choices during empty setup. Once the new graph
+          // publishes results, every later update (including a ban) takes effect.
+          if (result.baseline.journeys.length) publishedReplacement = true;
+          if (publishedReplacement) setSession(result);
+        },
+        {
+          start: previous.start,
+          waypoints: previous.waypoints,
+          previous,
+          acquisitionDepth: "full",
+          onTiming: (report) => {
+            if (timingController.current === abort) setTimingReport(report);
+          },
+        },
+      );
+      if (id === runId.current) {
+        setSession(next);
+        setProgress("");
+      }
+    } catch (error) {
+      if (id === runId.current && !abort.signal.aborted)
+        setError(
+          error instanceof Error
+            ? error.message
+            : "Additional alternatives could not be checked. The completed choices are kept.",
+        );
     } finally {
       if (id === runId.current) setLoading(false);
     }
@@ -1456,8 +1530,8 @@ export default function App() {
       )
       .reduce(
         (latest, entry) =>
-          +(firstBoarding(entry.proposal.journey) ?? 0) >
-          +(firstBoarding(latest.proposal.journey) ?? 0)
+          +originDeparture(entry.proposal.journey, entry.source.options.boardingMinutes) >
+          +originDeparture(latest.proposal.journey, latest.source.options.boardingMinutes)
             ? entry
             : latest,
         { proposal, source, batch: "" },
@@ -1497,8 +1571,10 @@ export default function App() {
         setLaterNotices((current) => ({
           ...current,
           [proposal.journey.id]: found
-            ? "Later options are shown below. Your earlier journeys are kept."
-            : "No later departure was found in this limited search. Your earlier journeys are kept.",
+            ? "Later departures for the same goals are shown below. Each search uses its own fastest reference and the same allowance. Your earlier journeys are kept."
+            : source.options.arriveBy
+              ? "No later departure for these goals was found before your arrival deadline. Your earlier journeys are kept."
+              : "No later departure for these goals was found in this limited search. Your earlier journeys are kept.",
         }));
       }
     } catch (error) {
@@ -1546,45 +1622,6 @@ export default function App() {
       )}
       <main id="top">
         <section className="planner-panel" id="planning-panel" aria-label="Journey planning">
-          <SavedJourneys
-            journeys={journeyLibrary.journeys}
-            selectedName={
-              selectedTrip ? `${selectedTrip.origin.label} → ${selectedTrip.destination.label}` : ""
-            }
-            canSave={!!selectedTrip}
-            busy={loading || locating}
-            notice={savedNotice}
-            onSave={saveSelectedJourney}
-            onOpen={(entry) => openSavedJourney(entry)}
-            onPlan={(entry) => openSavedJourney(entry, true)}
-            onRename={(id, name) =>
-              persistJourneys({
-                ...journeyLibrary,
-                journeys: journeyLibrary.journeys.map((j) =>
-                  j.id === id ? { ...j, name: name.trim().slice(0, 100) } : j,
-                ),
-              })
-            }
-            onDelete={(id) =>
-              persistJourneys({
-                ...journeyLibrary,
-                journeys: journeyLibrary.journeys.filter((j) => j.id !== id),
-              })
-            }
-          />
-          <BicycleStatus
-            parked={journeyLibrary.parked}
-            busy={loading || locating}
-            notice={bikeNotice}
-            walkingMinutes={maxWalkingMinutes}
-            onWalkingMinutes={(minutes) => {
-              invalidate();
-              setMaxWalkingMinutes(minutes);
-            }}
-            onRecordHere={() => void recordParkingHere()}
-            onReturn={returnToBicycle}
-            onCollected={collectBicycle}
-          />
           <PlannerForm
             loading={loading}
             locating={locating}
@@ -1616,12 +1653,10 @@ export default function App() {
                       inputs.map((item) => (item.id === id ? { ...item, value } : item)),
                     );
                   }}
-                  onBicycleAction={(id, action) => {
+                  onBicycleAction={(id, bicycleAction) => {
                     invalidate();
                     setViaInputs((inputs) =>
-                      inputs.map((input) =>
-                        input.id === id ? { ...input, bicycleAction: action } : input,
-                      ),
+                      inputs.map((item) => (item.id === id ? { ...item, bicycleAction } : item)),
                     );
                   }}
                   onReverse={() => {
@@ -1630,13 +1665,18 @@ export default function App() {
                       invalidate();
                       setFromInput(toInput);
                       setToInput(fromInput);
-                      setViaInputs(reversed.vias);
                       setBicycleAtOrigin(reversed.bicycleAtOrigin);
+                      setViaInputs(reversed.vias);
+                      setPointNotice(
+                        viaInputs.some((input) => input.bicycleAction)
+                          ? "Route reversed. Starting bike status and pickup or leave actions follow the return journey."
+                          : "",
+                      );
                     } catch (error) {
                       setError(
                         error instanceof Error
                           ? error.message
-                          : "Check the bicycle actions before reversing.",
+                          : "Check the bike actions before reversing this route.",
                       );
                     }
                   }}
@@ -1647,7 +1687,6 @@ export default function App() {
                     setViaInputs((inputs) => inputs.filter((item) => item.id !== id));
                   }}
                   onMove={moveWaypoint}
-                  onChooseMap={() => showMobileView("map")}
                 />
               ),
               departure: (
@@ -1673,29 +1712,21 @@ export default function App() {
               ),
               presets: (
                 <>
-                  <TripPresetPicker
-                    value={tripPreset}
-                    disabled={loading}
-                    onChange={choosePreset}
-                    library={profileLibrary}
-                    settings={tripPersonal}
-                    notice={profileNotice}
-                    onSelectProfile={(activeId) =>
-                      updateProfiles({ ...profileLibrary, activeId }, "select")
-                    }
-                  />
+                  <TripPresetPicker value={tripPreset} disabled={loading} onChange={choosePreset} />
+                </>
+              ),
+              objectives:
+                tripPreset === "personalized" ? (
                   <JourneyObjectives
                     value={objectives}
-                    personalized={tripPreset === "personalized"}
+                    preset={tripPreset}
                     disabled={loading}
                     onChange={(next) => {
                       invalidate();
                       setObjectives(next);
-                      setTripPreset("personalized");
                     }}
                   />
-                </>
-              ),
+                ) : null,
               preferences: (
                 <TripPreferences
                   open={preferencesOpen}
@@ -1709,165 +1740,97 @@ export default function App() {
                   onFollowSignedRoutes={(enabled) => {
                     invalidate();
                     setFollowSignedRoutes(enabled);
-                    setTripPreset("personalized");
                   }}
                   cyclingAmount={cyclingAmount}
                   endpoint={endpoint}
-                  cyclingPosition={cyclingPosition}
                   takeBikeOnTransit={takeBikeOnTransit}
                   bicycleAtOrigin={bicycleAtOrigin}
+                  rainMode={rainMode}
                   onBicycleAtOrigin={(available) => {
                     invalidate();
                     setBicycleAtOrigin(available);
-                    setTripPreset("personalized");
                   }}
-                  maxWalkingMinutes={maxWalkingMinutes}
+                  onRainMode={(enabled) => {
+                    invalidate();
+                    setRainMode(enabled);
+                  }}
                   onBikeOnTransit={(enabled) => {
                     invalidate();
                     setTakeBikeOnTransit(enabled);
-                    setTripPreset("personalized");
-                  }}
-                  onWalkingMinutes={(minutes) => {
-                    invalidate();
-                    setMaxWalkingMinutes(minutes);
-                    setTripPreset("personalized");
+                    if (!enabled) {
+                      setMode("baseline");
+                      setPreferencesOpen(true);
+                    }
                   }}
                   hills={hills}
                   climbOptimization={climbOptimization}
                   onHills={(next) => {
                     invalidate();
                     setHills(next);
-                    setTripPreset("personalized");
                   }}
                   onClimbOptimization={(enabled) => {
                     invalidate();
                     setClimbOptimization(enabled);
-                    setTripPreset("personalized");
-                  }}
-                  onPosition={(position) => {
-                    invalidate();
-                    setCyclingPosition(position);
-                    if (position !== "anywhere") setMode("baseline");
-                    setTripPreset("personalized");
                   }}
                   onMode={(next) => void changeMode(next)}
                   onScope={(scope) => {
                     invalidate();
                     setBicycleScope(scope);
-                    setTripPreset("personalized");
                   }}
                   onRoute={(route) => {
                     invalidate();
                     setRoutePreference(route);
-                    setTripPreset("personalized");
                   }}
                   onCyclingAmount={(amount) => {
                     invalidate();
                     setCyclingAmount(amount);
-                    setTripPreset("personalized");
                   }}
                   onEndpoint={(preference) => {
                     invalidate();
                     setEndpoint(preference);
-                    setTripPreset("personalized");
                   }}
                 />
               ),
             }}
           />
-          <details className="planning-notes">
-            <summary>Planning notes &amp; assumptions</summary>
-            <p id="cycling-pace-help">
-              These are flat-ground pace presets, not fitness ratings. Choose one and adjust it to
-              your usual moving speed. Climbs are calculated from your riding power, so stronger
-              riders gain more uphill.
-              {cyclingPace.electricAssist
-                ? " Electric assistance adds climbing power and fades near 25 km/h."
-                : " Descents can be faster than your flat pace."}{" "}
-              This setting changes station access, transfers and arrival times. Wind, traffic stops
-              and battery range are not modelled.
-            </p>
-            {Number.isFinite(cyclingPace.flatSpeedKmh) &&
-              cyclingPace.flatSpeedKmh >= 8 &&
-              cyclingPace.flatSpeedKmh <= 35 && (
-                <details className="pace-model">
-                  <summary>How hills change your speed</summary>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Terrain</th>
-                        <th scope="col">Estimated speed</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[
-                        [0, "Flat"],
-                        [0.03, "3% climb"],
-                        [0.06, "6% climb"],
-                        [0.1, "10% climb"],
-                      ].map(([grade, label]) => (
-                        <tr key={label}>
-                          <th scope="row">{label}</th>
-                          <td>{slopeSpeedKmh(Number(grade), cyclingPace).toFixed(1)} km/h</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <p>
-                    Planning assumptions: rider plus bicycle{" "}
-                    {cyclingPace.electricAssist ? "105" : "90"} kg; touring-bike rolling and air
-                    resistance.
-                    {cyclingPace.electricAssist &&
-                      " The model adds up to 250 W of climbing help, fading between 20 and 25 km/h; actual motors and assistance settings vary."}{" "}
-                    Downhill speed is capped at 45 km/h. Missing elevation uses flat-ground speed.
-                  </p>
-                </details>
-              )}
-            <p>
-              {cyclingAmount.mode === "none"
-                ? "No separate cycling duration preference; shorter and longer rides are eligible."
-                : `${cyclingAmount.mode === "at-most" ? "At most" : "At least"} ${Number.isFinite(cyclingAmount.minutes) ? cyclingAmount.minutes : "…"} minutes across all cycling sections.`}{" "}
-              Up to {options.maxBoardings} boardings and {options.horizonMinutes / 60} hours
-              overall, including waiting.
-            </p>
-
-            <p>
-              You can choose a past departure or arrival when timetable data is available. Online
-              fares can only be requested for future departures.
-            </p>
-            <div className="assumptions">
-              <span>
-                <b>{cyclingPace.electricAssist ? "Electric bike" : "Bicycle"}</b> ·{" "}
-                {cyclingPace.flatSpeedKmh || "—"} km/h on flat ground
-              </span>
-              <span>
-                <b>3 min</b> before each boarding
-              </span>
-              <span>
-                <b>
-                  {session
-                    ? session.options.arriveBy
-                      ? `Arrive by ${day.format(new Date(session.options.arriveBy))}, ${clock.format(new Date(session.options.arriveBy))}`
-                      : `${day.format(session.start)}, ${clock.format(session.start)}`
-                    : departureMode === "now"
-                      ? "Leave now"
-                      : departureMode === "arrival"
-                        ? "Chosen arrival"
-                        : "Chosen departure"}
-                </b>{" "}
-                · Swiss time
-              </span>
-              <span>
-                {session?.options.arriveBy || departureMode === "arrival"
-                  ? "Search up to "
-                  : "Arrival within "}
-                <b>{options.horizonMinutes / 60} hours</b>
-                {session?.options.arriveBy || departureMode === "arrival"
-                  ? " before arrival"
-                  : " · includes overnight waiting"}
-              </span>
-            </div>
-          </details>
+          <div className="planner-saved-tools" aria-label="Saved journeys and bicycle parking">
+            <SavedJourneys
+              journeys={journeyLibrary.journeys}
+              selectedName={
+                selectedTrip
+                  ? `${selectedTrip.origin.label} → ${selectedTrip.destination.label}`
+                  : ""
+              }
+              canSave={!!selectedTrip}
+              busy={loading || locating}
+              notice={savedNotice}
+              onSave={saveSelectedJourney}
+              onOpen={(entry) => openSavedJourney(entry)}
+              onPlan={(entry) => openSavedJourney(entry, true)}
+              onRename={(id, name) =>
+                persistJourneys({
+                  ...journeyLibrary,
+                  journeys: journeyLibrary.journeys.map((j) =>
+                    j.id === id ? { ...j, name: name.trim().slice(0, 100) } : j,
+                  ),
+                })
+              }
+              onDelete={(id) =>
+                persistJourneys({
+                  ...journeyLibrary,
+                  journeys: journeyLibrary.journeys.filter((j) => j.id !== id),
+                })
+              }
+            />
+            <BicycleStatus
+              parked={journeyLibrary.parked}
+              busy={loading || locating}
+              notice={bikeNotice}
+              onRecordHere={() => void recordParkingHere()}
+              onReturn={returnToBicycle}
+              onCollected={collectBicycle}
+            />
+          </div>
           {loading && (
             <div className="loading-block" role="status">
               <div className="progress-track">
@@ -1904,7 +1867,35 @@ export default function App() {
                   <p className="eyebrow">{mode} results</p>
                   <h2>Your journey options</h2>
                 </div>
+                {mode === "baseline" && session.moreAlternativesAvailable && (
+                  <button
+                    type="button"
+                    className="secondary"
+                    disabled={loading}
+                    onClick={() => void searchMoreAlternatives()}
+                  >
+                    Search more alternatives
+                  </button>
+                )}
               </div>
+              {mode === "baseline" && session.moreAlternativesAvailable && !loading && (
+                <p className="comparison-note">
+                  Initial search complete. More boarding points and cycling finishes can still
+                  change these recommendations. Choose Search more alternatives to compare them.
+                </p>
+              )}
+              {session.evidencePending && (
+                <p className="comparison-note" role="status">
+                  Checking bicycle access on the leading options. Unverified access stays labelled;
+                  results may change.
+                </p>
+              )}
+              {selectedJourneyUnavailable && (
+                <p className="notice" role="status">
+                  Your selected journey is no longer among the current options after updated checks
+                  or ranking. Choose another journey below.
+                </p>
+              )}
               {exclusions && exclusions.prohibited + exclusions.uncertain > 0 && (
                 <div className="bus-search-note" role="status">
                   <strong>Bicycle access filter</strong>
@@ -1923,6 +1914,9 @@ export default function App() {
                     </p>
                   )}
                 </div>
+              )}
+              {!proposals.length && !loading && !solution?.journeys.length && (
+                <EmptyResults session={session} mode={mode} />
               )}
               {warnings.length > 0 && (
                 <details className="search-notice" open={!proposals.length}>
@@ -1948,7 +1942,8 @@ export default function App() {
                     : objectiveFares.loading
                       ? `Checking fare combinations: ${objectiveFares.checked} of ${objectiveFares.total} completed.`
                       : `${objectiveFares.checked} fare combination${objectiveFares.checked === 1 ? "" : "s"} checked online. Published complete prices are also compared.`}{" "}
-                  Only complete additional totals can win; online quotes are test estimates.
+                  Only complete flexible-ticket totals can win this comparison; online quotes are
+                  test estimates.
                   {objectiveFares.eligible > objectiveFares.total &&
                     " Some fare combinations were outside the comparison limit."}
                 </p>
@@ -1967,22 +1962,12 @@ export default function App() {
                         : objective === "cheapest"
                           ? "no complete comparable total is available for the checked alternatives."
                           : objective === "less-traffic"
-                            ? "mapped road information is incomplete for the checked alternatives."
-                            : "no eligible alternative has known reservation requirements for every service."}
+                            ? "no riding alternative has enough mapped road and rail information for a verified comparison."
+                            : objective === "less-effort"
+                              ? "elevation or active-travel information is incomplete for the checked alternatives."
+                              : "no eligible alternative has known reservation requirements for every service."}
                     </p>
                   ))}
-              {!proposals.length && !loading && !solution?.journeys.length && (
-                <p className="empty-results">
-                  {warnings.length
-                    ? "Some timetable or cycling data was unavailable. Please try this journey again."
-                    : `No journey was found with your cycling limits, bicycle-access choice and ${session.options.horizonMinutes / 60}-hour arrival window. ${
-                        session.options.maxBikeMinutes < session.options.horizonMinutes ||
-                        (session.options.minBikeMinutes ?? 0) > 0
-                          ? "Try No preference under How much cycling, or a different departure time."
-                          : "Try a different departure time or nearby stops."
-                      } This limited search can miss connections.`}
-                </p>
-              )}
               {!proposals.length && loading && (
                 <p className="comparison-note">
                   Checking cycling paths and train connections. Options appear as they are found.
@@ -2031,11 +2016,11 @@ export default function App() {
                   ))}
                   {session.options.takeBikeOnTransit !== false && (
                     <p className="comparison-caution">
-                      Verified access means bicycles are permitted on every service carrying your
-                      bicycle, based on service data or applicable published operator rules. Open a
-                      journey for ticket and reservation requirements. Unknown ticket or reservation
-                      details do not change verified permission. Permission does not reserve a
-                      place.
+                      Verified access means bicycles are permitted on every transit leg where you
+                      have your bicycle, based on service data or applicable published operator
+                      rules. Open a journey for ticket and reservation requirements. Unknown ticket
+                      or reservation details do not change verified permission. Permission does not
+                      reserve a place.
                     </p>
                   )}
                 </div>
@@ -2056,17 +2041,15 @@ export default function App() {
                   )}
                 {proposals.length > 0 && (
                   <p className="result-explanation">
-                    Results use your{" "}
-                    {session.options.takeBikeOnTransit === false
-                      ? "passenger-only transit choice"
-                      : "bicycle-access choice"}{" "}
-                    for your selected objectives. Boardings include the first vehicle.{" "}
+                    All selected goals share one whole-trip allowance: up to 25% extra time, capped
+                    at 2 hours, compared with the fastest found transit journey. Waiting before
+                    leaving is excluded.{" "}
                     {session.options.arriveBy
-                      ? `All transit journeys meet your arrival deadline. The general alternative window is ${session.options.extraTimeMinutes} minutes before the latest eligible departure.`
-                      : `The general alternative window is ${session.options.extraTimeMinutes} minutes after the fastest eligible transit arrival.`}{" "}
-                    {wantsObjective(session.options, "fewer-boardings") &&
-                      "Fewer boardings uses its own 25% extra-time window and may exceed the general window on long journeys. "}
-                    Cycling only remains a separate comparison.
+                      ? "Alternatives may require leaving earlier; your arrival deadline stays fixed. "
+                      : "Alternatives may arrive later within that allowance. "}
+                    {session.options.cyclingFinished
+                      ? "No further cycling is allowed in this continuation."
+                      : "Cycling only remains a separate comparison."}
                   </p>
                 )}
               </InfoDisclosure>
@@ -2082,18 +2065,33 @@ export default function App() {
                     minBikeMinutes={session.options.minBikeMinutes ?? 0}
                     fastest={cyclingFastest}
                     cyclingPosition={session.options.cyclingPosition ?? "anywhere"}
+                    bicycleAtStart={hasOriginBicycle(session.options)}
                     onSelect={() => openJourney(BIKE_ONLY_ID)}
                   />
                 ) : (
                   <div className="cycling-unavailable" role="status">
                     <strong>Cycling only</strong>
                     <p>
-                      {session.cyclingStatus === "loading" && loading
-                        ? "Finding a route along roads and paths…"
-                        : ([...(session.comparisonClient?.failedLinks.values() ?? [])][0]
-                            ?.message ??
-                          "A complete cycling route is unavailable. No straight-line route has been substituted.")}
+                      {session.options.cyclingFinished
+                        ? "No further cycling is allowed in this continuation."
+                        : session.cyclingStatus === "loading" && loading
+                          ? "Finding a route along roads and paths…"
+                          : ([...(session.comparisonClient?.failedLinks.values() ?? [])][0]
+                              ?.message ??
+                            (session.searchIncomplete
+                              ? "The search time limit was reached before a complete cycling path was checked. Search again to retry; this does not mean no path exists."
+                              : "A complete cycling route is unavailable. No straight-line route has been substituted."))}
                     </p>
+                    <NearbyCyclingAccess
+                      failures={[...(session.comparisonClient?.failedLinks.values() ?? [])]}
+                      origin={session.origin}
+                      destination={session.destination}
+                      fixedBicycleStart={
+                        !!session.options.bicyclePickup || !!session.options.bicycleCollectedAt
+                      }
+                      disabled={loading}
+                      onChoose={setMapPoint}
+                    />
                   </div>
                 )}
                 {proposalEntries.map(({ proposal, source, batch }) => {
@@ -2114,7 +2112,6 @@ export default function App() {
                             : proposal
                         }
                         selected={selected?.id === j.id}
-                        extraTimeMinutes={source.options.extraTimeMinutes}
                         hills={source.options.hills}
                         arriveBy={source.options.arriveBy}
                         requestedStart={source.start}
@@ -2135,21 +2132,26 @@ export default function App() {
                         >
                           View map
                         </button>
-                        <a href="https://www.sbb.ch/en" target="_blank" rel="noreferrer">
-                          Tickets at CFF / SBB ↗
-                        </a>
+                        <SbbJourneyLinks
+                          legs={j.transitLegs}
+                          takeBike={source.options.takeBikeOnTransit !== false}
+                          profile={fareProfile}
+                        />
                       </div>
-                      {batch !== "custom" && !source.options.arriveBy && (
-                        <button
-                          type="button"
-                          className="more-departures"
-                          disabled={loading}
-                          aria-label={`More later departures for ${proposal.categories.join(" and ")}`}
-                          onClick={() => void showLater(source, proposal)}
-                        >
-                          More · later departures
-                        </button>
-                      )}
+                      {batch !== "custom" &&
+                        j.transitLegs.some((leg) => leg.mode === "transit") && (
+                          <button
+                            type="button"
+                            className="more-departures"
+                            disabled={loading}
+                            aria-label={`More later departures for ${proposal.categories.join(" and ")}`}
+                            onClick={() => void showLater(source, proposal)}
+                          >
+                            {source.options.arriveBy
+                              ? "Later departure · same goals and deadline"
+                              : "Later departure · same goals"}
+                          </button>
+                        )}
                       {laterNotices[j.id] && (
                         <p className="later-notice" role="status">
                           {laterNotices[j.id]}
@@ -2230,8 +2232,11 @@ export default function App() {
           )}
           {!bicycleAvailable && (
             <p className="notice">
-              Your bicycle is recorded as parked elsewhere. You can inspect this itinerary; collect
-              your bicycle before following a route that needs it.
+              {journeyLibrary.parked
+                ? "Your bicycle is recorded as parked elsewhere. You can inspect this itinerary; collect your bicycle before following a route that needs it."
+                : selectedTrip?.cycling
+                  ? "This bike-only reference requires a bicycle at the starting point. Change your starting bike status before following it."
+                  : "Review the starting bike status and pickup or leave stops in Plan again before following this itinerary."}
             </p>
           )}
           <JourneyNavigation
@@ -2377,6 +2382,12 @@ export default function App() {
             <h2 id="journey-details-heading" tabIndex={-1}>
               Your journey
             </h2>
+            {selectedJourneyUnavailable && (
+              <p className="notice" role="status">
+                Updated checks or ranking removed the journey you selected. Return to the options
+                and choose another journey.
+              </p>
+            )}
             {selected && selectedSource && selectedTiming ? (
               <>
                 <p>
@@ -2397,8 +2408,6 @@ export default function App() {
                   boardingMinutes={selectedSource.options.boardingMinutes}
                   fareProfile={fareProfile}
                   takeBikeOnTransit={selectedSource.options.takeBikeOnTransit !== false}
-                  walkingOnly={selectedSource.options.walkingOnly}
-                  cyclingPosition={selectedSource.options.cyclingPosition}
                   onEvidence={updateSelectedEvidence}
                 />
               </>

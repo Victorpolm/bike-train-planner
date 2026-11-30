@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { categorize, compareModels, DEFAULT_OPTIONS, emptyNetwork, solve, validateOptions, type Network, type Options } from "./model.ts";
+import { categorize, compareModels, DEFAULT_OPTIONS, emptyNetwork, objectiveComparison, solve, validateOptions, type Network, type Options } from "./model.ts";
 import { solveWaypoints } from "./waypoints.ts";
 import { cyclingKey, zeroCycling } from "./cycling.ts";
 import { journeySteps } from "./itinerary.ts";
@@ -75,8 +75,11 @@ it("ranks the latest feasible departure ahead of a shorter trip that leaves earl
   const p = categorize(solve(n, a, home, start, options, "baseline").journeys, options);
   const latest = p.find(p => p.categories.includes("Leave latest"))!;
   assert.equal(+latest.journey.startTime, +at(27));
-  assert.ok(p.some(p => p.extraMinutes === 10));
-  assert.ok(categorize(solve(n, a, home, start, options, "baseline").journeys, { ...options, extraTimeMinutes: 5 }).every(p => p.extraMinutes <= 5));
+  const comparison = objectiveComparison(solve(n, a, home, start, options, "baseline").journeys, options);
+  assert.ok(comparison.pool.some(j => comparison.extraTime(j) === 10));
+  assert.equal(comparison.allowance, 18.25);
+  const summary = (cards: ReturnType<typeof categorize>) => cards.map(card => [card.journey.id, card.categories, card.extraMinutes]);
+  assert.deepEqual(summary(categorize(comparison.pool, { ...options, extraTimeMinutes: 5 })), summary(p), "A legacy saved custom window does not create a second allowance.");
 });
 it("accepts only timezone-qualified arrival deadlines", () => {
   for (const arriveBy of ["tomorrow", "2026-10-05T10:00", "2026-10-05", "invalidZ"])

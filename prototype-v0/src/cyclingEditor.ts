@@ -6,6 +6,7 @@ import { earlierJourneyStart, journeyTiming } from "./journeyTiming.ts";
 import { visitHours } from "./facilityHours.ts";
 import { bicycleActionLinkChecked, metrics, validateOptions, type Options } from "./model.ts";
 import { bicycleStopAction } from "./bicycleAvailability.ts";
+import { walkingLimit } from "./walking.ts";
 import { haversineKm, type CyclingComparison, type FacilityVisit, type Journey, type Place, type TransitLeg } from "./routing.ts";
 
 export const MAX_SHAPING_POINTS = 6;
@@ -65,8 +66,9 @@ export function applyCyclingEdit(context: EditContext, stage: DetourStage, route
     throw new Error("A complete usable cycling path is required.");
   if (options.cyclingFinished && routes.some(r => r.minutes > 0))
     throw new Error("Cycling has already finished for this journey. Replan to change that restriction.");
-  if (routes.reduce((sum, route) => sum + cyclingEffort(route).walk, 0) > (options.maxWalkingMinutes ?? 30))
-    throw new Error("The walking/pushing portions exceed your separate walking allowance.");
+  if (routes.reduce((sum, route) => sum + cyclingEffort(route).walk, 0) > walkingLimit(options))
+    throw new Error(options.maxWalkingMinutes === "unlimited" ? "The walking/pushing portions exceed the journey time window."
+      : "The walking/pushing portions exceed your separate walking allowance.");
   const equal = (a: Place | CyclingRoute["from"], b: Place | CyclingRoute["from"]) => haversineKm(a, b) < .001;
   if (!equal(routes[0].from, stage.from) || !equal(routes.at(-1)!.to, stage.to)
     || routes.slice(1).some((r, i) => !equal(routes[i].to, r.from))) throw new Error("The edited path must keep this section’s endpoints and remain connected.");

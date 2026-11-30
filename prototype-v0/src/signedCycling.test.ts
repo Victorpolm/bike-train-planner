@@ -34,13 +34,13 @@ it("measures the uninterrupted ride within a network class across splits and ove
   assert.equal(length(route(street + regional + " bicycle=dismount")), 0);
 });
 it("can trade time for signed riding inside a single allowance and rejects a one-second overrun", () => {
-  const fast = route(street), signed = route(street + regional, 690, true);
+  const fast = route(street), signed = route(street + regional, 750, true);
   assert.equal(chooseCyclingRoute([signed, fast], "fastest")?.ridingSeconds, 600);
   const choice = chooseCyclingRoute([fast, signed], "fastest", undefined, true)!;
-  assert.equal(choice.ridingSeconds, 690);
+  assert.equal(choice.ridingSeconds, 750);
   assert.match(choice.preferenceNote!, /225 m/);
-  assert.equal(chooseCyclingRoute([fast, route(street + regional, 691, true)], "fastest", undefined, true)?.ridingSeconds, 600);
-  assert.equal(chooseCyclingRoute([fast, signed], "fastest", { ...DEFAULT_HILLS, mode: "gentler", extraMinutes: 1 }, true)?.ridingSeconds, 600);
+  assert.equal(chooseCyclingRoute([fast, route(street + regional, 751, true)], "fastest", undefined, true)?.ridingSeconds, 600);
+  assert.equal(chooseCyclingRoute([fast, signed], "fastest", { ...DEFAULT_HILLS, mode: "gentler", extraMinutes: 1 }, true)?.ridingSeconds, 750);
 });
 it("preserves the chosen primary goal, stairs preference and unknown evidence", () => {
   const fast = route(street), signed = route(street + regional, 650, true);

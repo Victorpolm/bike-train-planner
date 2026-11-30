@@ -1,5 +1,5 @@
-import { bicycleOnTransitLeg } from "./bicycleAvailability.ts";
 import { interpretBicycleHandling, mergeBicycleHandling, type BicycleHandling } from "./bicycleHandling.ts";
+import { mergeBicycleCapacity, type BicycleCapacity } from "./bicycleCapacity.ts";
 import { childBikeFree, validPassOn } from "./travelProfile.ts";
 import { tariffSource } from "./tariffSources.ts";
 import { swissDateTimeInput } from "./departure.ts";
@@ -12,12 +12,19 @@ import { applicableBicycleEvidence, bicyclePermission, permissionInputs, type Bi
 import { busCarriage } from "./busCarriage.ts";
 import { localChildBikeConcession } from "./localTransport.ts";
 import { nationalBicycleReservation } from "./nationalBicycleRules.ts";
+import { publishedBicycleReservation, reservationNeedsDatedCheck } from "./providerReservation.ts";
+import { generalBicycleReservation } from "./generalReservationRules.ts";
 import type { TransitLeg } from "./routing.ts";
 import { sobMainlineRule, sbbInterRegioRule, SOB_BICYCLES, SOB_RESERVATIONS, SBB_IR_BICYCLES, operatorBicycleRule, isSbb } from "./operatorBicycleRules.ts";
 
-export type BicycleAttribute = { code: string; text: string; scope: "service" | "segment" | "stop" };
+export type BicycleAttribute = { code: string; text: string; scope: "service" | "segment" | "stop";
+  /** False for a scoped OJP attribute that cannot establish the whole boarded section. */
+  coversWholeSection?: boolean };
 export type CarriageRule = {
+  unplanned?: boolean;
+  reservationTimetable?: import("./reservationTimetable.ts").ReservationTimetableCheck;
   permission: "allowed" | "unknown" | "prohibited";
+  capacity?: BicycleCapacity;
   handling?: BicycleHandling;
   basis: "ojp-filter" | "service-rule" | "unassessed";
   bikeReservation: "required" | "not-required" | "unknown";
@@ -42,6 +49,11 @@ const observedNoReservation = new Set([
   "die mitnahme von velos ist ohne reservation moglich, sofern genugend mitnahmeplatze vorhanden sind",
   "die mitnahme von velos ist ohne reservation moglich, sofern genugend mitnahmeplatze in den eingesetzten fahrzeugen zur verfugung stehen. eine mitnahmegarantie besteht nicht",
 ]);
+// Full observed notice only. Extra clauses, booking language and unknown codes
+// must still block inference; the I_13Z identifier alone has no fixed meaning.
+const capacityPriorityText = "velos: selbstverlad eingeschrankt (bei hoher auslastung haben fahrgaste im rollstuhl und mit kinderwagen vorrang)";
+const capacityNotice = (a: BicycleAttribute) => wording(a.text) === capacityPriorityText && !/^A__V/.test(a.code);
+const plainReservationUnknown = /^(?:bicycles?: reservation (?:requirement )?(?:unknown|not verified)|velos?: reservation (?:inconnue|non verifiee)|velos?: reservierung unbekannt)$/;
 export function interpretBicycleAttributes(attributes: BicycleAttribute[], filtered = false): CarriageRule {
   const relevant = attributes.filter(isBicycleAttribute);
   const handling = interpretBicycleHandling(relevant);
@@ -49,7 +61,8 @@ export function interpretBicycleAttributes(attributes: BicycleAttribute[], filte
   const reservation = relevant.some(a => a.code === "A__VR" || requiredText.test(wording(a.text)));
   const noReservation = relevant.some(a => noReservationText.test(wording(a.text)) || observedNoReservation.has(wording(a.text)));
   const bicycleSpace = relevant.some(a => a.code === "A__VH" || allowedText.test(wording(a.text)));
-  const limited = relevant.some(a => a.code === "A__VB");
+  const priority = relevant.some(capacityNotice);
+  const limited = priority || relevant.some(a => a.code === "A__VB");
   const staffLoading = relevant.some(a => a.code === "A__VC");
   const internationalOnly = relevant.some(a => a.code === "A__VI");
   const explicit = prohibited || reservation || noReservation || limited || staffLoading || bicycleSpace || !!handling?.foldingOnly || !!handling?.bagRequired;
@@ -65,19 +78,37 @@ export function interpretBicycleAttributes(attributes: BicycleAttribute[], filte
   if (relevant.some(a => a.code === "A__VK")) notes.push("Buy the bicycle ticket from the local transport operator.");
   if (relevant.some(a => a.code === "A__VT")) notes.push("Packaged bicycles are not accepted on this service.");
   if (limited) notes.push("Bicycle carriage is subject to limited space.");
+  if (priority) notes.push("Wheelchairs and pushchairs have priority, particularly when the vehicle is busy. Available bicycle space is not confirmed.");
   if (bicycleSpace) notes.push("The service indicates bicycle carriage. Bicycle-type restrictions and available space still apply.");
   if (reservation && noReservation) notes.push("The provider gives conflicting reservation conditions. Confirm with the operator before boarding.");
-  return {
+  const rule: CarriageRule = {
     permission: prohibited || handling?.foldingOnly ? "prohibited" : !internationalOnly && !handling?.unresolved && (explicit || filtered) ? "allowed" : "unknown",
     handling,
+    capacity: limited ? { subjectToSpace: true, ...(priority ? { wheelchairPriority: true, pushchairPriority: true } : {}) } : undefined,
     basis: explicit ? "service-rule" : filtered ? "ojp-filter" : "unassessed",
     // Contradictory reservation notes require confirmation; do not silently
     // select the less restrictive reading.
     bikeReservation: reservation && noReservation ? "unknown" : reservation ? "required" : noReservation ? "not-required" : "unknown",
-    reservationUnspecified: !relevant.some(a => /reserv|prenotaz|book|anmeld/i.test(wording(a.text)) || a.code === "A__VR"
-      || !/^A__V[HNRBICKT]$/.test(a.code) && !allowedText.test(wording(a.text))),
+    // Carriage, packing and capacity conditions are not reservation conditions.
+    // Keep genuinely unresolved booking clauses and contradictory verdicts.
+    reservationUnspecified: !relevant.some(a => a.code === "A__VR"
+      || !plainReservationUnknown.test(wording(a.text)) && /reserv|prenotaz|book|anmeld/i.test(wording(a.text))),
     notes: [...new Set(notes)], attributes: relevant,
   };
+  if (relevant.some(a => a.coversWholeSection === false)) {
+    const whole = interpretBicycleAttributes(attributes.filter(a => a.coversWholeSection !== false), filtered);
+    if (rule.permission === "allowed" && whole.permission !== "allowed") {
+      rule.permission = "unknown"; rule.basis = "unassessed";
+      rule.notes = rule.notes.filter(note => note !== "The service indicates bicycle carriage. Bicycle-type restrictions and available space still apply.");
+      rule.notes.push("The bicycle provision covers only part of this section; acceptance over the whole section remains unverified.");
+    }
+    if (rule.bikeReservation === "not-required" && whole.bikeReservation !== "not-required") {
+      rule.bikeReservation = "unknown";
+      rule.notes = rule.notes.filter(note => note !== "No bicycle reservation is required. Carriage is conditional on sufficient space.");
+      rule.notes.push("No bicycle reservation is required on only part of this section; the requirement for the whole section remains unverified.");
+    }
+  }
+  return rule;
 }
 
 export function evaluateCarriageForLeg(leg: TransitLeg, profile?: TravelProfile) {
@@ -85,33 +116,52 @@ export function evaluateCarriageForLeg(leg: TransitLeg, profile?: TravelProfile)
   const evidence = applicableBicycleEvidence(leg), policy = busCarriage(leg);
   const requirements = evidence?.prerequisites, operatorRule = operatorBicycleRule(leg);
   const permission = bicyclePermission(leg, profile);
-  // A more specific operator rule (including unresolved rail/calendar scope)
-  // remains authoritative. The shared fallback cannot erase it.
-  const national = !operatorRule && !specific.handLuggage ? nationalBicycleReservation(leg, evidence, permission) : null;
+  const providerRule = operatorRule ?? (policy?.source ? {
+    reservation: "unknown" as const, reservationPolicy: policy.reservationPolicy, source: policy.source,
+  } : null);
+  const published = publishedBicycleReservation(providerRule);
+  // Precedence is per field. Missing reservation information may use the
+  // independently verified fallback; unresolved scope, bans and dates cannot.
+  const nationalCandidate = !published && !reservationNeedsDatedCheck(providerRule)
+    && (!operatorRule || operatorRule.reservationUnspecified === true) && !specific.handLuggage
+    ? nationalBicycleReservation(leg, evidence, permission) : null;
   const sob = sobMainlineRule(leg);
   const sbbIR = sbbInterRegioRule(leg);
   const operatorPermissionSource = operatorRule && operatorRule.permission !== "unknown" ? operatorRule.source : sob ? SOB_BICYCLES : sbbIR ? SBB_IR_BICYCLES : policy?.verifiesPermission ? policy.source : undefined;
-  // An explicitly unresolved dated requirement cannot become a generic "not required".
-  const reservationFallback = (requirements?.bikeReservation === undefined || requirements.reservationUnspecified === true)
-    && !evidence?.conditions.some(note => /conflicting reservation/i.test(note)) && !!operatorRule;
+  // Missing/unknown API verdicts fall through, including older payloads without
+  // the absence flag. A reservation-specific condition or conflict still needs checking.
+  const fallbackEligible = requirements?.reservationUnspecified !== false
+    && !evidence?.conditions.some(note => /conflicting reservation/i.test(note));
+  const needsFallback = requirements?.bikeReservation === undefined || requirements.bikeReservation === "unknown";
+  const reservationFallback = fallbackEligible && needsFallback && !!published;
+  const generalCandidate = fallbackEligible && needsFallback && !published && !specific.handLuggage && specific.permission !== "uncertain"
+    && providerRule?.reservationPolicy !== "service-dependent"
+    ? generalBicycleReservation(leg, permission) : null;
+  // A specific reservation exception wins over the narrower T600 absence rule.
+  const general = generalCandidate && (!nationalCandidate || generalCandidate.basis !== "default") ? generalCandidate : null;
+  const national = general ? null : nationalCandidate;
   const sbb = isSbb(leg);
   const bikeTicket = requirements?.bikeTicket !== undefined && requirements.bikeTicket !== "unknown"
     ? requirements.bikeTicket : sbb || sob || operatorRule?.ticket === "required" || policy?.ticket === "required" || national ? "required" : "unknown";
-  const date=leg.departure?swissDateTimeInput(leg.departure).slice(0,10):"";
+  const date=leg.departure && Number.isFinite(+leg.departure)?swissDateTimeInput(leg.departure).slice(0,10):"";
   const childFree=!!profile && childBikeFree(profile) && validPassOn(profile,date) && domesticSwissLeg(leg) && date>=tariffSource("t600").validFrom && date<=tariffSource("t600").validThrough &&
     (["SBB","BLS","RHB","SOB"].includes(operatorCode(leg.operator))&&["IC","IR","RE","S","R","EC","ICE","RJX","PE"].includes(normalizeCode(leg.category)) || ["VBZ","VBG","VZO","STBW","PAG"].includes(operatorCode(leg.operator)) || localChildBikeConcession(leg));
   const childGuidance=childFree?["An eligible child bicycle travels free under the saved accompaniment/travelcard conditions. Children aged 6–15 still need a bicycle reservation where compulsory."]:[];
   const ticketSource = requirements?.ticketSource ?? (operatorRule?.source ?? (sbb ? SBB_BICYCLES : policy?.source ?? national?.membershipSource));
   return {
-    permission, evidence, nationalRule: national,
+    permission, evidence, nationalRule: national, generalReservationRule: general,
+    providerPolicyInference: reservationFallback && published?.inferred === true,
+    capacity: mergeBicycleCapacity(operatorRule?.capacity ?? (policy?.permission === "conditional" || general ? { subjectToSpace: true } : undefined), evidence?.capacity),
+    capacityAvailability: "unknown" as const,
     profileRule: specific,
     bikeTicket: specific.reservationExempt || childFree ? "not-required" : bikeTicket,
-    bikeReservation: specific.reservationExempt || childFree && profile!.age! < 6 ? "not-required" : requirements?.bikeReservation && requirements.bikeReservation !== "unknown" ? requirements.bikeReservation : reservationFallback ? operatorRule!.reservation : national?.reservation ?? "unknown",
-    reservationSource: reservationFallback && (!requirements || requirements.bikeReservation === "unknown") ? sob ? SOB_RESERVATIONS : operatorRule?.source : national?.source,
+    bikeReservation: specific.reservationExempt || childFree && profile!.age! < 6 ? "not-required" : requirements?.bikeReservation && requirements.bikeReservation !== "unknown" ? requirements.bikeReservation : reservationFallback ? published!.reservation : national?.reservation ?? general?.reservation ?? "unknown",
+    reservationSource: evidence?.reservationTimetable?.status === "matched" ? evidence.reservationTimetable.source
+      : reservationFallback && (!requirements || requirements.bikeReservation === "unknown") ? sob ? SOB_RESERVATIONS : published?.source : national?.source ?? general?.source,
     permissionSource: operatorRule?.permission === "prohibited" || !evidence || evidence.permission === "unknown" ? operatorPermissionSource : undefined,
     ticketSource,
     bookingUrl: requirements?.bookingUrl ?? ticketSource?.url,
-    guidance: national ? [...specific.guidance, ...childGuidance, national.explanation, ...(policy?.permission !== "unknown" ? policy?.instructions ?? [] : [])] : specific.guidance.length || childGuidance.length ? [...new Set([...specific.guidance,...childGuidance,...(operatorRule?.instructions??policy?.instructions??[])])] : operatorRule ? operatorRule.instructions : sob ? ["Take a bicycle ticket or pass. Load and unload the bicycle yourself and use the designated bicycle area.",
+    guidance: national ? [...specific.guidance, ...childGuidance, national.explanation, ...(operatorRule?.instructions ?? (policy?.permission !== "unknown" ? policy?.instructions ?? [] : []))] : specific.guidance.length || childGuidance.length ? [...new Set([...specific.guidance,...childGuidance,...(operatorRule?.instructions??policy?.instructions??[])])] : operatorRule ? operatorRule.instructions : sob ? ["Take a bicycle ticket or pass. Load and unload the bicycle yourself and use the designated bicycle area.",
       "Bicycle spaces on these SOB trains cannot be reserved. Carriage depends on space; follow the crew’s instructions."] : sbbIR ? [
       "For a standard bicycle up to two metres long: load and unload it yourself and use the designated bicycle area.",
       "Take a bicycle ticket or pass. Carriage depends on space; keep doors and aisles clear and follow staff instructions.",
@@ -136,15 +186,16 @@ export function carriageForLeg(leg: TransitLeg, profile?: TravelProfile) {
   return value;
 }
 
-export function bicycleJourneySummary(legs: TransitLeg[], profile?: TravelProfile, takeBikeOnTransit = true) {
-  const services = legs.filter(l => bicycleOnTransitLeg(l, takeBikeOnTransit));
+export function bicycleJourneySummary(legs: TransitLeg[], profile?: TravelProfile) {
+  const services = legs.filter(l => l.mode === "transit" && l.bicycleOnBoard !== false);
   const rules = services.map(leg => carriageForLeg(leg, profile));
   if (!rules.length) return null;
   if (rules.some(r => r.permission === "prohibited")) return "Includes a service that prohibits bicycles · comparison only";
   const unknown = services.filter((_, i) => rules[i].permission === "uncertain");
   const names = [...new Set(unknown.map(leg => leg.service))].join(", ");
   const packing = services.filter((_, i) => rules[i].evidence?.handling?.bagRequired && !rules[i].evidence?.handling?.foldingOnly).map(l => l.service);
-  const status = unknown.length === 0 ? services.length === legs.filter(l => l.mode === "transit").length ? "Bikes allowed on every transit leg" : "Bikes allowed on every service carrying your bicycle"
+  const status = unknown.length === 0 ? services.length < legs.filter(l => l.mode === "transit").length
+    ? "Bikes allowed on every leg carrying your bicycle" : "Bikes allowed on every transit leg"
     : `${rules.length - unknown.length} of ${rules.length} services verified · bicycle information incomplete on ${names}`;
   const required = services.filter((_, i) => rules[i].bikeReservation === "required").map(l => l.service);
   const unresolved = services.filter((_, i) => rules[i].bikeReservation === "unknown").map(l => l.service);
@@ -165,12 +216,16 @@ export function withTripInfoRule(evidence: BicycleEvidence, rule: CarriageRule, 
     conditions.push("The provider gives conflicting reservation conditions. Confirm with the operator before boarding.");
   const permission = evidence.permission === "prohibited" || rule.permission === "prohibited" ? "prohibited"
     : rule.permission === "allowed" ? "allowed" : evidence.permission;
-  return { ...evidence, permission, handling: mergeBicycleHandling(evidence.handling, rule.handling),
-    basis: rule.basis === "unassessed" ? evidence.basis : rule.basis,
+  const retainsPermission = evidence.permission === "allowed" && rule.permission === "unknown"
+    || evidence.permission === "prohibited" && rule.permission !== "prohibited";
+  return { ...evidence, permission, reservationTimetable: rule.reservationTimetable ?? evidence.reservationTimetable,
+    detailCheck: { status: "checked", checked }, handling: mergeBicycleHandling(evidence.handling, rule.handling),
+    capacity: mergeBicycleCapacity(evidence.capacity, rule.capacity),
+    basis: retainsPermission || rule.basis === "unassessed" ? evidence.basis : rule.basis,
     conditions,
-    source: { title: "OJP service and stop conditions", url: "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojptripinforequest-2-0/", checked },
+    source: retainsPermission ? evidence.source : { title: "OJP service and stop conditions", url: "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojptripinforequest-2-0/", checked },
     prerequisites: { bikeTicket: evidence.prerequisites?.bikeTicket ?? "unknown", ...evidence.prerequisites, conditionsChecked: true,
-      reservationUnspecified: !conflict && rule.reservationUnspecified === true && (evidence.prerequisites === undefined || evidence.prerequisites.reservationUnspecified === true),
+      reservationUnspecified: !conflict && rule.reservationUnspecified !== false && evidence.prerequisites?.reservationUnspecified !== false,
       bikeReservation: conflict ? "unknown" : rule.bikeReservation === "unknown" ? previousReservation : rule.bikeReservation },
   };
 }

@@ -1,0 +1,2563 @@
+{
+  "query": {
+    "from": {
+      "id": "origin",
+      "name": "Map point",
+      "lat": 47.0219,
+      "lon": 8.63722
+    },
+    "to": {
+      "id": "destination",
+      "name": "Map point",
+      "lat": 47.2573,
+      "lon": 8.85153
+    },
+    "departure": "2026-11-10T12:00:00Z"
+  },
+  "checked": "2026-11-10T13:01:44.784Z",
+  "warnings": [],
+  "legs": [
+    {
+      "from": {
+        "id": "ch:1:sloid:5006",
+        "name": "Schwyz",
+        "lat": 47.02543,
+        "lon": 8.63223
+      },
+      "to": {
+        "id": "ch:1:sloid:3000",
+        "name": "Zürich HB",
+        "lat": 47.37863,
+        "lon": 8.53639
+      },
+      "departure": "2026-11-10T11:59:00.000Z",
+      "arrival": "2026-11-10T12:55:00.000Z",
+      "mode": "transit",
+      "service": "IR46",
+      "serviceName": "IR46",
+      "category": "IR",
+      "operator": "ojp:82",
+      "direction": "Zürich HB",
+      "departurePlatform": "3",
+      "arrivalPlatform": "7",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100061:2422-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:5006:2:3",
+        "toRef": "ch:1:sloid:3000:4:7",
+        "fromOrder": 1,
+        "toOrder": 5,
+        "departure": "2026-11-10T11:59:00.000Z",
+        "arrival": "2026-11-10T12:55:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__FS",
+            "text": "Gratis-Internet mit der App SBB FreeSurf",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung möglich",
+            "scope": "service"
+          },
+          {
+            "code": "A__SN",
+            "text": "Cateringzone / Automaten",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91046_R_InfoCall307_109745_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91046_R_InfoCall307_109743_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91046_R_InfoCall307_107822_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91046_R_InfoCall307_108276_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__FS",
+            "text": "Gratis-Internet mit der App SBB FreeSurf",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung möglich",
+            "scope": "service"
+          },
+          {
+            "code": "A__SN",
+            "text": "Cateringzone / Automaten",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91046_R_InfoCall307_109745_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91046_R_InfoCall307_109743_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91046_R_InfoCall307_107822_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91046_R_InfoCall307_108276_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:3000",
+        "name": "Zürich HB",
+        "lat": 47.37863,
+        "lon": 8.53639
+      },
+      "to": {
+        "id": "ch:1:sloid:3121",
+        "name": "Rüti ZH",
+        "lat": 47.26019,
+        "lon": 8.85513
+      },
+      "departure": "2026-11-10T13:09:00.000Z",
+      "arrival": "2026-11-10T13:38:00.000Z",
+      "mode": "transit",
+      "service": "S15",
+      "serviceName": "S15",
+      "category": "S",
+      "operator": "ojp:11",
+      "direction": "Rapperswil SG",
+      "departurePlatform": "43/44",
+      "arrivalPlatform": "2",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:19553-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:3000:503:43",
+        "toRef": "ch:1:sloid:3121:2:2",
+        "fromOrder": 1,
+        "toOrder": 6,
+        "departure": "2026-11-10T13:09:00.000Z",
+        "arrival": "2026-11-10T13:38:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108278_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108361_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108359_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108358_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108278_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108361_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108359_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108358_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall344_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:77472",
+        "name": "Schwyz, Nietenbachstrasse",
+        "lat": 47.02628,
+        "lon": 8.64513
+      },
+      "to": {
+        "id": "ch:1:sloid:73770",
+        "name": "Biberbrugg, Bahnhof",
+        "lat": 47.15682,
+        "lon": 8.72284
+      },
+      "departure": "2026-11-10T12:17:00.000Z",
+      "arrival": "2026-11-10T12:46:00.000Z",
+      "mode": "transit",
+      "service": "B 507",
+      "serviceName": "507",
+      "category": "B",
+      "operator": "ojp:841",
+      "direction": "Schindellegi, Chaltenboden",
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100640:plan:047700507129118",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:77472:0:01",
+        "toRef": "ch:1:sloid:73770:0:786305",
+        "fromOrder": 1,
+        "toOrder": 22,
+        "departure": "2026-11-10T12:17:00.000Z",
+        "arrival": "2026-11-10T12:46:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": false,
+        "notes": [],
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          }
+        ],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:73770",
+        "name": "Biberbrugg, Bahnhof",
+        "lat": 47.15682,
+        "lon": 8.72284
+      },
+      "to": {
+        "id": "ch:1:sloid:3284",
+        "name": "Biberbrugg",
+        "lat": 47.15648,
+        "lon": 8.72252
+      },
+      "departure": "2026-11-10T12:46:00.000Z",
+      "arrival": "2026-11-10T12:49:00.000Z",
+      "mode": "walk",
+      "service": "Transfer on foot",
+      "serviceName": null,
+      "category": null,
+      "operator": null,
+      "direction": null,
+      "departurePlatform": null,
+      "arrivalPlatform": null
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:3284",
+        "name": "Biberbrugg",
+        "lat": 47.15648,
+        "lon": 8.72252
+      },
+      "to": {
+        "id": "ch:1:sloid:3110",
+        "name": "Rapperswil SG",
+        "lat": 47.22436,
+        "lon": 8.8159
+      },
+      "departure": "2026-11-10T12:51:00.000Z",
+      "arrival": "2026-11-10T13:23:00.000Z",
+      "mode": "transit",
+      "service": "S40",
+      "serviceName": "S40",
+      "category": "S",
+      "operator": "ojp:82",
+      "direction": "Rapperswil SG",
+      "departurePlatform": "3",
+      "arrivalPlatform": "6",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100061:16951-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:3284:2:3",
+        "toRef": "ch:1:sloid:3110:4:6",
+        "fromOrder": 1,
+        "toOrder": 11,
+        "departure": "2026-11-10T12:51:00.000Z",
+        "arrival": "2026-11-10T13:23:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:3110",
+        "name": "Rapperswil SG",
+        "lat": 47.22436,
+        "lon": 8.8159
+      },
+      "to": {
+        "id": "ch:1:sloid:3121",
+        "name": "Rüti ZH",
+        "lat": 47.26019,
+        "lon": 8.85513
+      },
+      "departure": "2026-11-10T13:29:00.000Z",
+      "arrival": "2026-11-10T13:36:00.000Z",
+      "mode": "transit",
+      "service": "S5",
+      "serviceName": "S5",
+      "category": "S",
+      "operator": "ojp:11",
+      "direction": "Zug",
+      "departurePlatform": "4",
+      "arrivalPlatform": "1",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:18556-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:3110:3:4",
+        "toRef": "ch:1:sloid:3121:1:1",
+        "fromOrder": 1,
+        "toOrder": 3,
+        "departure": "2026-11-10T13:29:00.000Z",
+        "arrival": "2026-11-10T13:36:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108356_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108356_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108356_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108356_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall446_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:77422",
+        "name": "Schwyz, Nietenbach",
+        "lat": 47.02307,
+        "lon": 8.63989
+      },
+      "to": {
+        "id": "ch:1:sloid:5095",
+        "name": "Schwyz, Zentrum",
+        "lat": 47.02101,
+        "lon": 8.65165
+      },
+      "departure": "2026-11-10T12:08:00.000Z",
+      "arrival": "2026-11-10T12:11:00.000Z",
+      "mode": "transit",
+      "service": "B 501",
+      "serviceName": "501",
+      "category": "B",
+      "operator": "ojp:841",
+      "direction": "Muotathal, Hölloch",
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100640:plan:046680501324118",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:77422:0:01",
+        "toRef": "ch:1:sloid:5095:0:84386",
+        "fromOrder": 1,
+        "toOrder": 3,
+        "departure": "2026-11-10T12:08:00.000Z",
+        "arrival": "2026-11-10T12:11:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": false,
+        "notes": [],
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          }
+        ],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:5095",
+        "name": "Schwyz, Zentrum",
+        "lat": 47.02101,
+        "lon": 8.65165
+      },
+      "to": {
+        "id": "ch:1:sloid:73770",
+        "name": "Biberbrugg, Bahnhof",
+        "lat": 47.15682,
+        "lon": 8.72284
+      },
+      "departure": "2026-11-10T12:15:00.000Z",
+      "arrival": "2026-11-10T12:46:00.000Z",
+      "mode": "transit",
+      "service": "B 507",
+      "serviceName": "507",
+      "category": "B",
+      "operator": "ojp:841",
+      "direction": "Schindellegi, Chaltenboden",
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100640:plan:047700507129118",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:5095:0:84386",
+        "toRef": "ch:1:sloid:73770:0:786305",
+        "fromOrder": 1,
+        "toOrder": 24,
+        "departure": "2026-11-10T12:15:00.000Z",
+        "arrival": "2026-11-10T12:46:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": false,
+        "notes": [],
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          }
+        ],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:5006",
+        "name": "Schwyz",
+        "lat": 47.02543,
+        "lon": 8.63223
+      },
+      "to": {
+        "id": "ch:1:sloid:2204",
+        "name": "Zug",
+        "lat": 47.17488,
+        "lon": 8.51586
+      },
+      "departure": "2026-11-10T12:23:00.000Z",
+      "arrival": "2026-11-10T12:53:00.000Z",
+      "mode": "transit",
+      "service": "S2",
+      "serviceName": "S2",
+      "category": "S",
+      "operator": "ojp:11",
+      "direction": "Baar Lindenpark",
+      "departurePlatform": "3",
+      "arrivalPlatform": "3",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:21250-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:5006:2:3",
+        "toRef": "ch:1:sloid:2204:2:3",
+        "fromOrder": 1,
+        "toOrder": 10,
+        "departure": "2026-11-10T12:23:00.000Z",
+        "arrival": "2026-11-10T12:53:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          },
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:2204",
+        "name": "Zug",
+        "lat": 47.17488,
+        "lon": 8.51586
+      },
+      "to": {
+        "id": "ch:1:sloid:3121",
+        "name": "Rüti ZH",
+        "lat": 47.26019,
+        "lon": 8.85513
+      },
+      "departure": "2026-11-10T13:06:00.000Z",
+      "arrival": "2026-11-10T14:23:00.000Z",
+      "mode": "transit",
+      "service": "S5",
+      "serviceName": "S5",
+      "category": "S",
+      "operator": "ojp:11",
+      "direction": "Pfäffikon SZ",
+      "departurePlatform": "7",
+      "arrivalPlatform": "2",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:18555-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:2204:5:7",
+        "toRef": "ch:1:sloid:3121:2:2",
+        "fromOrder": 1,
+        "toOrder": 19,
+        "departure": "2026-11-10T13:06:00.000Z",
+        "arrival": "2026-11-10T14:23:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_112746_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107844_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107843_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107842_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107841_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107840_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107839_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107838_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107845_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107837_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108277_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108288_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108278_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108361_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108359_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108358_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__PH",
+            "text": "Kein Niederflur",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_112746_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107844_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107843_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107842_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107841_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107840_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107839_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107838_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107845_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_107837_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108277_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108288_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108278_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108361_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108359_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108358_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CH_InfoCall209_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:77423",
+        "name": "Seewen SZ, Stelzli",
+        "lat": 47.02489,
+        "lon": 8.63697
+      },
+      "to": {
+        "id": "ch:1:sloid:77398",
+        "name": "Arth-Goldau, Bahnhof",
+        "lat": 47.04918,
+        "lon": 8.54882
+      },
+      "departure": "2026-11-10T12:17:00.000Z",
+      "arrival": "2026-11-10T12:37:00.000Z",
+      "mode": "transit",
+      "service": "B 501",
+      "serviceName": "501",
+      "category": "B",
+      "operator": "ojp:841",
+      "direction": "Arth, Tafelstatt",
+      "departurePlatform": null,
+      "arrivalPlatform": "C",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100640:plan:045840501101118",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:77423:0:02",
+        "toRef": "ch:1:sloid:77398:0:489898",
+        "fromOrder": 1,
+        "toOrder": 13,
+        "departure": "2026-11-10T12:17:00.000Z",
+        "arrival": "2026-11-10T12:37:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": false,
+        "notes": [],
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          }
+        ],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:77398",
+        "name": "Arth-Goldau, Bahnhof",
+        "lat": 47.04918,
+        "lon": 8.54882
+      },
+      "to": {
+        "id": "ch:1:sloid:5004",
+        "name": "Arth-Goldau",
+        "lat": 47.04915,
+        "lon": 8.55031
+      },
+      "departure": "2026-11-10T12:37:00.000Z",
+      "arrival": "2026-11-10T12:41:00.000Z",
+      "mode": "walk",
+      "service": "Transfer on foot",
+      "serviceName": null,
+      "category": null,
+      "operator": null,
+      "direction": null,
+      "departurePlatform": null,
+      "arrivalPlatform": null
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:5004",
+        "name": "Arth-Goldau",
+        "lat": 47.04915,
+        "lon": 8.55031
+      },
+      "to": {
+        "id": "ch:1:sloid:3284",
+        "name": "Biberbrugg",
+        "lat": 47.15648,
+        "lon": 8.72252
+      },
+      "departure": "2026-11-10T12:54:00.000Z",
+      "arrival": "2026-11-10T13:20:00.000Z",
+      "mode": "transit",
+      "service": "S31",
+      "serviceName": "S31",
+      "category": "S",
+      "operator": "ojp:82",
+      "direction": "Biberbrugg",
+      "departurePlatform": "2",
+      "arrivalPlatform": "5",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100061:16853-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:5004:1:2",
+        "toRef": "ch:1:sloid:3284:3:5",
+        "fromOrder": 1,
+        "toOrder": 7,
+        "departure": "2026-11-10T12:54:00.000Z",
+        "arrival": "2026-11-10T13:20:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108487_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_175942_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108497_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108489_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108498_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108487_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_175942_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108497_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108489_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108498_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91031AH_InfoCall32_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:3284",
+        "name": "Biberbrugg",
+        "lat": 47.15648,
+        "lon": 8.72252
+      },
+      "to": {
+        "id": "ch:1:sloid:3110",
+        "name": "Rapperswil SG",
+        "lat": 47.22436,
+        "lon": 8.8159
+      },
+      "departure": "2026-11-10T13:25:00.000Z",
+      "arrival": "2026-11-10T13:53:00.000Z",
+      "mode": "transit",
+      "service": "S40",
+      "serviceName": "S40",
+      "category": "S",
+      "operator": "ojp:82",
+      "direction": "Rapperswil SG",
+      "departurePlatform": "3",
+      "arrivalPlatform": "2",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100061:16953-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:3284:2:3",
+        "toRef": "ch:1:sloid:3110:2:2",
+        "fromOrder": 1,
+        "toOrder": 11,
+        "departure": "2026-11-10T13:25:00.000Z",
+        "arrival": "2026-11-10T13:53:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall323_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:3110",
+        "name": "Rapperswil SG",
+        "lat": 47.22436,
+        "lon": 8.8159
+      },
+      "to": {
+        "id": "ch:1:sloid:3121",
+        "name": "Rüti ZH",
+        "lat": 47.26019,
+        "lon": 8.85513
+      },
+      "departure": "2026-11-10T13:59:00.000Z",
+      "arrival": "2026-11-10T14:06:00.000Z",
+      "mode": "transit",
+      "service": "S5",
+      "serviceName": "S5",
+      "category": "S",
+      "operator": "ojp:11",
+      "direction": "Zug",
+      "departurePlatform": "4",
+      "arrivalPlatform": "1",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:18558-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:3110:3:4",
+        "toRef": "ch:1:sloid:3121:1:1",
+        "fromOrder": 1,
+        "toOrder": 3,
+        "departure": "2026-11-10T13:59:00.000Z",
+        "arrival": "2026-11-10T14:06:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91005CR_InfoCall367_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall367_108356_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall367_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91005CR_InfoCall367_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall367_108356_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91005CR_InfoCall367_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:5004",
+        "name": "Arth-Goldau",
+        "lat": 47.04915,
+        "lon": 8.55031
+      },
+      "to": {
+        "id": "ch:1:sloid:3000",
+        "name": "Zürich HB",
+        "lat": 47.37863,
+        "lon": 8.53639
+      },
+      "departure": "2026-11-10T12:45:00.000Z",
+      "arrival": "2026-11-10T13:27:00.000Z",
+      "mode": "transit",
+      "service": "EC",
+      "serviceName": "EC",
+      "category": "EC",
+      "operator": "ojp:11",
+      "direction": "Frankfurt (Main) Hbf",
+      "departurePlatform": "3",
+      "arrivalPlatform": "11",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:150-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:5004:1:3",
+        "toRef": "ch:1:sloid:3000:6:11",
+        "fromOrder": 1,
+        "toOrder": 4,
+        "departure": "2026-11-10T12:45:00.000Z",
+        "arrival": "2026-11-10T13:27:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__FS",
+            "text": "Gratis-Internet mit der App SBB FreeSurf",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung möglich",
+            "scope": "service"
+          },
+          {
+            "code": "A__BZ",
+            "text": "Businesszone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__FZ",
+            "text": "Familienzone ohne Spielplatz",
+            "scope": "service"
+          },
+          {
+            "code": "A__RZ",
+            "text": "Ruhezone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__VR",
+            "text": "VELOS: Reservierung obligatorisch",
+            "scope": "service"
+          },
+          {
+            "code": "A__WR",
+            "text": "Restaurant",
+            "scope": "service"
+          },
+          {
+            "code": "ojp9102AYR_InfoCall376_109743_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9102AYR_InfoCall376_107822_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9102AYR_InfoCall376_108276_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__FS",
+            "text": "Gratis-Internet mit der App SBB FreeSurf",
+            "scope": "service"
+          },
+          {
+            "code": "A___R",
+            "text": "Platzreservierung möglich",
+            "scope": "service"
+          },
+          {
+            "code": "A__BZ",
+            "text": "Businesszone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__FZ",
+            "text": "Familienzone ohne Spielplatz",
+            "scope": "service"
+          },
+          {
+            "code": "A__RZ",
+            "text": "Ruhezone in 1. Klasse",
+            "scope": "service"
+          },
+          {
+            "code": "A__VR",
+            "text": "VELOS: Reservierung obligatorisch",
+            "scope": "service"
+          },
+          {
+            "code": "A__WR",
+            "text": "Restaurant",
+            "scope": "service"
+          },
+          {
+            "code": "ojp9102AYR_InfoCall376_109743_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9102AYR_InfoCall376_107822_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9102AYR_InfoCall376_108276_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "service-rule",
+        "bikeReservation": "required",
+        "reservationUnspecified": false,
+        "notes": [
+          "Reserve a bicycle space before boarding. The reservation is separate from the bike ticket.",
+          "The Swiss HRDF timetable (30.10.2026 20:20:17) requires a bicycle reservation on this dated section."
+        ],
+        "attributes": [
+          {
+            "code": "A__VR",
+            "text": "VELOS: Reservierung obligatorisch",
+            "scope": "service"
+          },
+          {
+            "code": "A__VR",
+            "text": "VELOS: Reservierung obligatorisch",
+            "scope": "service"
+          }
+        ],
+        "reservationTimetable": {
+          "status": "matched",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    },
+    {
+      "from": {
+        "id": "ch:1:sloid:3000",
+        "name": "Zürich HB",
+        "lat": 47.37863,
+        "lon": 8.53639
+      },
+      "to": {
+        "id": "ch:1:sloid:3121",
+        "name": "Rüti ZH",
+        "lat": 47.26019,
+        "lon": 8.85513
+      },
+      "departure": "2026-11-10T13:39:00.000Z",
+      "arrival": "2026-11-10T14:08:00.000Z",
+      "mode": "transit",
+      "service": "S15",
+      "serviceName": "S15",
+      "category": "S",
+      "operator": "ojp:11",
+      "direction": "Rapperswil SG",
+      "departurePlatform": "43/44",
+      "arrivalPlatform": "2",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:19555-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:3000:503:43",
+        "toRef": "ch:1:sloid:3121:2:2",
+        "fromOrder": 1,
+        "toOrder": 6,
+        "departure": "2026-11-10T13:39:00.000Z",
+        "arrival": "2026-11-10T14:08:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108278_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108361_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108359_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108358_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108278_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108361_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108359_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108358_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91015CR_InfoCall345_108357_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17"
+        }
+      }
+    }
+  ],
+  "details": [
+    {
+      "service": "B507",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100640:plan:047700507129118",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:77472:0:01",
+        "toRef": "ch:1:sloid:73770:0:786305",
+        "fromOrder": 1,
+        "toOrder": 22,
+        "departure": "2026-11-10T12:17:00.000Z",
+        "arrival": "2026-11-10T12:46:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "I_13Z",
+            "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "detail": {
+        "rule": {
+          "permission": "unknown",
+          "basis": "unassessed",
+          "bikeReservation": "unknown",
+          "reservationUnspecified": false,
+          "notes": [],
+          "attributes": [
+            {
+              "code": "I_13Z",
+              "text": "VELOS: Selbstverlad eingeschränkt (Bei hoher Auslastung haben Fahrgäste im Rollstuhl und mit Kinderwagen Vorrang)",
+              "scope": "service"
+            }
+          ],
+          "reservationTimetable": {
+            "status": "no-match",
+            "source": {
+              "title": "Swiss HRDF bicycle-reservation timetable",
+              "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+              "checked": "2026-11-02"
+            },
+            "edition": "30.10.2026 20:20:17"
+          }
+        },
+        "checked": "2026-11-10T13:01:55.018Z",
+        "realtime": {
+          "checkedAt": "2026-11-10T13:01:55.018Z",
+          "providerTimestampVerified": true,
+          "estimatedDeparture": null,
+          "estimatedArrival": null,
+          "departurePlatform": null,
+          "arrivalPlatform": null,
+          "cancelled": false,
+          "departureCancelled": false,
+          "arrivalCancelled": false,
+          "undefinedDelay": false
+        },
+        "formation": {
+          "status": "not-supported",
+          "message": "Formation data is unavailable for this service: its rail operator, train number or stops are not identified in the timetable.",
+          "checked": "2026-11-10T13:01:55.092Z",
+          "source": "https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/formationsdaten/"
+        }
+      }
+    },
+    {
+      "service": "S40",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100061:16951-001",
+        "operatingDay": "2026-11-10",
+        "fromRef": "ch:1:sloid:3284:2:3",
+        "toRef": "ch:1:sloid:3110:4:6",
+        "fromOrder": 1,
+        "toOrder": 11,
+        "departure": "2026-11-10T12:51:00.000Z",
+        "arrival": "2026-11-10T13:23:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108491_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108492_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108493_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108500_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108495_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108501_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108496_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108430_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108502_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91040_R_InfoCall322_108347_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "detail": {
+        "rule": {
+          "permission": "unknown",
+          "basis": "unassessed",
+          "bikeReservation": "unknown",
+          "reservationUnspecified": true,
+          "notes": [],
+          "attributes": [],
+          "reservationTimetable": {
+            "status": "no-match",
+            "source": {
+              "title": "Swiss HRDF bicycle-reservation timetable",
+              "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+              "checked": "2026-11-02"
+            },
+            "edition": "30.10.2026 20:20:17"
+          }
+        },
+        "checked": "2026-11-10T13:01:56.693Z",
+        "realtime": {
+          "checkedAt": "2026-11-10T13:01:56.693Z",
+          "providerTimestampVerified": true,
+          "estimatedDeparture": "2026-11-10T12:52:54.000Z",
+          "estimatedArrival": "2026-11-10T13:23:00.000Z",
+          "departurePlatform": null,
+          "arrivalPlatform": null,
+          "cancelled": false,
+          "departureCancelled": false,
+          "arrivalCancelled": false,
+          "undefinedDelay": false
+        },
+        "formationReference": {
+          "operator": "ojp:82",
+          "evu": "SOB",
+          "trainNumber": "16951",
+          "from": "Biberbrugg",
+          "to": "Rapperswil SG",
+          "departure": "2026-11-10T12:51:00.000Z",
+          "arrival": "2026-11-10T13:23:00.000Z",
+          "journeyRef": "ch:1:sjyid:100061:16951-001",
+          "operatingDay": "2026-11-10"
+        },
+        "formation": {
+          "status": "matched",
+          "message": "A bicycle-equipped coach runs through your section. Reservation requirements are checked separately against service and operator rules.",
+          "checked": "2026-11-10T13:01:56.766Z",
+          "source": "https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/formationsdaten/",
+          "coaches": [],
+          "rule": {
+            "permission": "allowed",
+            "basis": "service-rule",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "attributes": [
+              {
+                "code": "A__VH",
+                "text": "A bicycle-equipped coach runs through your section. Reservation requirements are checked separately against service and operator rules.",
+                "scope": "segment"
+              }
+            ],
+            "notes": [
+              "A bicycle-equipped coach runs through your section. Reservation requirements are checked separately against service and operator rules."
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "before": [
+    {
+      "service": "IR46",
+      "operator": "ojp:82",
+      "from": "Schwyz",
+      "to": "Zürich HB",
+      "permission": "confirmed",
+      "reservation": "not-required"
+    },
+    {
+      "service": "S15",
+      "operator": "ojp:11",
+      "from": "Zürich HB",
+      "to": "Rüti ZH",
+      "permission": "confirmed",
+      "reservation": "not-required"
+    },
+    {
+      "service": "B 507",
+      "operator": "ojp:841",
+      "from": "Schwyz, Nietenbachstrasse",
+      "to": "Biberbrugg, Bahnhof",
+      "permission": "confirmed",
+      "reservation": "unknown"
+    },
+    {
+      "service": "S40",
+      "operator": "ojp:82",
+      "from": "Biberbrugg",
+      "to": "Rapperswil SG",
+      "permission": "confirmed",
+      "reservation": "unknown"
+    },
+    {
+      "service": "S5",
+      "operator": "ojp:11",
+      "from": "Rapperswil SG",
+      "to": "Rüti ZH",
+      "permission": "confirmed",
+      "reservation": "not-required"
+    },
+    {
+      "service": "B 501",
+      "operator": "ojp:841",
+      "from": "Schwyz, Nietenbach",
+      "to": "Schwyz, Zentrum",
+      "permission": "confirmed",
+      "reservation": "unknown"
+    },
+    {
+      "service": "B 507",
+      "operator": "ojp:841",
+      "from": "Schwyz, Zentrum",
+      "to": "Biberbrugg, Bahnhof",
+      "permission": "confirmed",
+      "reservation": "unknown"
+    },
+    {
+      "service": "S2",
+      "operator": "ojp:11",
+      "from": "Schwyz",
+      "to": "Zug",
+      "permission": "confirmed",
+      "reservation": "not-required"
+    },
+    {
+      "service": "S5",
+      "operator": "ojp:11",
+      "from": "Zug",
+      "to": "Rüti ZH",
+      "permission": "confirmed",
+      "reservation": "not-required"
+    },
+    {
+      "service": "B 501",
+      "operator": "ojp:841",
+      "from": "Seewen SZ, Stelzli",
+      "to": "Arth-Goldau, Bahnhof",
+      "permission": "confirmed",
+      "reservation": "unknown"
+    },
+    {
+      "service": "S31",
+      "operator": "ojp:82",
+      "from": "Arth-Goldau",
+      "to": "Biberbrugg",
+      "permission": "confirmed",
+      "reservation": "unknown"
+    },
+    {
+      "service": "S40",
+      "operator": "ojp:82",
+      "from": "Biberbrugg",
+      "to": "Rapperswil SG",
+      "permission": "confirmed",
+      "reservation": "unknown"
+    },
+    {
+      "service": "S5",
+      "operator": "ojp:11",
+      "from": "Rapperswil SG",
+      "to": "Rüti ZH",
+      "permission": "confirmed",
+      "reservation": "not-required"
+    },
+    {
+      "service": "EC",
+      "operator": "ojp:11",
+      "from": "Arth-Goldau",
+      "to": "Zürich HB",
+      "permission": "confirmed",
+      "reservation": "required"
+    },
+    {
+      "service": "S15",
+      "operator": "ojp:11",
+      "from": "Zürich HB",
+      "to": "Rüti ZH",
+      "permission": "confirmed",
+      "reservation": "not-required"
+    }
+  ]
+}

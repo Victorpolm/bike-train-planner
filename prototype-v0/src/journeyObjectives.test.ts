@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { categorize, DEFAULT_OPTIONS, emptyNetwork, metrics, pareto, solve, validateOptions, type Options } from "./model.ts";
+import { categorize, DEFAULT_OPTIONS, emptyNetwork, metrics, objectiveComparison, pareto, solve, validateOptions, type Options } from "./model.ts";
 import { solveWaypoints } from "./waypoints.ts";
-import { boardingAllowance, checkedJourneyPrice, journeyTraffic, objectiveFareKey, reservationMetrics, routeTraffic } from "./journeyObjectives.ts";
+import { boardingAllowance, checkedJourneyPrice, journeyTraffic, journeyEffort, trafficIntensity, objectiveFareKey, reservationMetrics, routeTraffic } from "./journeyObjectives.ts";
 import { objectiveFareRequests, MAX_OBJECTIVE_FARE_REQUESTS } from "./objectiveFares.ts";
 import { onlineFareRequest, requestOnlineFare } from "./onlineFareClient.ts";
-import { DEFAULT_FARE_PROFILE } from "./fares.ts";
+import { DEFAULT_FARE_PROFILE, fareSummary } from "./fares.ts";
 import { TRIP_PRESETS } from "./tripPresets.ts";
 import { recommend } from "./recommendations.ts";
 import { CyclingClient } from "./cyclingClient.ts";
 import { cyclingKey, zeroCycling, type CyclingRoute } from "./cycling.ts";
-import type { Journey, Place, TransitLeg } from "./routing.ts";
-import type { OnlineFare } from "./onlineFare.ts";
+import type { Journey, Place, Point, TransitLeg } from "./routing.ts";
+import { fareQuery, type OnlineFare } from "./onlineFare.ts";
 import { mixedRoutingFixture } from "./fixtures/mixedRouting.ts";
 import { updateBicycleEvidence, type SearchSession } from "./api.ts";
 import { TimetableClient } from "./timetableClient.ts";
@@ -34,7 +34,7 @@ function leg(id: string, from: number, to: number, departure: number, arrival: n
 function journey(id: string, totalMinutes: number, boardings: number, bike = 0): Journey {
   const duration = (totalMinutes - bike) / boardings;
   const transitLegs = Array.from({ length: boardings }, (_, i) => leg(id + i, 0, 2, bike + i * duration + 3, bike + (i + 1) * duration));
-  return { id, startTime: start, originStation: { ...station(0), bikeMinutes: bike }, destinationStation: station(2),
+  return { id, startTime: start, originStation: { ...station(0), bikeMinutes: bike, cyclingRoute: bike > 0 ? road("quiet", bike) : undefined }, destinationStation: station(2),
     departure: transitLegs[0].departure!, arrival: at(totalMinutes), trainMinutes: totalMinutes - bike - 3,
     waitMinutes: 3, totalMinutes, changes: boardings - 1, services: transitLegs.map(l => l.service), transitLegs };
 }
@@ -60,12 +60,12 @@ it("retains required reservations through unrelated TripInfo notes, summaries an
   }
 });
 
-it("keeps conflicting or explicitly unknown dated reservations out of complete-price and reservation winners", () => {
+it("resolves a plain unknown through the published rule but keeps conflicts out of price and reservation winners", () => {
   const j = journey("conflict", 60, 1), l = j.transitLegs[0];
   l.operator = "SBB"; l.category = "IR"; l.service = "IR 35"; l.fromId = "8503000"; l.toId = "8507000";
   l.bicycleEvidence = { ...l.bicycleEvidence!, operator: l.operator, service: l.service, fromId: l.fromId, toId: l.toId };
   const unknown = structuredClone(l.bicycleEvidence);
-  assert.equal(carriageForLeg(l).bikeReservation, "unknown");
+  assert.equal(carriageForLeg(l).bikeReservation, "not-required");
   assert.equal(carriageForLeg({ ...l, bicycleEvidence: { ...unknown, prerequisites: undefined } }).bikeReservation, "not-required");
   const required = interpretBicycleAttributes([{ code: "A__VR", text: "", scope: "service" }]);
   const noReservation = { code: "I_9w2", text: "Die Mitnahme von Velos ist ohne Reservation möglich, sofern genügend Mitnahmeplätze vorhanden sind.", scope: "service" as const };
@@ -86,10 +86,10 @@ function network(legs: TransitLeg[]) {
   for (const l of legs) n.edges.set(l.service, { id: l.service, from: l.fromId!, to: l.toId!, leg: l });
   return n;
 }
-function road(kind: "busy" | "quiet" | "unknown", minutes = 5): CyclingRoute {
-  const r = { ...zeroCycling(points[0], points[1]), minutes, distanceKm: 1,
-    points: [{ lat: 47, lon: 8, distanceM: 0, elevationM: 400 }, { lat: 47.01, lon: 8, distanceM: 1000, elevationM: 400 }] };
-  return { ...r, sections: [{ startM: 0, endM: 1000, surface: "Asphalt", infrastructure: kind === "quiet" ? "Separated cycleway" : "Unknown",
+function road(kind: "busy" | "quiet" | "unknown", minutes = 5, from: Point = points[0], to: Point = points[1]): CyclingRoute {
+  const r = { ...zeroCycling(from, to), minutes, ridingSeconds: minutes * 60, distanceKm: 1,
+    points: [{ ...from, distanceM: 0, elevationM: 400 }, { ...to, distanceM: 1000, elevationM: 400 }] };
+  return { ...r, elevation: r.points, sections: [{ startM: 0, endM: 1000, surface: "Asphalt", infrastructure: kind === "quiet" ? "Separated cycleway" : "Unknown",
     speedLimit: "Unknown", tags: kind === "busy" ? { highway: "primary", maxspeed: "80" } : kind === "quiet" ? { highway: "cycleway" } : {} }] };
 }
 function quote(passenger: number | null, bicycle: number | null = null): OnlineFare {
@@ -98,8 +98,8 @@ function quote(passenger: number | null, bicycle: number | null = null): OnlineF
 }
 
 it("sets the requested Commuter/Bikepacking objective sets and validates custom selections", () => {
-  assert.deepEqual(TRIP_PRESETS.commuter.objectives, ["fastest", "fewer-boardings", "least-cycling"]);
-  assert.deepEqual(TRIP_PRESETS.bikepacking.objectives, ["fastest", "fewer-boardings", "less-traffic"]);
+  assert.deepEqual(TRIP_PRESETS.commuter.objectives, ["fastest", "less-effort"]);
+  assert.deepEqual(TRIP_PRESETS.bikepacking.objectives, ["fewer-boardings", "less-traffic"]);
   for (const objectives of [[], ["fastest", "fastest"], ["invented"]])
     assert.throws(() => validateOptions({ ...options, objectives } as Options));
   validateOptions({ ...options, objectives: ["cheapest", "fewer-reservations"] });
@@ -130,17 +130,16 @@ it("values each avoided boarding at thirty minutes and caps a five-hour referenc
   assert.equal(select(375, 1), "alternative", "the unrelated sixty-minute window must not cut off the compromise");
   assert.equal(select(375 + 1 / 60, 1), "five-hours", "even one second over the 25% cap is rejected");
 });
-it("extends only the boarding comparison, preserving other objectives and fare-request windows", () => {
+it("shares one allowance across boarding, effort and complete fare comparisons", () => {
   const fast = journey("fast", 300, 4, 20), fewer = journey("fewer", 375, 1);
-  const o: Options = { ...options, objectives: ["fastest", "fewer-boardings", "least-cycling", "cheapest"], takeBikeOnTransit: false };
+  const o: Options = { ...options, objectives: ["fastest", "fewer-boardings", "less-effort", "cheapest"], takeBikeOnTransit: false };
   const quotes = new Map([[objectiveFareKey(fast, DEFAULT_FARE_PROFILE, false), quote(50)], [objectiveFareKey(fewer, DEFAULT_FARE_PROFILE, false), quote(10)]]);
   const result = categorize([fast, fewer], o, { profile: DEFAULT_FARE_PROFILE, quotes });
-  assert.deepEqual(result.find(p => p.journey.id === fewer.id)!.categories, ["Fewer boardings"]);
-  assert.deepEqual(new Set(result.find(p => p.journey.id === fast.id)!.categories), new Set(["Fastest", "Least cycling", "Lowest checked price"]));
-  assert.match(result.find(p => p.journey.id === fewer.id)!.explanations!.join(" "), /75 minutes.*wider comparison window.*60 minutes/);
-  assert.match(result.find(p => p.journey.id === fast.id)!.explanations!.join(" "), /Compared within 60 minutes of the fastest eligible journey/);
-  assert.equal(objectiveFareRequests([{ journeys: [fast, fewer], options: o }], DEFAULT_FARE_PROFILE, +start - 1000).eligible, 1);
-  assert.equal(categorize([fast, fewer], { ...o, objectives: ["fastest", "least-cycling"] }).length, 1);
+  assert.deepEqual(new Set(result.find(p => p.journey.id === fewer.id)!.categories), new Set(["Fewer boardings", "Less effort", "Lowest checked flexible price"]));
+  assert.deepEqual(result.find(p => p.journey.id === fast.id)!.categories, ["Fastest"]);
+  assert.match(result.find(p => p.journey.id === fewer.id)!.explanations!.join(" "), /75 minutes.*25%.*capped at 2 hours/);
+  assert.equal(objectiveFareRequests([{ journeys: [fast, fewer], options: o }], DEFAULT_FARE_PROFILE, +start - 1000).eligible, 2);
+  assert.equal(categorize([fast, fewer], { ...o, objectives: ["fastest", "less-effort"] }).length, 2);
 });
 it("allows seventy-five minutes of earlier departure on a five-hour Arrive-by reference while enforcing its deadline", () => {
   const latest = { ...journey("latest", 300, 4), startTime: at(100) };
@@ -186,13 +185,13 @@ it("offers only selected objectives, merges identical winners and keeps cycling 
   const j = journey("same", 60, 1), pure = { ...j, id: "pure", transitLegs: [], totalMinutes: 1 };
   const cards = categorize([j, pure], { ...options, objectives: ["fewer-boardings", "least-cycling"] });
   assert.equal(cards.length, 1); assert.equal(cards[0].journey.id, j.id);
-  assert.deepEqual(new Set(cards[0].categories), new Set(["Fewer boardings", "Least cycling"]));
+  assert.deepEqual(new Set(cards[0].categories), new Set(["Fewer boardings", "Less effort"]));
 });
-it("keeps less-cycling trade-offs even when they require more walking", () => {
+it("does not call a longer walk less effort merely because it replaces cycling", () => {
   const fast = journey("cycle", 60, 1, 5), walk = journey("walk", 65, 1);
   walk.transitLegs.push({ ...leg("walk", 1, 2, 40, 55), mode: "walk" });
-  assert.equal(pareto([fast, walk], "none", options).length, 2);
-  assert.equal(categorize([fast, walk], options).find(p => p.categories.includes("Least cycling"))!.journey.id, "walk");
+  assert.equal(pareto([fast, walk], "none", options).length, 1);
+  assert.equal(categorize([fast, walk], options).find(p => p.categories.includes("Less effort"))!.journey.id, "cycle");
 });
 it("retains a reservation-free prefix through the same onward service in Baseline, Extended and ordered visits", () => {
   const n = network([leg("fast-reserved", 0, 1, 3, 20, "required"), leg("slower-unreserved", 0, 1, 4, 25, "not-required"), leg("onward", 1, 2, 30, 60, "not-required")]);
@@ -205,8 +204,8 @@ it("retains a reservation-free prefix through the same onward service in Baselin
   }
 });
 it("never interprets unknown reservation rules or prohibited carriage as no reservation", () => {
-  const unknown = journey("unknown", 40, 1), known = journey("known", 45, 1), prohibited = journey("prohibited", 35, 1);
-  known.transitLegs = [leg("known", 0, 2, 3, 45, "required")];
+  const unknown = journey("unknown", 40, 1), known = journey("known", 43, 1), prohibited = journey("prohibited", 35, 1);
+  known.transitLegs = [leg("known", 0, 2, 3, 43, "required")];
   prohibited.transitLegs = [leg("prohibited", 0, 2, 3, 35, "not-required")];
   prohibited.transitLegs[0].bicycleEvidence!.permission = "prohibited";
   const o: Options = { ...options, objectives: ["fewer-reservations"] };
@@ -223,7 +222,7 @@ it("preserves distinct unpriced service sequences and compares their later compl
     const cheap = result.journeys.find(j => j.transitLegs.some(l => l.service === "slower-cheap"))!;
     assert.ok(cheap, "non-price dominance must not delete the cheaper prefix");
     const quotes = new Map(result.journeys.map(j => [objectiveFareKey(j, DEFAULT_FARE_PROFILE, false), quote(j.id === cheap.id ? 12 : 30)]));
-    assert.equal(categorize(result.journeys, o, { profile: DEFAULT_FARE_PROFILE, quotes }).find(p => p.categories.includes("Lowest checked price"))!.journey.id, cheap.id);
+    assert.equal(categorize(result.journeys, o, { profile: DEFAULT_FARE_PROFILE, quotes }).find(p => p.categories.includes("Lowest checked flexible price"))!.journey.id, cheap.id);
   }
 });
 it("prices the complete passenger/bike/reservation total rather than the passenger component alone", () => {
@@ -235,13 +234,42 @@ it("prices the complete passenger/bike/reservation total rather than the passeng
   assert.equal(categorize([a, b], { ...options, objectives: ["cheapest"] }, context)[0].journey.id, "b");
 });
 it("cannot win cheapest with an absent or partial fare; profile and bicycle-custody queries stay separate", () => {
-  const unknown = journey("unknown", 40, 1), known = journey("known", 60, 1);
+  const unknown = journey("unknown", 40, 1), known = journey("known", 50, 1);
   const context = { profile: DEFAULT_FARE_PROFILE, quotes: new Map([[objectiveFareKey(known, DEFAULT_FARE_PROFILE, false), quote(15)]]) };
   const o: Options = { ...options, objectives: ["cheapest"], takeBikeOnTransit: false };
   assert.equal(categorize([unknown, known], o, context)[0].journey.id, "known");
   assert.equal(categorize([unknown, known], { ...o, takeBikeOnTransit: true }, context).length, 0);
   assert.equal(categorize([unknown, known], o, { ...context, profile: { passenger: "half-fare", annualBikePass: false } }).length, 0);
   assert.deepEqual(recommend([], [unknown], [], { ...o, bicycleScope: "allow-uncertain" }, context).unavailable, ["cheapest"]);
+});
+it("retains the flexible baseline for ranking when a cheaper train-bound passenger offer is displayed", () => {
+  const a = journey("discounted", 40, 1), b = journey("flexible", 50, 1);
+  const service = a.transitLegs[0];
+  service.ojp = { journeyRef: "fixture-discounted-service", operatingDay: "2026-10-09",
+    fromRef: service.fromId!, toRef: service.toId!, fromOrder: 1, toOrder: 2,
+    departure: service.departure!.toISOString(), arrival: service.arrival!.toISOString(), bikeFiltered: false, attributes: [] };
+  const scope = { fromLegId: "one", toLegId: "one" };
+  const discounted: OnlineFare = { ...quote(30),
+    passenger: { ...quote(30).passenger!, scope },
+    traveller: { age: 30, travelClass: "second", passenger: "full" },
+    segments: fareQuery(a.transitLegs, DEFAULT_FARE_PROFILE, false)!.segments,
+    passengerAlternatives: [
+      { chf: 5, product: "Supersaver", productId: "84004", flexibility: "train-bound", availability: "capacity-limited",
+        currency: "CHF", travelClass: "second", requiredCards: [], scope, conditionsVerified: true },
+    ],
+  };
+  const quotes = new Map([
+    [objectiveFareKey(a, DEFAULT_FARE_PROFILE, false), discounted],
+    [objectiveFareKey(b, DEFAULT_FARE_PROFILE, false), quote(20)],
+  ]);
+  const o: Options = { ...options, objectives: ["cheapest"], takeBikeOnTransit: false };
+  const context = { profile: DEFAULT_FARE_PROFILE, quotes };
+  assert.equal(fareSummary(a.transitLegs, DEFAULT_FARE_PROFILE, discounted, false).passengerChf, 5);
+  assert.equal(checkedJourneyPrice(a, o, context), 30);
+  assert.equal(categorize([a, b], o, context)[0].journey.id, "flexible");
+  const onlyRestricted: OnlineFare = { ...discounted, passenger: discounted.passengerAlternatives![0], passengerAlternatives: [] };
+  quotes.set(objectiveFareKey(a, DEFAULT_FARE_PROFILE, false), onlyRestricted);
+  assert.equal(checkedJourneyPrice(a, o, context), null);
 });
 it("bounds price requests, includes non-winning slower candidates, deduplicates service quotes and skips historical dates", () => {
   const js = Array.from({ length: 12 }, (_, i) => journey("fare" + i, 60 + i, 1));
@@ -273,14 +301,14 @@ it("preserves a lower-exposure access path through the same train and during ord
   n.stops.set(side.id, side);
   const walk = { ...leg("walk-link", 0, 1, 8, 10), fromId: "side", mode: "walk" as const };
   n.edges.set("walk-link", { id: "walk-link", from: "side", to: "1", leg: walk });
-  n.cycling = new Map([[cyclingKey(home, n.stops.get("1")!), road("busy", 3)], [cyclingKey(home, side), road("quiet", 4)]]);
+  n.cycling = new Map([[cyclingKey(home, n.stops.get("1")!), road("busy", 3, home, n.stops.get("1")!)], [cyclingKey(home, side), road("quiet", 4, home, side)]]);
   const o: Options = { ...options, objectives: ["fastest", "less-traffic"], maxAccessMinutes: 5, maxBikeMinutes: 5 };
   const result = solve(n, home, points[2], start, o, "baseline");
   assert.ok(result.journeys.some(j => j.originStation.id === "side"));
-  const win = categorize(result.journeys, o).find(p => p.categories.includes("Less traffic exposure"))!;
+  const win = categorize(result.journeys, o).find(p => p.categories.includes("Relaxed cycling"))!;
   assert.equal(win.journey.originStation.id, "side");
   const end: Place = { label: "End", lat: 47.21, lon: 8 };
-  n.cycling.set(cyclingKey(points[2], end), { ...road("quiet", 2), from: points[2], to: end });
+  n.cycling.set(cyclingKey(points[2], end), road("quiet", 2, points[2], end));
   const via = solveWaypoints(n, [home, points[2], end], start, { ...o, maxEgressMinutes: 5, maxBikeMinutes: 10 }, "baseline");
   assert.ok(via.journeys.some(j => j.transitLegs.some(l => l.service === "walk-link")));
 });
@@ -297,7 +325,7 @@ it("keeps the ordinary cycling route and separately retains a feasible low-traff
 });
 it("keeps the bounded mixed-mode search feasible with all six objectives selected", () => {
   const f = mixedRoutingFixture(undefined, 3);
-  const o: Options = { ...f.options, objectives: ["fastest", "fewer-boardings", "least-cycling", "less-traffic", "fewer-reservations", "cheapest"] };
+  const o: Options = { ...f.options, objectives: ["fastest", "fewer-boardings", "less-effort", "less-traffic", "fewer-reservations", "cheapest"] };
   for (const mode of ["baseline", "extended"] as const) {
     const result = solve(f.network, f.origin, f.destination, f.start, o, mode);
     assert.ok(result.journeys.length); assert.equal(result.limited, false);
@@ -310,8 +338,8 @@ it("re-solves low-traffic variants against exact boarding times while preserving
   const n = network([early, later]), home: Place = { label: "Home", lat: 46.99, lon: 8 };
   const signal = new AbortController().signal;
   const client = new CyclingClient(signal, async () => { throw new Error("No new route request expected"); }, 0, false, null);
-  const normal = { ...road("busy", 5), from: home, to: points[0] }, quiet = { ...road("quiet", 6), from: home, to: points[0] };
-  quiet.points = [{ ...quiet.points[0] }, { ...quiet.points[1], lon: 8.001 }];
+  const normal = road("busy", 5, home, points[0]), quiet = road("quiet", 6, home, points[0]);
+  quiet.points = [{ ...quiet.points[0] }, { ...quiet.points[0], lat: (home.lat + points[0].lat) / 2, lon: 8.001, distanceM: 500 }, { ...quiet.points[1] }];
   client.routes.set(cyclingKey(home, points[0]), normal); client.trafficRoutes.set(cyclingKey(home, points[0]), quiet);
   n.cycling = client.routes;
   const o: Options = { ...options, objectives: ["fastest", "less-traffic"], maxAccessMinutes: 10, maxBikeMinutes: 10 };
@@ -319,14 +347,14 @@ it("re-solves low-traffic variants against exact boarding times while preserving
     client: new TimetableClient(signal), cyclingClient: client, originStations: [], destinationStations: [],
     baseline: solve(n, home, points[2], start, o, "baseline"), extended: null };
   updateBicycleEvidence(session, early, early.bicycleEvidence!, () => {});
-  const ordinary = session.baseline.journeys.find(j => !j.id.startsWith("traffic:"))!;
-  const variant = session.baseline.journeys.find(j => j.id.startsWith("traffic:"))!;
+  const ordinary = session.baseline.journeys.find(j => j.originStation.cyclingRoute === normal)!;
+  const variant = session.baseline.journeys.find(j => j.originStation.cyclingRoute === quiet)!;
   assert.equal(ordinary.totalMinutes, 40); assert.equal(variant.totalMinutes, 45);
   assert.equal(variant.transitLegs[0].service, "later", "six-minute access misses the 08-minute service plus boarding allowance");
   assert.ok(session.confirmed!.baseline.journeys.length);
   const cards = categorize(session.baseline.journeys, o);
   assert.equal(cards.find(p => p.categories.includes("Fastest"))!.journey.totalMinutes, 40);
-  assert.equal(cards.find(p => p.categories.includes("Less traffic exposure"))!.journey.totalMinutes, 45);
+  assert.equal(cards.find(p => p.categories.includes("Relaxed cycling"))!.journey.totalMinutes, 45);
 });
 
 it("does not generate repeated zero-time walking cycles when preserving fare histories", () => {

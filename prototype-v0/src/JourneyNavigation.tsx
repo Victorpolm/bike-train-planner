@@ -12,6 +12,7 @@ import {
 import { arrivalTime, effectivePlatform, realtimeStale, realtimeUnavailable } from "./realtime";
 import { usableFix } from "./locationTracking";
 import { formatMinutes, type Place } from "./routing";
+import { automaticCyclingTrip } from "./uiTripOptions";
 
 const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Zurich",
@@ -63,7 +64,6 @@ export default function JourneyNavigation({
     );
   const { trip, index, onboard, progress } = active;
   const stage = trip.stages[index];
-  const bicycleAction = stage.leg?.bicycleAction;
   const fresh = usableFix(nav.location.fix, nav.now);
   const onPath = fresh && progress && progress.offSince === null;
   const connection = navigationConnection(
@@ -78,7 +78,14 @@ export default function JourneyNavigation({
   const ride = onboard ? navigationRide(stage, realtime.journey) : null;
   let replanReason = "";
   try {
-    navigationReplan(trip, index, onboard, progress, nav.location.fix, nav.now);
+    navigationReplan(
+      automaticCyclingTrip(trip),
+      index,
+      onboard,
+      progress,
+      nav.location.fix,
+      nav.now,
+    );
   } catch (error) {
     replanReason = error instanceof Error ? error.message : "Recalculation is unavailable.";
   }
@@ -92,10 +99,10 @@ export default function JourneyNavigation({
         : stage.mode === "walk"
           ? "Walk"
           : stage.mode === "stop"
-            ? bicycleAction === "park"
-              ? "Leave your bicycle"
-              : bicycleAction === "collect"
-                ? "Pick up a bicycle"
+            ? stage.leg?.bicycleAction === "collect"
+              ? "Collect your bicycle"
+              : stage.leg?.bicycleAction === "park"
+                ? "Park your bicycle"
                 : "Facility stop"
             : "Follow the itinerary";
   const confirm =
@@ -104,10 +111,10 @@ export default function JourneyNavigation({
         ? "I’ve alighted"
         : "I’m on board"
       : stage.mode === "stop"
-        ? bicycleAction === "park"
-          ? "I’ve left the bicycle · Continue"
-          : bicycleAction === "collect"
-            ? "I’ve collected the bicycle · Continue"
+        ? stage.leg?.bicycleAction === "collect"
+          ? "Bicycle collected · Continue"
+          : stage.leg?.bicycleAction === "park"
+            ? "Bicycle parked · Continue"
             : "Stop finished · Continue"
         : index === trip.stages.length - 1
           ? "I’ve arrived · Finish"
@@ -125,12 +132,6 @@ export default function JourneyNavigation({
       <p className="navigation-destination">
         {stage.mode === "transit" ? `${stage.title} → ${stage.to}` : `To ${stage.to}`}
       </p>
-      {bicycleAction && (
-        <p>
-          Confirm this action at the selected stop. Recalculation keeps your previous bicycle status
-          until you confirm.
-        </p>
-      )}
       <div className="navigation-signal" role="status">
         {nav.location.message ||
           (nav.location.fix
@@ -167,6 +168,18 @@ export default function JourneyNavigation({
           access is approximate; follow local signs.
         </small>
       )}
+      {!!stage.approachWalkingMinutes && (
+        <p>
+          This section includes about {stage.approachWalkingMinutes} min walking with your bicycle
+          on the mapped approach. Bicycle handling and current access there are unverified.
+        </p>
+      )}
+      {!!stage.approximateStationAccessMetres && (
+        <p>
+          Approximate station access: {Math.ceil(stage.approximateStationAccessMetres)} m, included
+          in walking time. The entrance and bicycle access are unverified; check local signs.
+        </p>
+      )}
       {!["transit", "unknown", "stop"].includes(stage.mode) && !stage.path.length && (
         <p>
           Detailed path unavailable for this section. Follow station signs and confirm when
@@ -184,8 +197,8 @@ export default function JourneyNavigation({
           type="button"
           disabled={busy}
           onClick={() => {
-            if (bicycleAction && stage.leg?.toPoint)
-              onBicycleAction(bicycleAction, {
+            if (stage.leg?.bicycleAction && stage.leg.toPoint)
+              onBicycleAction(stage.leg.bicycleAction, {
                 lat: stage.leg.toPoint.lat,
                 lon: stage.leg.toPoint.lon,
                 label: stage.to,
@@ -320,10 +333,13 @@ export default function JourneyNavigation({
       )}
       <details>
         <summary>Adjust current stage</summary>
-        <p>
-          Earlier stages count as completed, including requested stops at their ends. Bicycle
-          actions must be confirmed individually and cannot be skipped here.
-        </p>
+        <p>Earlier stages count as completed, including requested stops at their ends.</p>
+        {trip.stages.some((s) => s.leg?.bicycleAction) && (
+          <p>
+            Confirm each bicycle pickup or leave action before continuing past it. Stage adjustment
+            stays within your current bicycle status.
+          </p>
+        )}
         <label>
           Current stage{" "}
           <select

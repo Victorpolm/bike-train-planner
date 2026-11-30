@@ -1,6 +1,18 @@
 import { bundledTransferData, type TransferData } from "./transferFeeds.ts";
 import { transferEndpointKey, type StaticTransferEndpoint, type TransferEndpointQuery } from "../src/staticTransfers.ts";
 
+export type TransferFeedProvider = (day?: string) => Promise<TransferData>;
+export function validTransferEndpointQuery(q: unknown): q is TransferEndpointQuery {
+  if (!q || typeof q !== "object") return false;
+  const value = q as TransferEndpointQuery;
+  return typeof value.ref === "string" && !!value.ref && value.ref.length <= 160
+    && (value.stopId === undefined || typeof value.stopId === "string" && value.stopId.length <= 160)
+    && (value.serviceDate === undefined || typeof value.serviceDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value.serviceDate)
+      && Number.isFinite(Date.parse(value.serviceDate)) && new Date(value.serviceDate).toISOString().startsWith(value.serviceDate))
+    && (value.platformChanged === undefined || typeof value.platformChanged === "boolean")
+    && (value.platform === undefined || typeof value.platform === "string" && value.platform.length <= 40);
+}
+
 const indexes = new WeakMap<TransferData, ReturnType<typeof prepare>>();
 function prepare(data: TransferData) {
   const ids = new Map<string, number>(), originals = new Map<string, number[]>(), stations = new Map<string, number[]>();
@@ -55,32 +67,37 @@ function resolve(query: TransferEndpointQuery, data: ReturnType<typeof prepare>)
   return { key, status: "matched", id: data.stops[i][0], stationId: data.stops[i][2], stationMaximumSeconds,
     minimums: data.rules.get(i) ?? {}, feed: data.feed };
 }
-export async function handleStationTransfers(request: Request, provider: (day?: string) => Promise<TransferData> = bundledTransferData): Promise<Response> {
+/** The HTTP route and OJP enrichment use exactly the same dated resolver. */
+export async function resolveStationTransferBatch(endpoints: TransferEndpointQuery[], provider: TransferFeedProvider = bundledTransferData): Promise<StaticTransferEndpoint[]> {
+  if (!Array.isArray(endpoints) || !endpoints.length || endpoints.length > 24 || !endpoints.every(validTransferEndpointQuery))
+    throw new Error("Invalid endpoints");
+  const days = [...new Set(endpoints.map(q => q.serviceDate))];
+  if (days.length > 2) throw new Error("At most two operating dates per batch");
+  const loaded = new Map<string | undefined, ReturnType<typeof prepare>>();
+  for (const day of days) {
+    const data = await provider(day); let prepared = indexes.get(data);
+    if (!prepared) { prepared = prepare(data); indexes.set(data, prepared); }
+    loaded.set(day, prepared);
+  }
+  return endpoints.map(q => {
+    const data = loaded.get(q.serviceDate)!;
+    if (q.serviceDate && (q.serviceDate < data.feed.validFrom || q.serviceDate > data.feed.validThrough))
+      return { key: transferEndpointKey(q), status: "unavailable", feed: data.feed,
+        reason: `The available station transfer table is valid ${data.feed.validFrom} to ${data.feed.validThrough}; this connection is outside that period.` };
+    return resolve(q, data);
+  });
+}
+
+export async function handleStationTransfers(request: Request, provider: TransferFeedProvider = bundledTransferData): Promise<Response> {
   const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
   if (request.method !== "POST") return json({ error: "Use POST" }, 405);
   try {
     const raw = await request.text();
     if (raw.length > 8192) return json({ error: "Request too large" }, 413);
     const { endpoints } = JSON.parse(raw) as { endpoints: TransferEndpointQuery[] };
-    if (!Array.isArray(endpoints) || !endpoints.length || endpoints.length > 24 || endpoints.some(q => !q || typeof q.ref !== "string" || !q.ref || q.ref.length > 160
-      || q.stopId !== undefined && (typeof q.stopId !== "string" || q.stopId.length > 160)
-      || q.serviceDate !== undefined && (typeof q.serviceDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(q.serviceDate) || !Number.isFinite(Date.parse(q.serviceDate)) || !new Date(q.serviceDate).toISOString().startsWith(q.serviceDate))
-      || q.platformChanged !== undefined && typeof q.platformChanged !== "boolean"
-      || q.platform !== undefined && (typeof q.platform !== "string" || q.platform.length > 40))) return json({ error: "Invalid endpoints" }, 400);
+    if (!Array.isArray(endpoints) || !endpoints.length || endpoints.length > 24 || !endpoints.every(validTransferEndpointQuery)) return json({ error: "Invalid endpoints" }, 400);
     const days = [...new Set(endpoints.map(q => q.serviceDate))];
     if (days.length > 2) return json({ error: "At most two operating dates per batch" }, 400);
-    const loaded = new Map<string | undefined, ReturnType<typeof prepare>>();
-    for (const day of days) {
-      const data = await provider(day); let prepared = indexes.get(data);
-      if (!prepared) { prepared = prepare(data); indexes.set(data, prepared); }
-      loaded.set(day, prepared);
-    }
-    return json({ endpoints: endpoints.map(q => {
-      const data = loaded.get(q.serviceDate)!;
-      if (q.serviceDate && (q.serviceDate < data.feed.validFrom || q.serviceDate > data.feed.validThrough))
-        return { key: transferEndpointKey(q), status: "unavailable", feed: data.feed,
-          reason: `The available station transfer table is valid ${data.feed.validFrom} to ${data.feed.validThrough}; this connection is outside that period.` };
-      return resolve(q, data);
-    }) });
+    return json({ endpoints: await resolveStationTransferBatch(endpoints, provider) });
   } catch { return json({ error: "Station transfer lookup unavailable" }, 503); }
 }

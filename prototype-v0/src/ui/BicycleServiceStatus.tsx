@@ -36,7 +36,14 @@ export default function BicycleServiceStatus({
           </text>
         )}
       </svg>
-      <strong>{status.title}</strong>
+      {status.carriageNotice ? (
+        <span>
+          <strong>{status.title}</strong>
+          <small className="bicycle-carriage-note">{status.carriageNotice}</small>
+        </span>
+      ) : (
+        <strong>{status.title}</strong>
+      )}
       {status.reservationBasis && (
         <small title={status.reservationBasis.explanation}>ⓘ {status.reservationBasis.label}</small>
       )}

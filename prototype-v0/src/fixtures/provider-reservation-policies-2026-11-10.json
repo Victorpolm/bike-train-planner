@@ -1,0 +1,30 @@
+{
+  "checked": "2026-11-10",
+  "scope": "Synthetic domestic ordinary-individual service cases for reviewed provider policies; not observed journeys. Permission and space are tested separately.",
+  "cases": [
+    {"operator":"BERNMOBIL","category":"B","service":"B 10","inferred":true},
+    {"operator":"VBL","category":"TROLLEYBUS","service":"B 1","inferred":true},
+    {"operator":"AAGS","category":"B","service":"B 507","inferred":true},
+    {"operator":"TPF","category":"B","service":"B 1","inferred":true},
+    {"operator":"TPF","category":"S","service":"S20","inferred":true},
+    {"operator":"TPF","category":"FUNICULAR","service":"Funiculaire","inferred":true},
+    {"operator":"TRANSN","category":"B","service":"B 101","inferred":true},
+    {"operator":"TRANSN","category":"R","service":"R21","inferred":true},
+    {"operator":"ZVB","category":"B","service":"B 603","inferred":true},
+    {"operator":"ZBB","category":"FUNICULAR","service":"Zugerberg","inferred":true},
+    {"operator":"SGZ","category":"SHIP","service":"Schiff","inferred":true},
+    {"operator":"AES","category":"BAT","service":"Schiff","inferred":true},
+    {"operator":"RHB","category":"RE","service":"RE24","inferred":true},
+    {"operator":"VBZ","category":"TRAM","service":"T 10","inferred":true},
+    {"operator":"VBG","category":"B","service":"B 768","inferred":true},
+    {"operator":"VZO","category":"B","service":"B 842","inferred":true},
+    {"operator":"STBW","category":"B","service":"B 1","inferred":true},
+    {"operator":"ENGADINBUS","category":"B","service":"B 1","inferred":false},
+    {"operator":"THURBO","category":"S","service":"S14","inferred":false},
+    {"operator":"TPG","category":"TRAM","service":"T 12","inferred":false},
+    {"operator":"SOB","category":"S","service":"S40","inferred":false},
+    {"operator":"ZB","category":"S","service":"S44","inferred":false},
+    {"operator":"BLS","category":"RE","service":"RE1","inferred":false},
+    {"operator":"SBB","category":"IR","service":"IR35","inferred":false}
+  ]
+}

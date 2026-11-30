@@ -11,9 +11,15 @@ import {
   routePreferenceLabels,
   type RoutePreference,
 } from "../cyclingPreferences";
-import type { ModelMode, EndpointPreference, CyclingPosition } from "../model";
+import type { ModelMode, EndpointPreference } from "../model";
 import type { CyclingAmount } from "../cyclingDuration";
 import CyclingAmountControl from "./CyclingAmountControl";
+
+const scopeLabels: Record<BicycleScope, string> = {
+  confirmed: "Verified only",
+  "allow-uncertain": "Include unverified",
+  "all-transit": "Include prohibited",
+};
 
 export default function TripPreferences({
   open,
@@ -26,24 +32,18 @@ export default function TripPreferences({
   followSignedRoutes,
   onFollowSignedRoutes,
   cyclingAmount,
-  endpoint,
-  cyclingPosition,
   takeBikeOnTransit,
   bicycleAtOrigin,
-  maxWalkingMinutes,
+  rainMode,
   onMode,
   onScope,
   onRoute,
   onCyclingAmount,
-  onEndpoint,
-  onPosition,
   onBikeOnTransit,
   onBicycleAtOrigin,
-  onWalkingMinutes,
+  onRainMode,
   hills,
-  climbOptimization,
   onHills,
-  onClimbOptimization,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -56,35 +56,29 @@ export default function TripPreferences({
   onFollowSignedRoutes: (enabled: boolean) => void;
   cyclingAmount: CyclingAmount;
   endpoint: EndpointPreference;
-  cyclingPosition: CyclingPosition;
   takeBikeOnTransit: boolean;
   bicycleAtOrigin: boolean;
-  maxWalkingMinutes: number;
+  rainMode: boolean;
   onMode: (mode: ModelMode) => void;
   onScope: (scope: BicycleScope) => void;
   onRoute: (route: RoutePreference) => void;
   onCyclingAmount: (amount: CyclingAmount) => void;
   onEndpoint: (endpoint: EndpointPreference) => void;
-  onPosition: (position: CyclingPosition) => void;
   onBikeOnTransit: (enabled: boolean) => void;
   onBicycleAtOrigin: (available: boolean) => void;
-  onWalkingMinutes: (minutes: number) => void;
+  onRainMode: (enabled: boolean) => void;
   hills: HillPreferences;
   climbOptimization: boolean;
   onHills: (hills: HillPreferences) => void;
   onClimbOptimization: (enabled: boolean) => void;
 }) {
-  const extraCount =
-    (endpoint === "both" ? 2 : endpoint === "none" ? 0 : 1) +
-    Number(climbOptimization) +
-    Number(hills.mode === "gentler");
   return (
     <details
       className="preferences trip-preferences"
       open={open}
       onToggle={(e) => onOpenChange(e.currentTarget.open)}
     >
-      <summary>Preferences</summary>
+      <summary>Trip preferences</summary>
       <fieldset className="model-picker" disabled={disabled}>
         <legend className="preference-heading">
           Journey options
@@ -98,8 +92,7 @@ export default function TripPreferences({
               "Your cycling limits and bicycle-access rules still apply. This does not require a longer " +
               "ride. The two-connection allowance is shared across the whole journey." +
               (hasWaypoints
-                ? " Requested intermediate stops can add cycling at stage boundaries in either model. " +
-                  "The beginning-only and end-only restrictions apply across the whole journey, including these stops."
+                ? " Requested intermediate stops can add cycling at stage boundaries in either model. Pickup and parking actions determine where a bicycle is available."
                 : "")
             }
           />
@@ -111,89 +104,52 @@ export default function TripPreferences({
             onClick={() => onMode("baseline")}
           >
             <strong>Baseline</strong>
-            <span>0 cycling connections between services</span>
           </button>
           <button
             type="button"
             aria-pressed={mode === "extended"}
-            disabled={cyclingPosition !== "anywhere" || !takeBikeOnTransit}
+            disabled={!takeBikeOnTransit}
             onClick={() => onMode("extended")}
           >
             <strong>Extended</strong>
-            <span>Up to 2 cycling connections between services</span>
           </button>
         </div>
       </fieldset>
-      <label className="check-row">
-        <input
-          type="checkbox"
-          id="bicycle-availability"
-          disabled={disabled}
-          checked={bicycleAtOrigin}
-          onChange={(e) => onBicycleAtOrigin(e.target.checked)}
-        />
-        <span>Bike with me at the start</span>
-      </label>
-      <p className="preference-note">
-        Bike status stays the same throughout the journey. To change it, choose Pick up a bike or
-        Leave a bike at an intermediate stop.
-      </p>
-      <label className="check-row">
-        <input
-          type="checkbox"
-          disabled={disabled}
-          checked={takeBikeOnTransit}
-          onChange={(e) => onBikeOnTransit(e.target.checked)}
-        />
-        <span>Allow my bicycle on public transport</span>
-      </label>
-      <p className="preference-note">
-        {takeBikeOnTransit
-          ? "Bicycle tickets and carriage rules apply only on services where a bike is with you."
-          : "Public transport is available only while you have no bike. Choose where to leave it if needed."}
-      </p>
-      <details className="cycling-position-preference">
-        <summary>Where to ride{cyclingPosition !== "anywhere" ? " · restricted" : ""}</summary>
-        <div className="preference-heading">
-          <label htmlFor="cycling-position">Cycling placement</label>
-          <InlineHelp
-            label="About where you can cycle"
-            text={
-              "This restricts where cycling is allowed, independently of whether a bike is with you. " +
-              "Only before means before the first public-transport service; only after means after the last service. " +
-              "Before and after also allows cycling between services in Extended mode when your bicycle can travel with you. " +
-              "Cycling starts only when a bicycle is available. Your journey objectives still determine which complete journeys appear."
-            }
+      <div className="preference-heading">
+        <label className="check-row">
+          <input
+            type="checkbox"
+            id="bicycle-availability"
+            disabled={disabled}
+            checked={bicycleAtOrigin}
+            onChange={(e) => onBicycleAtOrigin(e.target.checked)}
           />
-        </div>
-        <select
-          id="cycling-position"
-          disabled={disabled}
-          value={cyclingPosition}
-          onChange={(e) => onPosition(e.target.value as CyclingPosition)}
-        >
-          <option value="anywhere">Before and after public transport</option>
-          <option value="start-only">Only before the first service</option>
-          <option value="end-only">Only after the last service</option>
-        </select>
-      </details>
-      <label>
-        <span>Walking and pushing · up to (min)</span>
-        <input
-          type="number"
-          min="0"
-          max="60"
-          step="1"
-          required
-          disabled={disabled}
-          value={Number.isFinite(maxWalkingMinutes) ? maxWalkingMinutes : ""}
-          onChange={(e) => onWalkingMinutes(e.target.valueAsNumber)}
+          <span>Bike with me at the start</span>
+        </label>
+        <InlineHelp
+          label="About your starting bicycle"
+          text="Bike status stays the same until you choose Pick up a bike or Park a bike at an intermediate stop. The planner chooses where to cycle while a bike is with you, within your cycling limits. An ordinary intermediate stop does not change bike status. You can pick up another bicycle later, including one you keep at your destination."
         />
-        <small>
-          Per walking or cycling section, including pushing or carrying your bicycle. Separate from
-          your cycling allowance.
-        </small>
-      </label>
+      </div>
+      <div className="preference-heading">
+        <label className="check-row">
+          <input
+            type="checkbox"
+            disabled={disabled}
+            checked={takeBikeOnTransit}
+            onChange={(e) => onBikeOnTransit(e.target.checked)}
+          />
+          <span>Allow my bicycle on public transport</span>
+        </label>
+        <InlineHelp
+          label="About taking your bicycle on public transport"
+          text={
+            takeBikeOnTransit
+              ? "Bicycle tickets and carriage rules apply only on services where a bike is with you."
+              : "Public transport is available only while you have no bike. Add an intermediate stop to park it before boarding, or to pick one up afterwards."
+          }
+        />
+      </div>
       {takeBikeOnTransit && (
         <fieldset className="bicycle-access" disabled={disabled}>
           <legend className="preference-heading">
@@ -206,26 +162,61 @@ export default function TripPreferences({
               }
             />
           </legend>
-          {BICYCLE_SCOPES.map((scope) => (
-            <label key={scope} className={bicycleScope === scope ? "selected" : ""}>
-              <input
-                type="radio"
-                name="bicycle-access"
-                value={scope}
-                checked={bicycleScope === scope}
-                onChange={() => {
-                  onScope(scope);
-                }}
-              />
-              <span>{bicycleScopeOptions[scope]}</span>
-            </label>
-          ))}
+          <div className="bicycle-access-options">
+            {BICYCLE_SCOPES.map((scope) => (
+              <label key={scope} className={bicycleScope === scope ? "selected" : ""}>
+                <input
+                  type="radio"
+                  name="bicycle-access"
+                  value={scope}
+                  aria-label={`${scopeLabels[scope]} — ${bicycleScopeOptions[scope]}`}
+                  checked={bicycleScope === scope}
+                  onChange={() => {
+                    onScope(scope);
+                  }}
+                />
+                <span>{scopeLabels[scope]}</span>
+              </label>
+            ))}
+          </div>
         </fieldset>
       )}
       <div className="preference-grid">
-        <label>
-          <span>Cycling path</span>
+        <div>
+          <div className="cycling-path-heading">
+            <div className="preference-heading">
+              <label htmlFor="cycling-path-preference">Cycling path</label>
+              <InlineHelp
+                label="About cycling path preferences"
+                text={
+                  (routePreference === "simplest"
+                    ? "Counts mapped turns, forks and roundabouts. A stairs-free path takes priority within the allowance; ties favour quicker paths. "
+                    : routePreference === "lower-stress"
+                      ? "Adds mapped road exposure, road and rail crossings, and exposed tram-track riding across all cycling legs. Crossing and track details may be missing. "
+                      : "") +
+                  "The fastest reference stays visible when selected; one Preferred cycling comparison can use the same allowance. Other selected goals, such as fewer boardings, keep priority."
+                }
+              />
+            </div>
+            <div className="preference-heading rain-control">
+              <label className="check-row">
+                <input
+                  type="checkbox"
+                  name="rain-mode"
+                  checked={rainMode}
+                  disabled={disabled}
+                  onChange={(e) => onRainMode(e.target.checked)}
+                />
+                <span>Rain mode</span>
+              </label>
+              <InlineHelp
+                label="About rain mode"
+                text="Prefer checked alternatives with less soft, muddy or rough unpaved surface within the journey allowance. Other selected priorities, such as fewer boardings, still come first. Firm gravel and compacted paths remain possible. Uses mapped surfaces, not a weather forecast or a guarantee of current conditions."
+              />
+            </div>
+          </div>
           <select
+            id="cycling-path-preference"
             disabled={disabled}
             value={routePreference}
             onChange={(e) => {
@@ -238,16 +229,7 @@ export default function TripPreferences({
               </option>
             ))}
           </select>
-          <small>
-            {routePreference === "simplest"
-              ? "Fewest mapped turning decisions, including forks and roundabouts. A stairs-free path takes priority within the allowance. Ties go to the quicker path. "
-              : routePreference === "lower-stress"
-                ? "Prefers separated paths, slower roads and fewer road crossings, including likely turns across opposing traffic. Designated lorry routes count against a road. Rideable forest and waterside paths get priority where motor traffic is excluded. Truck volumes and lane crossings can be unmapped. "
-                : ""}
-            Cycling alternatives can add up to 15% of the quickest checked path, capped at 15
-            minutes.
-          </small>
-        </label>
+        </div>
       </div>
       <div className="preference-heading">
         <label className="check-row">
@@ -261,57 +243,15 @@ export default function TripPreferences({
         </label>
         <InlineHelp
           label="About following signed routes"
-          text="Prefers a longer continuous stretch on a mapped cycling network within the same time allowance. Easy to follow keeps its turn count and Lower traffic stress keeps its exposure score. Route numbers can change along a mapped network."
+          text="Prefers replacing unsigned riding with a longer continuous stretch on a mapped cycling network within the same journey allowance. Easy to follow keeps its turn count and Lower traffic stress keeps its discomfort score. Adding signed kilometres alone does not improve the result. Route numbers can change along a mapped network."
         />
       </div>
       <CyclingAmountControl value={cyclingAmount} disabled={disabled} onChange={onCyclingAmount} />
-      <div className="extra-categories-group">
-        <div className="preference-heading">
-          <strong>Extra categories</strong>
-          <InlineHelp
-            label="About extra categories"
-            text="Choose any combination. These add alternatives to compare, within your journey limits. Endpoint alternatives reduce cycling or walking at that end; they do not forbid cycling elsewhere."
-          />
-        </div>
-        <details className="extra-categories-menu">
-          <summary>{extraCount ? `${extraCount} selected` : "Choose extra categories"}</summary>
-          <fieldset className="extra-categories" disabled={disabled}>
-            <legend className="sr-only">Extra category choices</legend>
-            {(["start", "end"] as const).map((end) => (
-              <label className="check-row" key={end}>
-                <input
-                  type="checkbox"
-                  checked={endpoint === end || endpoint === "both"}
-                  onChange={(e) => {
-                    const other = end === "start" ? "end" : "start";
-                    const hasOther = endpoint === other || endpoint === "both";
-                    onEndpoint(
-                      e.target.checked ? (hasOther ? "both" : end) : hasOther ? other : "none",
-                    );
-                  }}
-                />
-                <span>Less cycling or walking at {end === "start" ? "start" : "arrival"}</span>
-              </label>
-            ))}
-            <label className="check-row">
-              <input
-                type="checkbox"
-                disabled={disabled}
-                checked={climbOptimization}
-                onChange={(e) => onClimbOptimization(e.target.checked)}
-              />
-              <span>Reduce climbing</span>
-            </label>
-            {climbOptimization && (
-              <p className="preference-note">
-                Offers an alternative only when it saves at least 50 m and 25% of the climbing, with
-                a limited time cost.
-                <InlineHelp
-                  label="How climbing alternatives are chosen"
-                  text="Compared with the fastest journey (or latest departure for Arrive at), allow at most 30 extra minutes and 25% of its duration, within your overall alternative allowance. A saving of 100 m is worth up to 5 minutes in this initial compromise. Routes with incomplete elevation cannot qualify. Your cycling-path preference stays selected."
-                />
-              </p>
-            )}
+      <details className="terrain-preference">
+        <summary>Terrain preference{hills.mode === "gentler" ? " · gentler slopes" : ""}</summary>
+        <fieldset className="terrain-controls" disabled={disabled}>
+          <legend className="sr-only">Cycling terrain preference</legend>
+          <div className="preference-heading">
             <label className="check-row">
               <input
                 type="checkbox"
@@ -336,49 +276,28 @@ export default function TripPreferences({
                 }
               />
               <span>Gentler slopes</span>
-              <InlineHelp
-                label="About gentler slopes"
-                text="Adds an alternative with less uphill travel above your chosen percentage, when a suitable checked path is available within your time limits. Elevation is sampled and may miss short ramps, so this is a preference rather than a guaranteed limit. Your ordinary alternatives remain available."
+            </label>
+            <InlineHelp
+              label="About gentler slopes"
+              text="Prefers checked cycling paths with less uphill travel above your chosen percentage, within the shared journey time allowance. 6% means climbing 6 metres over about 100 metres. Your selected goals still determine which complete journeys appear. Elevation is sampled and may miss short ramps, so this preference does not guarantee a maximum gradient."
+            />
+          </div>
+          {hills.mode === "gentler" && (
+            <label>
+              <span>Prefer to avoid uphill slopes above (%)</span>
+              <input
+                type="number"
+                min="1"
+                max="20"
+                step="0.5"
+                required
+                value={Number.isFinite(hills.maxUphillPercent) ? hills.maxUphillPercent : ""}
+                onChange={(e) => onHills({ ...hills, maxUphillPercent: e.target.valueAsNumber })}
               />
             </label>
-            {hills.mode === "gentler" && (
-              <label>
-                <span>Prefer to avoid uphill slopes above (%)</span>
-                <input
-                  type="number"
-                  min="1"
-                  max="20"
-                  step="0.5"
-                  required
-                  value={Number.isFinite(hills.maxUphillPercent) ? hills.maxUphillPercent : ""}
-                  onChange={(e) => onHills({ ...hills, maxUphillPercent: e.target.valueAsNumber })}
-                />
-                <small>
-                  6% means climbing 6 metres over about 100 metres. A preference, not a hard limit.
-                </small>
-              </label>
-            )}
-            {hills.mode !== "none" && (
-              <label>
-                <span>Extra minutes allowed per cycling section</span>
-                <input
-                  type="number"
-                  min="0"
-                  max="60"
-                  step="1"
-                  required
-                  value={Number.isFinite(hills.extraMinutes) ? hills.extraMinutes : ""}
-                  onChange={(e) => onHills({ ...hills, extraMinutes: e.target.valueAsNumber })}
-                />
-                <small>
-                  This can tighten the cycling-path allowance of 15%, capped at 15 minutes. Your
-                  total cycling limit still applies.
-                </small>
-              </label>
-            )}
-          </fieldset>
-        </details>
-      </div>
+          )}
+        </fieldset>
+      </details>
     </details>
   );
 }

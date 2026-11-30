@@ -8,7 +8,9 @@ export type TravellerLibrary = { version: 1; profiles: TravellerProfile[]; activ
 const PROFILE_STORAGE_KEY = "bike-train-travellers-v1";
 export const emptyLibrary = (): TravellerLibrary => ({ version: 1, profiles: [], activeId: null });
 export function guestSettings(legacyFare?: unknown): PersonalSettings {
-  return { fare: readFareProfile(legacyFare), pace: { flatSpeedKmh: 20, electricAssist: false }, ridingPreset: "relaxed", age: null };
+  const fare = readFareProfile(legacyFare);
+  const enteredAge = (legacyFare as { age?: number | null } | undefined)?.age;
+  return { fare, pace: { flatSpeedKmh: 20, electricAssist: false }, ridingPreset: "relaxed", age: enteredAge == null ? null : fare.age ?? null };
 }
 export function validPersonalSettings(value: PersonalSettings): boolean {
   return Number.isFinite(value.pace.flatSpeedKmh) && value.pace.flatSpeedKmh >= 8 && value.pace.flatSpeedKmh <= 35 &&

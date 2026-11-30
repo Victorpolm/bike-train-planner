@@ -28,18 +28,14 @@ registerHooks({
   },
 });
 
-const [SavedJourneys, BicycleStatus, JourneyPlan, ParkingChoices, JourneyNavigation] = await Promise.all([
-  '../src/ui/SavedJourneys.tsx', '../src/ui/BicycleStatus.tsx', '../src/JourneyPlan.tsx', '../src/ParkingChoices.tsx', '../src/JourneyNavigation.tsx'
+const [SavedJourneys, BicycleStatus, JourneyPlan, ParkingChoices] = await Promise.all([
+  '../src/ui/SavedJourneys.tsx', '../src/ui/BicycleStatus.tsx', '../src/JourneyPlan.tsx', '../src/ParkingChoices.tsx'
 ].map(async path => (await import(path)).default));
 const { DEFAULT_OPTIONS } = await import('../src/model.ts');
 const { zeroCycling } = await import('../src/cycling.ts');
 const { saveJourney, emptyJourneyLibrary } = await import('../src/savedJourneys.ts');
 const { navigationTrip } = await import('../src/navigation.ts');
-const { bicycleActionLeg } = await import('../src/bicycleAvailability.ts');
-const { navigationStageAdjustmentAllowed } = await import('../src/navigationStageSelection.ts');
 const noop = () => {}, render = (c, p) => renderToStaticMarkup(h(c, p));
-const nodes = element => !element || typeof element !== 'object' ? []
-  : Array.isArray(element) ? element.flatMap(nodes) : [element, ...nodes(element.props?.children)];
 const origin = { lat: 47, lon: 8, label: 'Start' }, destination = { lat: 47, lon: 8.01, label: 'Finish' };
 const start = new Date('2026-10-10T10:00:00Z'), at = n => new Date(+start + n * 60000);
 const route = { ...zeroCycling(origin, destination), minutes: 10, points: [origin, destination], distanceKm: .8 };
@@ -69,52 +65,55 @@ const station = (p, id) => ({ ...p, id, name: p.label, bikeMinutes: 0, distanceK
 const train = { mode: 'transit', service: 'IR 15', from: origin.label, to: destination.label, fromPoint: origin, toPoint: destination,
   departure: at(3), arrival: at(20), departurePlatform: '1', arrivalPlatform: '2', serviceName: null, direction: null };
 for (const cancelled of [false, true]) {
-  const leg = { ...train, bicycleOnBoard: false, realtime: { checkedAt: start.toISOString(), estimatedDeparture: at(8).toISOString(), estimatedArrival: at(25).toISOString(), departurePlatform: '4', arrivalPlatform: '2',
+  const leg = { ...train, realtime: { checkedAt: start.toISOString(), estimatedDeparture: at(8).toISOString(), estimatedArrival: at(25).toISOString(), departurePlatform: '4', arrivalPlatform: '2',
     cancelled, departureCancelled: false, arrivalCancelled: false, undefinedDelay: false } };
   const journey = { id: 'live', startTime: start, departure: at(3), arrival: at(25), totalMinutes: 25, trainMinutes: 17, waitMinutes: 8, changes: 0, services: ['IR 15'],
     originStation: station(origin, 'a'), destinationStation: station(destination, 'b'), transitLegs: [leg], legsIncludeEndpoints: true };
-  const html = render(JourneyPlan, { id: 'live', journey, origin, destination, takeBikeOnTransit: true,
+  const html = render(JourneyPlan, { id: 'live', journey, origin, destination, takeBikeOnTransit: false, walkingOnly: true,
     realtime: { active: true, loading: false, failed: false, issues: [], refresh: noop } }); panels++;
-  assert.match(html, /every 30 seconds/); assert.match(html, /Travelling without a bicycle on this service/);
-  assert.doesNotMatch(html, /Confirm when you have (?:left|collected)/, 'A passenger service does not invent a bicycle action');
+  assert.match(html, /every 30 seconds/); assert.match(html, /Passenger-only section · no bicycle on this service/);
+  assert.doesNotMatch(html, /recorded location|Leave your bicycle at|Bike actions:/);
   if (cancelled) assert.match(html, /Cancelled/); else assert.match(html, /(?:Delayed by |Last reported delay: )5 min/);
 }
-for (const action of ['park', 'collect']) {
-  const point = { lat: 47, lon: 8.005, label: 'Chosen bicycle stop', bicycleAction: action };
-  const initial = action === 'park', events = [];
-  const walk = (from, to, departure, arrival, bicycleWithTraveller) => ({ mode: 'walk', service: 'Walk', from: from.label, to: to.label,
-    fromPoint: from, toPoint: to, departure, arrival, bicycleWithTraveller });
-  const journey = { id: `action-${action}`, startTime: start, departure: start, arrival: at(10), totalMinutes: 10,
-    trainMinutes: 0, waitMinutes: 0, changes: 0, services: [], originStation: station(origin, 'a'), destinationStation: station(destination, 'b'),
-    legsIncludeEndpoints: true, transitLegs: [walk(origin, point, start, at(3), initial), bicycleActionLeg(action, point, +at(3)),
-      walk(point, destination, at(3), at(10), !initial)] };
-  const trip = navigationTrip({ ...input, key: journey.id, cycling: null, journey, waypoints: [point],
-    options: { ...DEFAULT_OPTIONS, bicycleAtOrigin: initial } });
-  const index = trip.stages.findIndex(stage => stage.leg?.bicycleAction === action);
-  assert.ok(index >= 0);
-  const html = render(JourneyPlan, { id: journey.id, journey, origin, destination }); panels++;
-  assert.match(html, /only at the explicit stops below/);
-  assert.match(html, new RegExp(`Confirm when you have ${action === 'park' ? 'left' : 'collected'} the bicycle at this point`));
-  assert.match(html, /No handling time is included/);
-  const navigation = { following: { trip, index, onboard: false, progress: null }, now: +at(3), notice: '',
-    location: { fix: { ...point, accuracy: 5, timestamp: +at(3) }, status: 'ready', message: '' }, map: { following: false },
-    keepAwake: false, awake: 'off', stop: noop, retry: noop, recenter: noop, setKeepAwake: noop, setStage: noop,
-    canSetStage: target => navigationStageAdjustmentAllowed(trip.stages, index, target), confirm: () => events.push(['confirm']) };
-  const props = { navigation, canStart: true, busy: false, realtime: { issues: [], active: false, failed: false, loading: false },
-    onStart: noop, onRecalculate: noop, onMap: noop, onBicycleAction: (value, location) => events.push(['bicycle', value, location]) };
-  const active = render(JourneyNavigation, props); panels++;
-  assert.match(active, new RegExp(action === 'park' ? 'I’ve left the bicycle · Continue' : 'I’ve collected the bicycle · Continue'));
-  assert.match(active, /previous bicycle status until you confirm/);
-  const tree = nodes(JourneyNavigation(props));
-  const confirm = tree.find(el => el.type === 'button' && el.props.className === 'navigation-primary');
-  const afterAction = tree.find(el => el.type === 'option' && el.props.value === index + 1);
-  assert.equal(afterAction.props.disabled, true, 'Stage adjustment cannot skip a pending bicycle action');
-  assert.deepEqual(events, [], 'Inspecting the itinerary does not confirm a physical action');
-  confirm.props.onClick();
-  assert.deepEqual(events, [['bicycle', action, { lat: point.lat, lon: point.lon, label: point.label }], ['confirm']],
-    'The physical action is recorded at the chosen point before navigation advances');
-  const busy = render(JourneyNavigation, { ...props, busy: true }); panels++;
-  assert.match(busy, /class="navigation-primary" type="button" disabled=""/);
-}
 assert.equal(navigationTrip(input).stages.length, 1);
-console.log(JSON.stringify({ passed: true, panels, checks: 'Saved itinerary date/actions/storage disclosure/escaping/busy state; parked bicycle collection, walking, closure and max-stay warnings; map park action; actual per-leg passenger and delay/cancellation markup; explicit park/collect itinerary and navigation confirmation, chosen-point callbacks, busy state and blocked stage skipping.', limitation: 'React server rendering and callback checks only; interactive browser and physical-phone acceptance remain unverified.' }, null, 2));
+// The passenger prefix must not show bike restrictions or tell the traveller to
+// push a bicycle that is still waiting at the declared collection location.
+const passengerPrefix = { ...train, service: 'Passenger bus before collection', category: 'Bus',
+  bicycleOnBoard: false, fromId: '8503000', toId: '8503504', departure: at(3), arrival: at(20),
+  bicycleEvidence: { permission: 'prohibited', fromId: '8503000', toId: '8503504',
+    departure: at(3).toISOString(), service: 'Passenger bus before collection', conditions: ['Bicycles prohibited.'],
+    source: { title: 'Synthetic fixture', url: 'https://example.test', checked: '2026-11-25' } } };
+const collect = { mode: 'stop', bicycleAction: 'collect', service: 'Collect your bicycle',
+  from: 'Declared bicycle parking', to: 'Declared bicycle parking', fromPoint: destination, toPoint: destination,
+  departure: at(23), arrival: at(23), departurePlatform: null, arrivalPlatform: null, serviceName: null, direction: null };
+const foot = { ...train, mode: 'walk', service: 'Walk to bicycle parking', bicycleWithTraveller: false, departure: at(20), arrival: at(23) };
+const afterCollection = { ...train, operator: 'SBB', service: 'IR35 after collection', category: 'IR',
+  bicycleOnBoard: true, fromId: '8503504', toId: '8503000', departure: at(28), arrival: at(45) };
+const pickupJourney = { id: 'pickup-transit', startTime: start, departure: at(3), arrival: at(45), totalMinutes: 45,
+  trainMinutes: 34, waitMinutes: 8, changes: 1, services: ['Passenger bus before collection', 'IR35 after collection'],
+  originStation: station(origin, '8503000'), destinationStation: station(destination, '8503504'),
+  transitLegs: [passengerPrefix, foot, collect, afterCollection], legsIncludeEndpoints: true };
+const pickupHtml = render(JourneyPlan, { id: 'pickup', journey: pickupJourney, origin, destination, takeBikeOnTransit: true }); panels++;
+assert.match(pickupHtml, /Passenger-only section · no bicycle on this service/);
+assert.match(pickupHtml, /Bike actions: Pick up at Declared bicycle parking/);
+assert.match(pickupHtml, /Continue on foot/);
+assert.match(pickupHtml, /Without bike/);
+assert.doesNotMatch(pickupHtml, /Push your bicycle while walking|Bikes not allowed|Bicycles prohibited/);
+assert.equal((pickupHtml.match(/class="service-requirements"/g) ?? []).length, 1,
+  'Only the transport service after collection gets bicycle requirements');
+const leave = { ...collect, bicycleAction: 'park', service: 'Leave a bike', from: 'Office', to: 'Office',
+  bicycleWithTraveller: false, departure: at(46), arrival: at(46) };
+const collectAgain = { ...collect, service: 'Pick up a bike', from: 'Home parking', to: 'Home parking',
+  bicycleWithTraveller: true, departure: at(49), arrival: at(49) };
+const withBike = { ...foot, service: 'Walk with the bike', bicycleWithTraveller: true, departure: at(45), arrival: at(46) };
+const multipleActions = { ...pickupJourney, transitLegs: [...pickupJourney.transitLegs, withBike, leave, collectAgain], arrival: at(49) };
+const multipleHtml = render(JourneyPlan, { id: 'multiple-actions', journey: multipleActions, origin, destination, takeBikeOnTransit: true }); panels++;
+assert.match(multipleHtml, /Bike actions: Pick up at Declared bicycle parking → Leave at Office → Pick up at Home parking/);
+assert.match(multipleHtml, /With bike/);
+assert.doesNotMatch(multipleHtml, /first bicycle|second bicycle|then continue cycling|public transport before collection is passenger-only/);
+for (const cyclingPosition of ['anywhere', 'start-only', 'end-only']) {
+  const html = render(JourneyPlan, { id: `no-action-${cyclingPosition}`, journey: { ...pickupJourney, transitLegs: [passengerPrefix, foot] },
+    origin, destination, takeBikeOnTransit: false, cyclingPosition }); panels++;
+  assert.doesNotMatch(html, /Bike actions:|Leave your bicycle at|Collect your bicycle at|first bicycle|second bicycle/);
+}
+console.log(JSON.stringify({ passed: true, panels, checks: 'Saved itinerary date/actions/storage disclosure/escaping/busy state; parked bicycle collection, walking, closure and max-stay warnings; map park action; ordered pickup/leave summaries and per-leg bike status without inferred parking; actual delay/cancellation markup.', limitation: 'React server rendering only; interactive browser and physical-phone acceptance remain unverified.' }, null, 2));

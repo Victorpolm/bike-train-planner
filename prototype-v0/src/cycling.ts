@@ -4,6 +4,9 @@ import { analyseCyclingTerrain, type TerrainSection } from "./cyclingTerrain.ts"
 import type { TopoCheck } from "./swisstopo.ts";
 import type { RoutePreference } from "./cyclingPreferences.ts";
 import type { OfficialRouteEvidence } from "./officialCycling.ts";
+import type { WalkingRoute } from "./walking.ts";
+import { mappedVehicle, type StreetStepEvidence } from "./streetMovement.ts";
+import { cyclingForEndpoints } from "./endpointAccess.ts";
 
 export type CyclePoint = Point & { elevationM: number | null; distanceM: number };
 export type Surface = "Paved" | "Asphalt" | "Compacted" | "Gravel" | "Earth" | "Rock" | "Other unpaved" | "Unknown";
@@ -24,6 +27,11 @@ export type CyclingRoute = {
   signedNetworkStretchM?: number;
   turnCount?: number; preference?: RoutePreference; alternativesChecked?: number; preferenceNote?: string;
   officialRoute?: OfficialRouteEvidence;
+  streetEvidence?: StreetStepEvidence[];
+  /** Mapped pedestrian approaches, separate from the cycling geometry/attributes. */
+  endpointWalking?: { start?: WalkingRoute; end?: WalkingRoute };
+  /** Unmapped 20–30 m at a transit-stop coordinate, counted as walking. */
+  approximateStationAccess?: { start?: number; end?: number };
 };
 /** Elapsed time includes walking connectors, pushing and carrying. Only
  * riding consumes the cycling budget. Keep minute-rounding slack with walking
@@ -47,12 +55,17 @@ const MAX_CYCLING_SPEED_KMH = 25;
 // Match BRouter's bounded waypoint search. Building/stop centroids need not
 // sit exactly on a way; the gap remains visible and consumes walking time.
 export const MAX_ENDPOINT_GAP_METRES = 250;
+export const EXTENDED_ENDPOINT_SEARCH_METRES = 1000;
 const CONNECTOR_WALKING_SPEED_KMH = 4;
 export class EndpointSnapError extends Error {
   constructor() {
     super(`The routed path is more than ${MAX_ENDPOINT_GAP_METRES} m from a selected point. Move that point closer to a road or path.`);
     this.name = "EndpointSnapError";
   }
+}
+/** Geometry for navigation; mapped walking approaches must not become long straight lines. */
+export function cyclingTravelPoints(route: CyclingRoute): Point[] {
+  return [...route.endpointWalking?.start?.points ?? [], ...route.points, ...route.endpointWalking?.end?.points ?? []];
 }
 export const STEEP_PERCENT = 6;
 const FINAL_CLIMB_METRES = 2000;
@@ -70,12 +83,16 @@ export function zeroCycling(a: Point, b: Point): CyclingRoute {
 export function cachedCycling(routes: ReadonlyMap<string, CyclingRoute | null>, a: Located, b: Located): CyclingRoute | null {
   if (samePlace(a, b)) return zeroCycling(a, b);
   const exact = routes.get(cyclingKey(a, b));
-  if (exact) return exact;
+  if (exact) { const checked = cyclingForEndpoints(exact, a, b); if (checked) return checked; }
   // Timetable providers use slightly different coordinates for the same stop.
   // Preserve an already routed link by stop identity instead of losing it when
   // a later response updates that stop's coordinates. Pins still match exactly.
-  return [...routes.entries()].find(([key, route]) => route && key === cyclingKey(route.from, route.to)
-    && samePlace(route.from, a) && samePlace(route.to, b))?.[1] ?? null;
+  for (const [key, route] of routes) {
+    if (!route || key !== cyclingKey(route.from, route.to) || !samePlace(route.from, a) || !samePlace(route.to, b)) continue;
+    const checked = cyclingForEndpoints(route, a, b);
+    if (checked) return checked;
+  }
+  return null;
 }
 const validPoint = (p: Point) => Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
 const number = (value: unknown): number | null => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null;
@@ -207,6 +224,10 @@ export function parseCyclingRoute(data: unknown, from: Point, to: Point, fetched
       const lon = number(row[lonIndex]), lat = number(row[latIndex]);
       if (lon === null || lat === null || typeof row[tagsIndex] !== "string") { uncertainInterval = true; continue; }
       const endpoint = { lon: lon / 1e6, lat: lat / 1e6 };
+      // Even an unmatched message can establish a vehicle segment. Never hide
+      // that evidence in an unknown interval and then time it as bicycle travel.
+      if (mappedVehicle(messageTags(row[tagsIndex] as string)))
+        throw new Error("The returned cycling path includes a vehicle segment that needs a separate timetable and bicycle-carriage check.");
       // Messages describe the interval ending at their coordinate. Match in
       // sequence: the same junction can occur more than once in a loop.
       let end = -1;
@@ -216,7 +237,10 @@ export function parseCyclingRoute(data: unknown, from: Point, to: Point, fetched
       const node = row[nodeIndex];
       if (typeof node === "string" && node.length) {
         const nodeTags = messageTags(node);
-        if (nodeTags.highway === "crossing" || /^[1-6]$/.test(nodeTags.estimated_crossing_class ?? "")) {
+        // Preserve railway evidence even when the provider normalizes an
+        // unsupported railway value to "unknown". The stress model distinguishes
+        // confirmed crossings from stations, tram stops and unclassified nodes.
+        if (nodeTags.highway === "crossing" || nodeTags.railway || /^[1-6]$/.test(nodeTags.estimated_crossing_class ?? "")) {
           crossingNodes.set(end, { ...crossingNodes.get(end), ...nodeTags });
         }
       }

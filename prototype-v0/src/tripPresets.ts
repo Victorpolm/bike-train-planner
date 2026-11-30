@@ -8,6 +8,6 @@ export const TRIP_PRESETS: Record<Exclude<TripPreset, "personalized">, {
   bicycleScope: BicycleScope; routePreference: RoutePreference; cycling: CyclingPreference; endpoint: EndpointPreference;
   objectives: readonly JourneyObjective[];
 }> = {
-  commuter: { bicycleScope: "allow-uncertain", routePreference: "simplest", cycling: "commuter", endpoint: "none", objectives: ["fastest", "fewer-boardings", "least-cycling"] },
-  bikepacking: { bicycleScope: "confirmed", routePreference: "lower-stress", cycling: "unrestricted", endpoint: "none", objectives: ["fastest", "fewer-boardings", "less-traffic"] },
+  commuter: { bicycleScope: "allow-uncertain", routePreference: "simplest", cycling: "commuter", endpoint: "none", objectives: ["fastest", "less-effort"] },
+  bikepacking: { bicycleScope: "confirmed", routePreference: "lower-stress", cycling: "unrestricted", endpoint: "none", objectives: ["fewer-boardings", "less-traffic"] },
 };

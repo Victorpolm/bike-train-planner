@@ -1,0 +1,260 @@
+{
+  "checked": "2026-11-12T12:36:31.295Z",
+  "from": {
+    "label": "Map point · 47.27477, 8.91266",
+    "lat": 47.27477,
+    "lon": 8.91266
+  },
+  "to": {
+    "label": "Laax GR, posta",
+    "stopId": "8509786",
+    "lat": 46.806492,
+    "lon": 9.258086
+  },
+  "departure": "2026-11-12T13:00:00Z",
+  "note": "Full planner capture before fixing the OJP Mode.ShortName fallback. XML companion retains the captured service/calls with reconstructed stop context; fare payloads omitted.",
+  "leg": {
+    "realtime": {
+      "checkedAt": "2026-11-12T12:35:39.379Z",
+      "providerTimestampVerified": true,
+      "estimatedDeparture": "2026-11-12T15:03:48.000Z",
+      "estimatedArrival": "2026-11-12T15:22:06.000Z",
+      "departurePlatform": "3",
+      "arrivalPlatform": "9",
+      "cancelled": false,
+      "departureCancelled": false,
+      "arrivalCancelled": false,
+      "undefinedDelay": false
+    },
+    "accessRules": [],
+    "mode": "transit",
+    "from": "Sargans",
+    "to": "Chur",
+    "departure": "2026-11-12T15:03:00.000Z",
+    "arrival": "2026-11-12T15:22:00.000Z",
+    "service": "Train ICE",
+    "transferRules": [
+      {
+        "incomingJourneyRef": "ch:1:sjyid:100061:12357-001",
+        "incomingOperatingDay": "2026-11-12",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:9411:3:5",
+        "toRef": "ch:1:sloid:9411:2:3",
+        "arrival": "2026-11-12T14:57:00.000Z",
+        "departure": "2026-11-12T15:03:00.000Z",
+        "seconds": 180,
+        "kind": "walk",
+        "checked": "2026-11-12T12:35:28.337Z"
+      },
+      {
+        "incomingJourneyRef": "ch:1:sjyid:100061:12357-001",
+        "incomingOperatingDay": "2026-11-12",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:9411:3:5",
+        "toRef": "ch:1:sloid:9411:2:3",
+        "arrival": "2026-11-12T14:57:00.000Z",
+        "departure": "2026-11-12T15:03:00.000Z",
+        "seconds": 180,
+        "kind": "walk",
+        "checked": "2026-11-12T12:35:39.058Z"
+      }
+    ],
+    "serviceName": "ICE",
+    "category": "Train",
+    "operator": "ojp:11",
+    "direction": "Chur",
+    "departurePlatform": "3",
+    "arrivalPlatform": "9",
+    "reference": {
+      "journeyRef": "ch:1:sjyid:100001:70279-934",
+      "operatingDay": "2026-11-12",
+      "fromRef": "ch:1:sloid:9411:2:3",
+      "toRef": "ch:1:sloid:9000:5:9",
+      "fromOrder": 1,
+      "toOrder": 3,
+      "departure": "2026-11-12T15:03:00.000Z",
+      "arrival": "2026-11-12T15:22:00.000Z",
+      "bikeFiltered": false,
+      "attributes": [
+        {
+          "code": "ojp9100NYR_InfoCall65532_112401_1",
+          "text": "Aussteigeseite: Links",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112214_1",
+          "text": "Aussteigeseite: Rechts",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112213_1",
+          "text": "Aussteigeseite: Rechts",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112401_1",
+          "text": "Aussteigeseite: Links",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112214_1",
+          "text": "Aussteigeseite: Rechts",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112213_1",
+          "text": "Aussteigeseite: Rechts",
+          "scope": "stop"
+        }
+      ]
+    },
+    "rule": {
+      "permission": "unknown",
+      "basis": "unassessed",
+      "bikeReservation": "unknown",
+      "reservationUnspecified": true,
+      "notes": [],
+      "attributes": [],
+      "unplanned": true,
+      "reservationTimetable": {
+        "status": "no-match",
+        "source": {
+          "title": "Swiss HRDF bicycle-reservation timetable",
+          "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+          "checked": "2026-11-02"
+        },
+        "edition": "30.10.2026 20:20:17",
+        "validFrom": "2025-12-14",
+        "validThrough": "2026-12-12"
+      }
+    },
+    "formationReference": {
+      "operator": "ojp:11",
+      "evu": "SBBP",
+      "trainNumber": "70279",
+      "from": "Sargans",
+      "to": "Chur",
+      "departure": "2026-11-12T15:03:00.000Z",
+      "arrival": "2026-11-12T15:22:00.000Z",
+      "journeyRef": "ch:1:sjyid:100001:70279-934",
+      "operatingDay": "2026-11-12"
+    },
+    "stopIdentities": {
+      "departure": {
+        "ref": "ch:1:sloid:9411:2:3",
+        "stationId": "8509411",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      },
+      "arrival": {
+        "ref": "ch:1:sloid:9000:5:9",
+        "stationId": "8509000",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      }
+    },
+    "fromId": "ch:1:sloid:9411",
+    "toId": "ch:1:sloid:9000",
+    "fromPoint": {
+      "id": "ch:1:sloid:9411",
+      "name": "Sargans",
+      "lat": 47.04521,
+      "lon": 9.44461
+    },
+    "toPoint": {
+      "id": "ch:1:sloid:9000",
+      "name": "Chur",
+      "lat": 46.85377,
+      "lon": 9.52943
+    },
+    "geometry": [
+      {
+        "id": "ch:1:sloid:9411",
+        "name": "Sargans",
+        "lat": 47.04521,
+        "lon": 9.44461
+      },
+      {
+        "id": "ch:1:sloid:9000",
+        "name": "Chur",
+        "lat": 46.85377,
+        "lon": 9.52943
+      }
+    ],
+    "ojp": {
+      "journeyRef": "ch:1:sjyid:100001:70279-934",
+      "operatingDay": "2026-11-12",
+      "fromRef": "ch:1:sloid:9411:2:3",
+      "toRef": "ch:1:sloid:9000:5:9",
+      "fromOrder": 1,
+      "toOrder": 3,
+      "departure": "2026-11-12T15:03:00.000Z",
+      "arrival": "2026-11-12T15:22:00.000Z",
+      "bikeFiltered": false,
+      "attributes": [
+        {
+          "code": "ojp9100NYR_InfoCall65532_112401_1",
+          "text": "Aussteigeseite: Links",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112214_1",
+          "text": "Aussteigeseite: Rechts",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112213_1",
+          "text": "Aussteigeseite: Rechts",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112401_1",
+          "text": "Aussteigeseite: Links",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112214_1",
+          "text": "Aussteigeseite: Rechts",
+          "scope": "stop"
+        },
+        {
+          "code": "ojp9100NYR_InfoCall65532_112213_1",
+          "text": "Aussteigeseite: Rechts",
+          "scope": "stop"
+        }
+      ]
+    },
+    "bicycleEvidence": {
+      "permission": "unknown",
+      "basis": "unassessed",
+      "reservationTimetable": {
+        "status": "no-match",
+        "source": {
+          "title": "Swiss HRDF bicycle-reservation timetable",
+          "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+          "checked": "2026-11-02"
+        },
+        "edition": "30.10.2026 20:20:17",
+        "validFrom": "2025-12-14",
+        "validThrough": "2026-12-12"
+      },
+      "fromId": "ch:1:sloid:9411",
+      "toId": "ch:1:sloid:9000",
+      "departure": "2026-11-12T15:03:00.000Z",
+      "service": "Train ICE",
+      "operator": "ojp:11",
+      "source": {
+        "title": "OJP dated service conditions",
+        "url": "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojptriprequest-2-0/",
+        "checked": "2026-11-12T12:35:39.058Z"
+      },
+      "conditions": [],
+      "prerequisites": {
+        "bikeTicket": "unknown",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "conditionsChecked": true
+      }
+    }
+  }
+}

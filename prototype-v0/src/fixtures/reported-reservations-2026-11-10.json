@@ -1,0 +1,5223 @@
+{
+  "description": "Live search.ch capture for reported Luzern–Jona map points, 10 November 2026 at 08:00, 13:00, 18:00 Europe/Zurich. Walks are not reservation-bearing services.",
+  "requests": [
+    {
+      "url": "https://search.ch/timetable/api/route.json?from=47.05840%2C8.30752&to=47.23959%2C8.82681&date=11%2F10%2F2026&time=08%3A00&num=4&show_attributes=1&show_coordinates=1",
+      "status": 200,
+      "response": {
+        "count": 4,
+        "min_duration": 7140,
+        "rawtime": 7140,
+        "max_duration": 8340,
+        "maxtime": 8340,
+        "connections": [
+          {
+            "duration": 7560,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 08:19:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 10:25:00",
+            "is_main": true,
+            "occupancy": "11",
+            "legs": [
+              {
+                "departure": "2026-11-10 08:19:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 08:28:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 08:28:00",
+                "departure": "2026-11-10 08:28:00",
+                "tripid": "T2026_045187_000820_100001_ea54b32_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 08:29:00",
+                    "departure": "2026-11-10 08:30:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 08:30:00",
+                    "departure": "2026-11-10 08:31:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 08:32:00",
+                    "departure": "2026-11-10 08:32:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 08:34:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "R",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 08:34:00",
+                "departure": "2026-11-10 08:34:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 08:39:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 0,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 08:39:00",
+                "departure": "2026-11-10 08:39:00",
+                "tripid": "T2026_002017_000082_000101_48722c4_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "VAE",
+                "terminal": "St. Gallen",
+                "*G": "IR",
+                "*L": "VAE",
+                "operator": "SOB-sob",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 08:45:00",
+                    "departure": "2026-11-10 08:46:00",
+                    "occupancy": "11",
+                    "name": "Luzern Verkehrshaus",
+                    "stopid": "8517336",
+                    "x": 668279,
+                    "y": 211824,
+                    "lon": 8.337294,
+                    "lat": 47.053923
+                  },
+                  {
+                    "arrival": "2026-11-10 08:50:00",
+                    "departure": "2026-11-10 08:51:00",
+                    "occupancy": "11",
+                    "name": "Meggen Zentrum",
+                    "stopid": "8505018",
+                    "x": 671109,
+                    "y": 210885,
+                    "lon": 8.374391,
+                    "lat": 47.04518
+                  },
+                  {
+                    "arrival": "2026-11-10 08:58:00",
+                    "departure": "2026-11-10 09:00:00",
+                    "occupancy": "11",
+                    "name": "Küssnacht am Rigi",
+                    "stopid": "8505002",
+                    "x": 675547,
+                    "y": 215209,
+                    "lon": 8.433507,
+                    "lat": 47.083581
+                  },
+                  {
+                    "arrival": "2026-11-10 09:11:00",
+                    "departure": "2026-11-10 09:16:00",
+                    "occupancy": "11",
+                    "name": "Arth-Goldau",
+                    "stopid": "8505004",
+                    "x": 684404,
+                    "y": 211487,
+                    "lon": 8.549436,
+                    "lat": 47.049035
+                  },
+                  {
+                    "arrival": "2026-11-10 09:29:00",
+                    "departure": "2026-11-10 09:29:00",
+                    "occupancy": "11",
+                    "name": "Rothenthurm",
+                    "stopid": "8503282",
+                    "x": 693820,
+                    "y": 217938,
+                    "lon": 8.674673,
+                    "lat": 47.105789
+                  },
+                  {
+                    "arrival": "2026-11-10 09:37:00",
+                    "departure": "2026-11-10 09:38:00",
+                    "occupancy": "11",
+                    "name": "Biberbrugg",
+                    "stopid": "8503284",
+                    "x": 697374,
+                    "y": 223619,
+                    "lon": 8.722712,
+                    "lat": 47.156369
+                  },
+                  {
+                    "arrival": "2026-11-10 09:54:00",
+                    "departure": "2026-11-10 09:54:00",
+                    "occupancy": "11",
+                    "name": "Pfäffikon SZ",
+                    "stopid": "8503209",
+                    "x": 701487,
+                    "y": 228871,
+                    "lon": 8.778123,
+                    "lat": 47.202985
+                  },
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 10:03:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "6",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "4",
+                "attributes": {
+                  "0_8.6_R": "Platzreservierung möglich",
+                  "1_3.6_SN": "Cateringzone / Automaten"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 10:03:00",
+                "departure": "2026-11-10 10:03:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 10:07:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 180,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 10:07:00",
+                "departure": "2026-11-10 10:10:00",
+                "tripid": "T2026_085185_000838_032004_76c5962_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "885",
+                "terminal": "Goldingen, Egligen",
+                "*G": "B",
+                "*L": "885",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 10:12:00",
+                    "departure": "2026-11-10 10:12:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 10:13:00",
+                    "departure": "2026-11-10 10:13:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 10:14:00",
+                    "departure": "2026-11-10 10:14:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 10:15:00",
+                    "departure": "2026-11-10 10:15:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 10:15:00",
+                    "departure": "2026-11-10 10:15:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 10:16:00",
+                    "departure": "2026-11-10 10:16:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 10:17:00",
+                    "departure": "2026-11-10 10:17:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  },
+                  {
+                    "arrival": "2026-11-10 10:18:00",
+                    "departure": "2026-11-10 10:18:00",
+                    "name": "Kempraten, Belsito",
+                    "stopid": "8503354",
+                    "x": 704811,
+                    "y": 232984,
+                    "lon": 8.822943,
+                    "lat": 47.239456
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 10:20:00",
+                  "stopid": "8503353",
+                  "x": 705405,
+                  "y": 233083,
+                  "name": "Jona, Schönau",
+                  "sbb_name": "Jona, Schönau",
+                  "track": "",
+                  "lon": 8.83081,
+                  "lat": 47.240252
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 10:20:00",
+                "stopid": "8503353",
+                "name": "Jona, Schönau",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 10:20:00",
+                "exit": {
+                  "arrival": "2026-11-10 10:25:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.83081,
+                "lat": 47.240252
+              },
+              {
+                "arrival": "2026-11-10 10:25:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 7140,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 08:49:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 10:48:00",
+            "is_main": true,
+            "occupancy": "12",
+            "legs": [
+              {
+                "departure": "2026-11-10 08:49:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 08:58:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 08:58:00",
+                "departure": "2026-11-10 08:58:00",
+                "tripid": "T2026_045227_000820_100001_9740d5e_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 08:59:00",
+                    "departure": "2026-11-10 09:00:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 09:00:00",
+                    "departure": "2026-11-10 09:01:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 09:02:00",
+                    "departure": "2026-11-10 09:02:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 09:04:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "A",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 09:04:00",
+                "departure": "2026-11-10 09:04:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 09:09:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 0,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 09:09:00",
+                "departure": "2026-11-10 09:09:00",
+                "tripid": "T2026_002616_000011_000101_4ffe548_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "IR 70",
+                "terminal": "Zürich HB",
+                "*G": "IR",
+                "*L": "70",
+                "operator": "SBB",
+                "stops": [],
+                "exit": {
+                  "arrival": "2026-11-10 09:28:00",
+                  "stopid": "8502204",
+                  "x": 681601,
+                  "y": 225308,
+                  "name": "Zug",
+                  "sbb_name": "Zug",
+                  "waittime": 360,
+                  "track": "5",
+                  "lon": 8.515046,
+                  "lat": 47.173693
+                },
+                "track": "6",
+                "attributes": {
+                  "1_5.14_BZ": "Businesszone in 1. Klasse",
+                  "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 09:28:00",
+                "departure": "2026-11-10 09:34:00",
+                "tripid": "T2026_020436_000011_000101_febaed4_0",
+                "stopid": "8502204",
+                "name": "Zug",
+                "type": "strain",
+                "line": "S24",
+                "terminal": "Weinfelden",
+                "*G": "S",
+                "*L": "24",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 09:37:00",
+                    "departure": "2026-11-10 09:37:00",
+                    "occupancy": "11",
+                    "name": "Baar",
+                    "stopid": "8502206",
+                    "x": 682191,
+                    "y": 227725,
+                    "lon": 8.523269,
+                    "lat": 47.195359
+                  },
+                  {
+                    "arrival": "2026-11-10 09:45:00",
+                    "departure": "2026-11-10 09:45:00",
+                    "occupancy": "11",
+                    "name": "Horgen Oberdorf",
+                    "stopid": "8502208",
+                    "x": 687130,
+                    "y": 234843,
+                    "lon": 8.589815,
+                    "lat": 47.258743
+                  },
+                  {
+                    "arrival": "2026-11-10 09:47:00",
+                    "departure": "2026-11-10 09:47:00",
+                    "occupancy": "11",
+                    "name": "Oberrieden Dorf",
+                    "stopid": "8502209",
+                    "x": 686180,
+                    "y": 236828,
+                    "lon": 8.577646,
+                    "lat": 47.27672
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 09:51:00",
+                  "stopid": "8503202",
+                  "x": 685175,
+                  "y": 238954,
+                  "name": "Thalwil",
+                  "sbb_name": "Thalwil",
+                  "waittime": 600,
+                  "track": "5",
+                  "lon": 8.564768,
+                  "lat": 47.295971
+                },
+                "track": "6",
+                "lon": 8.515046,
+                "lat": 47.173693
+              },
+              {
+                "arrival": "2026-11-10 09:51:00",
+                "departure": "2026-11-10 10:01:00",
+                "tripid": "T2026_018235_000011_000101_16c6aa8_0",
+                "stopid": "8503202",
+                "name": "Thalwil",
+                "type": "strain",
+                "line": "S2",
+                "terminal": "Ziegelbrücke",
+                "*G": "S",
+                "*L": "2",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 10:05:00",
+                    "departure": "2026-11-10 10:05:00",
+                    "occupancy": "11",
+                    "name": "Horgen",
+                    "stopid": "8503204",
+                    "x": 687663,
+                    "y": 235154,
+                    "lon": 8.596917,
+                    "lat": 47.26147
+                  },
+                  {
+                    "arrival": "2026-11-10 10:11:00",
+                    "departure": "2026-11-10 10:12:00",
+                    "occupancy": "11",
+                    "name": "Wädenswil",
+                    "stopid": "8503206",
+                    "x": 693644,
+                    "y": 231668,
+                    "lon": 8.675205,
+                    "lat": 47.229298
+                  },
+                  {
+                    "arrival": "2026-11-10 10:15:00",
+                    "departure": "2026-11-10 10:15:00",
+                    "occupancy": "11",
+                    "name": "Richterswil",
+                    "stopid": "8503207",
+                    "x": 696125,
+                    "y": 229380,
+                    "lon": 8.707473,
+                    "lat": 47.208364
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 10:21:00",
+                  "stopid": "8503209",
+                  "x": 701487,
+                  "y": 228871,
+                  "name": "Pfäffikon SZ",
+                  "sbb_name": "Pfäffikon SZ",
+                  "waittime": 60,
+                  "track": "5",
+                  "lon": 8.778123,
+                  "lat": 47.202985
+                },
+                "track": "3",
+                "lon": 8.564768,
+                "lat": 47.295971
+              },
+              {
+                "arrival": "2026-11-10 10:21:00",
+                "departure": "2026-11-10 10:22:00",
+                "tripid": "T2026_018540_000011_000101_459be98_0",
+                "stopid": "8503209",
+                "name": "Pfäffikon SZ",
+                "type": "strain",
+                "line": "S5",
+                "terminal": "Zug",
+                "*G": "S",
+                "*L": "5",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 10:27:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "4",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "6",
+                "lon": 8.778123,
+                "lat": 47.202985
+              },
+              {
+                "arrival": "2026-11-10 10:27:00",
+                "departure": "2026-11-10 10:27:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 10:31:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 0,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 10:31:00",
+                "departure": "2026-11-10 10:31:00",
+                "tripid": "T2026_094037_000838_032001_919adf1_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "994",
+                "terminal": "Jona, Bahnhof",
+                "*G": "B",
+                "*L": "994",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 10:32:00",
+                    "departure": "2026-11-10 10:32:00",
+                    "name": "Rapperswil SG, Cityplatz",
+                    "stopid": "8578524",
+                    "x": 704570,
+                    "y": 231569,
+                    "lon": 8.819432,
+                    "lat": 47.226769
+                  },
+                  {
+                    "arrival": "2026-11-10 10:33:00",
+                    "departure": "2026-11-10 10:34:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 10:34:00",
+                    "departure": "2026-11-10 10:34:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 10:36:00",
+                    "departure": "2026-11-10 10:36:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 10:36:00",
+                    "departure": "2026-11-10 10:36:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 10:37:00",
+                    "departure": "2026-11-10 10:37:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 10:38:00",
+                    "departure": "2026-11-10 10:38:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 10:39:00",
+                    "departure": "2026-11-10 10:39:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 10:40:00",
+                  "stopid": "8503354",
+                  "x": 704811,
+                  "y": 232984,
+                  "name": "Kempraten, Belsito",
+                  "sbb_name": "Kempraten, Belsito",
+                  "track": "",
+                  "lon": 8.822943,
+                  "lat": 47.239456
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 10:40:00",
+                "stopid": "8503354",
+                "name": "Kempraten, Belsito",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 10:40:00",
+                "exit": {
+                  "arrival": "2026-11-10 10:48:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.822943,
+                "lat": 47.239456
+              },
+              {
+                "arrival": "2026-11-10 10:48:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 8340,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 08:49:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 11:08:00",
+            "is_main": true,
+            "disruptions": {
+              "ch:1:sstid:100001:ski-oct_sip2-sx_prod-TT1078329_1": {
+                "id": "ch:1:sstid:100001:ski-oct_sip2-sx_prod-TT1078329_1",
+                "scope": "stopPlace",
+                "perspective": [
+                  "general",
+                  "stopPoint",
+                  "vehicleJourney"
+                ],
+                "periods": {
+                  "validity": [
+                    [
+                      1793970720,
+                      1794430800
+                    ]
+                  ],
+                  "publication": [
+                    [
+                      1793970720,
+                      1794430800
+                    ]
+                  ]
+                },
+                "texts": {
+                  "S": {
+                    "summary": "Nicht barrierefreier Zugang Zürich HB",
+                    "reason": "Grund: Liftstörung",
+                    "duration": "Dauer: Bis ca. 11.11.2026, 22:00",
+                    "description": "Betrifft: Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34",
+                    "recommendation": "Empfehlung: Reisende mit Mobilitätseinschränkung informieren sich beim Contact Center Handicap"
+                  },
+                  "M": {
+                    "summary": "Der Zugang zum Bahnhof Zürich HB ist eingeschränkt",
+                    "reason": "Grund: Liftstörung",
+                    "duration": "Einschränkungsdauer: Bis ca. 11.11.2026, 22:00",
+                    "description": "Betrifft: Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34",
+                    "recommendation": "Empfehlung: Reisende mit Mobilitätseinschränkung informieren sich bitte beim Contact Center Handicap: Tel. 0800 007 102 oder swisspass.ch/handicap"
+                  },
+                  "L": {
+                    "summary": "Der stufenfreie Zugang zum Bahnhof Zürich HB ist für Reisende mit Mobilitätseinschränkung nicht mehr garantiert.",
+                    "reason": "Der Grund dafür ist eine Liftstörung.",
+                    "duration": "Die Einschränkung dauert bis zirka 11.11.2026, 22:00.",
+                    "description": "Betroffen ist der Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34.",
+                    "recommendation": "Reisende mit Mobilitätseinschränkung informieren sich bitte beim Contact Center Handicap: Tel. 0800 007 102 oder swisspass.ch/handicap"
+                  }
+                },
+                "lines": [],
+                "Progress": "published",
+                "AlertCause": "liftFailure",
+                "Priority": "3",
+                "type": "stop"
+              }
+            },
+            "occupancy": "12",
+            "legs": [
+              {
+                "departure": "2026-11-10 08:49:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 08:58:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 08:58:00",
+                "departure": "2026-11-10 08:58:00",
+                "tripid": "T2026_045227_000820_100001_9740d5e_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 08:59:00",
+                    "departure": "2026-11-10 09:00:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 09:00:00",
+                    "departure": "2026-11-10 09:01:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 09:02:00",
+                    "departure": "2026-11-10 09:02:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 09:04:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "A",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 09:04:00",
+                "departure": "2026-11-10 09:04:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 09:09:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 0,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 09:09:00",
+                "departure": "2026-11-10 09:09:00",
+                "tripid": "T2026_002616_000011_000101_4ffe548_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "IR 70",
+                "terminal": "Zürich HB",
+                "*G": "IR",
+                "*L": "70",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 09:28:00",
+                    "departure": "2026-11-10 09:29:00",
+                    "occupancy": "12",
+                    "name": "Zug",
+                    "stopid": "8502204",
+                    "x": 681601,
+                    "y": 225308,
+                    "lon": 8.515046,
+                    "lat": 47.173693
+                  },
+                  {
+                    "name": "Zimmerberg-Basistunnel",
+                    "stopid": "0000176",
+                    "x": 681852,
+                    "y": 245100,
+                    "lon": 8.52196,
+                    "lat": 47.351666
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 09:51:00",
+                  "stopid": "8503000",
+                  "x": 683212,
+                  "y": 248030,
+                  "name": "Zürich HB",
+                  "sbb_name": "Zürich HB",
+                  "waittime": 1080,
+                  "track": "12",
+                  "lon": 8.540502,
+                  "lat": 47.377847
+                },
+                "track": "6",
+                "attributes": {
+                  "1_5.14_BZ": "Businesszone in 1. Klasse",
+                  "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 09:51:00",
+                "departure": "2026-11-10 10:09:00",
+                "tripid": "T2026_019537_000011_000101_d79369a_0",
+                "stopid": "8503000",
+                "name": "Zürich HB",
+                "type": "strain",
+                "line": "S15",
+                "terminal": "Rapperswil SG",
+                "*G": "S",
+                "*L": "15",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 10:11:00",
+                    "departure": "2026-11-10 10:12:00",
+                    "occupancy": "11",
+                    "name": "Zürich Stadelhofen",
+                    "stopid": "8503003",
+                    "x": 683832,
+                    "y": 246788,
+                    "lon": 8.548478,
+                    "lat": 47.366598
+                  },
+                  {
+                    "arrival": "2026-11-10 10:23:00",
+                    "departure": "2026-11-10 10:24:00",
+                    "occupancy": "11",
+                    "name": "Uster",
+                    "stopid": "8503125",
+                    "x": 696718,
+                    "y": 245179,
+                    "lon": 8.7187,
+                    "lat": 47.350364
+                  },
+                  {
+                    "arrival": "2026-11-10 10:30:00",
+                    "departure": "2026-11-10 10:30:00",
+                    "occupancy": "11",
+                    "name": "Wetzikon ZH",
+                    "stopid": "8503123",
+                    "x": 702339,
+                    "y": 241677,
+                    "lon": 8.792281,
+                    "lat": 47.318021
+                  },
+                  {
+                    "arrival": "2026-11-10 10:35:00",
+                    "departure": "2026-11-10 10:35:00",
+                    "occupancy": "11",
+                    "name": "Bubikon",
+                    "stopid": "8503122",
+                    "x": 704732,
+                    "y": 236472,
+                    "lon": 8.822713,
+                    "lat": 47.270837
+                  },
+                  {
+                    "arrival": "2026-11-10 10:38:00",
+                    "departure": "2026-11-10 10:39:00",
+                    "occupancy": "11",
+                    "name": "Rüti ZH",
+                    "stopid": "8503121",
+                    "x": 707125,
+                    "y": 235363,
+                    "lon": 8.854066,
+                    "lat": 47.260479
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 10:43:00",
+                  "stopid": "8503120",
+                  "x": 705711,
+                  "y": 232056,
+                  "name": "Jona",
+                  "sbb_name": "Jona",
+                  "waittime": 0,
+                  "track": "1",
+                  "lon": 8.83461,
+                  "lat": 47.230967
+                },
+                "track": "43/44",
+                "lon": 8.540502,
+                "lat": 47.377847
+              },
+              {
+                "arrival": "2026-11-10 10:43:00",
+                "departure": "2026-11-10 10:43:00",
+                "stopid": "8503120",
+                "name": "Jona",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 10:45:00",
+                  "stopid": "8591725",
+                  "x": 705717,
+                  "y": 231929,
+                  "name": "Jona, Bahnhof",
+                  "sbb_name": "Jona, Bahnhof",
+                  "waittime": 960,
+                  "lon": 8.834659,
+                  "lat": 47.229824
+                },
+                "type": "walk",
+                "lon": 8.83461,
+                "lat": 47.230967
+              },
+              {
+                "arrival": "2026-11-10 10:45:00",
+                "departure": "2026-11-10 11:01:00",
+                "tripid": "T2026_094038_000838_032001_bdc11bb_0",
+                "stopid": "8591725",
+                "name": "Jona, Bahnhof",
+                "type": "bus",
+                "line": "994",
+                "terminal": "Rapperswil SG, Bahnhof",
+                "*G": "B",
+                "*L": "994",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 11:02:00",
+                    "departure": "2026-11-10 11:02:00",
+                    "name": "Jona, Allmeindstrasse",
+                    "stopid": "8591722",
+                    "x": 705887,
+                    "y": 232112,
+                    "lon": 8.836947,
+                    "lat": 47.231442
+                  },
+                  {
+                    "arrival": "2026-11-10 11:03:00",
+                    "departure": "2026-11-10 11:03:00",
+                    "name": "Jona, Grüt",
+                    "stopid": "8591729",
+                    "x": 705983,
+                    "y": 232542,
+                    "lon": 8.838316,
+                    "lat": 47.235294
+                  },
+                  {
+                    "arrival": "2026-11-10 11:04:00",
+                    "departure": "2026-11-10 11:04:00",
+                    "name": "Jona, Vita-Parcours",
+                    "stopid": "8591741",
+                    "x": 705865,
+                    "y": 232911,
+                    "lon": 8.836844,
+                    "lat": 47.238631
+                  },
+                  {
+                    "arrival": "2026-11-10 11:05:00",
+                    "departure": "2026-11-10 11:05:00",
+                    "name": "Jona, Schönau",
+                    "stopid": "8503353",
+                    "x": 705405,
+                    "y": 233083,
+                    "lon": 8.83081,
+                    "lat": 47.240252
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 11:06:00",
+                  "stopid": "8591732",
+                  "x": 705075,
+                  "y": 232999,
+                  "name": "Jona, Kreuzackerstrasse",
+                  "sbb_name": "Jona, Kreuzackerstrasse",
+                  "track": "",
+                  "lon": 8.826433,
+                  "lat": 47.239549
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.834659,
+                "lat": 47.229824
+              },
+              {
+                "arrival": "2026-11-10 11:06:00",
+                "stopid": "8591732",
+                "name": "Jona, Kreuzackerstrasse",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 11:06:00",
+                "exit": {
+                  "arrival": "2026-11-10 11:08:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.826433,
+                "lat": 47.239549
+              },
+              {
+                "arrival": "2026-11-10 11:08:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 7860,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 09:14:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 11:25:00",
+            "is_main": true,
+            "occupancy": "11",
+            "legs": [
+              {
+                "departure": "2026-11-10 09:14:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Schlossberg",
+                "exit": {
+                  "arrival": "2026-11-10 09:23:00",
+                  "stopid": "8589831",
+                  "x": 666111,
+                  "y": 212651,
+                  "name": "Luzern, Schlossberg",
+                  "sbb_name": "Luzern, Schlossberg",
+                  "waittime": 0,
+                  "lon": 8.308883,
+                  "lat": 47.061581
+                }
+              },
+              {
+                "arrival": "2026-11-10 09:23:00",
+                "departure": "2026-11-10 09:23:00",
+                "tripid": "T2026_045267_000820_100001_1877f73_0",
+                "stopid": "8589831",
+                "name": "Luzern, Schlossberg",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 09:23:00",
+                    "departure": "2026-11-10 09:23:00",
+                    "name": "Luzern, Wesemlinrain",
+                    "stopid": "8589848",
+                    "x": 666155,
+                    "y": 212344,
+                    "lon": 8.309417,
+                    "lat": 47.058816
+                  },
+                  {
+                    "arrival": "2026-11-10 09:24:00",
+                    "departure": "2026-11-10 09:25:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 09:25:00",
+                    "departure": "2026-11-10 09:26:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 09:27:00",
+                    "departure": "2026-11-10 09:28:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 09:29:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "R",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "A",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.308883,
+                "lat": 47.061581
+              },
+              {
+                "arrival": "2026-11-10 09:29:00",
+                "departure": "2026-11-10 09:29:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 09:34:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 300,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 09:34:00",
+                "departure": "2026-11-10 09:39:00",
+                "tripid": "T2026_002019_000082_000101_ae2f676_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "VAE",
+                "terminal": "St. Gallen",
+                "*G": "IR",
+                "*L": "VAE",
+                "operator": "SOB-sob",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 09:45:00",
+                    "departure": "2026-11-10 09:46:00",
+                    "occupancy": "11",
+                    "name": "Luzern Verkehrshaus",
+                    "stopid": "8517336",
+                    "x": 668279,
+                    "y": 211824,
+                    "lon": 8.337294,
+                    "lat": 47.053923
+                  },
+                  {
+                    "arrival": "2026-11-10 09:50:00",
+                    "departure": "2026-11-10 09:51:00",
+                    "occupancy": "11",
+                    "name": "Meggen Zentrum",
+                    "stopid": "8505018",
+                    "x": 671109,
+                    "y": 210885,
+                    "lon": 8.374391,
+                    "lat": 47.04518
+                  },
+                  {
+                    "arrival": "2026-11-10 09:58:00",
+                    "departure": "2026-11-10 10:00:00",
+                    "occupancy": "11",
+                    "name": "Küssnacht am Rigi",
+                    "stopid": "8505002",
+                    "x": 675547,
+                    "y": 215209,
+                    "lon": 8.433507,
+                    "lat": 47.083581
+                  },
+                  {
+                    "arrival": "2026-11-10 10:11:00",
+                    "departure": "2026-11-10 10:16:00",
+                    "occupancy": "11",
+                    "name": "Arth-Goldau",
+                    "stopid": "8505004",
+                    "x": 684404,
+                    "y": 211487,
+                    "lon": 8.549436,
+                    "lat": 47.049035
+                  },
+                  {
+                    "arrival": "2026-11-10 10:29:00",
+                    "departure": "2026-11-10 10:29:00",
+                    "occupancy": "11",
+                    "name": "Rothenthurm",
+                    "stopid": "8503282",
+                    "x": 693820,
+                    "y": 217938,
+                    "lon": 8.674673,
+                    "lat": 47.105789
+                  },
+                  {
+                    "arrival": "2026-11-10 10:37:00",
+                    "departure": "2026-11-10 10:38:00",
+                    "occupancy": "11",
+                    "name": "Biberbrugg",
+                    "stopid": "8503284",
+                    "x": 697374,
+                    "y": 223619,
+                    "lon": 8.722712,
+                    "lat": 47.156369
+                  },
+                  {
+                    "arrival": "2026-11-10 10:54:00",
+                    "departure": "2026-11-10 10:54:00",
+                    "occupancy": "11",
+                    "name": "Pfäffikon SZ",
+                    "stopid": "8503209",
+                    "x": 701487,
+                    "y": 228871,
+                    "lon": 8.778123,
+                    "lat": 47.202985
+                  },
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 11:03:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "6",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "3",
+                "attributes": {
+                  "0_8.6_R": "Platzreservierung möglich",
+                  "1_3.6_SN": "Cateringzone / Automaten"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 11:03:00",
+                "departure": "2026-11-10 11:03:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 11:07:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 180,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 11:07:00",
+                "departure": "2026-11-10 11:10:00",
+                "tripid": "T2026_085215_000838_032004_ad356e3_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "885",
+                "terminal": "Goldingen, Egligen",
+                "*G": "B",
+                "*L": "885",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 11:12:00",
+                    "departure": "2026-11-10 11:12:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 11:13:00",
+                    "departure": "2026-11-10 11:13:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 11:14:00",
+                    "departure": "2026-11-10 11:14:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 11:15:00",
+                    "departure": "2026-11-10 11:15:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 11:15:00",
+                    "departure": "2026-11-10 11:15:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 11:16:00",
+                    "departure": "2026-11-10 11:16:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 11:17:00",
+                    "departure": "2026-11-10 11:17:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  },
+                  {
+                    "arrival": "2026-11-10 11:18:00",
+                    "departure": "2026-11-10 11:18:00",
+                    "name": "Kempraten, Belsito",
+                    "stopid": "8503354",
+                    "x": 704811,
+                    "y": 232984,
+                    "lon": 8.822943,
+                    "lat": 47.239456
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 11:20:00",
+                  "stopid": "8503353",
+                  "x": 705405,
+                  "y": 233083,
+                  "name": "Jona, Schönau",
+                  "sbb_name": "Jona, Schönau",
+                  "track": "",
+                  "lon": 8.83081,
+                  "lat": 47.240252
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 11:20:00",
+                "stopid": "8503353",
+                "name": "Jona, Schönau",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 11:20:00",
+                "exit": {
+                  "arrival": "2026-11-10 11:25:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.83081,
+                "lat": 47.240252
+              },
+              {
+                "arrival": "2026-11-10 11:25:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          }
+        ],
+        "url": "https://search.ch/fahrplan/Luzern,Obere-Bergstr.3@666012,212296..Jona,R%C3%BCtistr.84.3@705103,233004?time=08.00&date=11%2F10%2F2026",
+        "points": [
+          {
+            "text": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "url": "https://search.ch/map/Luzern,Obere-Bergstr.3@666012,212296",
+            "x": 666012,
+            "y": 212296,
+            "lon": 8.307528,
+            "lat": 47.058398
+          },
+          {
+            "text": "Jona, Rütistr. 84.3 @705103,233004",
+            "url": "https://search.ch/map/Jona,R%C3%BCtistr.84.3@705103,233004",
+            "x": 705103,
+            "y": 233004,
+            "lon": 8.826804,
+            "lat": 47.239589
+          }
+        ],
+        "description": "Von Luzern, Obere Bergstr. 3 @666012,212296 nach Jona, Rütistr. 84.3 @705103,233004 am Dienstag 10.11.2026",
+        "request": "route",
+        "eof": 1
+      }
+    },
+    {
+      "url": "https://search.ch/timetable/api/route.json?from=47.05840%2C8.30752&to=47.23959%2C8.82681&date=11%2F10%2F2026&time=13%3A00&num=4&show_attributes=1&show_coordinates=1",
+      "status": 200,
+      "response": {
+        "count": 4,
+        "min_duration": 7200,
+        "rawtime": 7200,
+        "max_duration": 8580,
+        "maxtime": 8580,
+        "connections": [
+          {
+            "duration": 7800,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 13:15:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 15:25:00",
+            "is_main": true,
+            "occupancy": "11",
+            "legs": [
+              {
+                "departure": "2026-11-10 13:15:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 13:24:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 13:24:00",
+                "departure": "2026-11-10 13:24:00",
+                "tripid": "T2026_045579_000820_100001_c1df4db_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 13:25:00",
+                    "departure": "2026-11-10 13:26:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 13:26:00",
+                    "departure": "2026-11-10 13:27:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 13:28:00",
+                    "departure": "2026-11-10 13:28:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 13:30:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "R",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 13:30:00",
+                "departure": "2026-11-10 13:30:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 13:35:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 240,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 13:35:00",
+                "departure": "2026-11-10 13:39:00",
+                "tripid": "T2026_002027_000082_000101_29f0d89_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "VAE",
+                "terminal": "St. Gallen",
+                "*G": "IR",
+                "*L": "VAE",
+                "operator": "SOB-sob",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 13:45:00",
+                    "departure": "2026-11-10 13:46:00",
+                    "occupancy": "11",
+                    "name": "Luzern Verkehrshaus",
+                    "stopid": "8517336",
+                    "x": 668279,
+                    "y": 211824,
+                    "lon": 8.337294,
+                    "lat": 47.053923
+                  },
+                  {
+                    "arrival": "2026-11-10 13:50:00",
+                    "departure": "2026-11-10 13:51:00",
+                    "occupancy": "11",
+                    "name": "Meggen Zentrum",
+                    "stopid": "8505018",
+                    "x": 671109,
+                    "y": 210885,
+                    "lon": 8.374391,
+                    "lat": 47.04518
+                  },
+                  {
+                    "arrival": "2026-11-10 13:58:00",
+                    "departure": "2026-11-10 14:00:00",
+                    "occupancy": "11",
+                    "name": "Küssnacht am Rigi",
+                    "stopid": "8505002",
+                    "x": 675547,
+                    "y": 215209,
+                    "lon": 8.433507,
+                    "lat": 47.083581
+                  },
+                  {
+                    "arrival": "2026-11-10 14:11:00",
+                    "departure": "2026-11-10 14:16:00",
+                    "occupancy": "11",
+                    "name": "Arth-Goldau",
+                    "stopid": "8505004",
+                    "x": 684404,
+                    "y": 211487,
+                    "lon": 8.549436,
+                    "lat": 47.049035
+                  },
+                  {
+                    "arrival": "2026-11-10 14:29:00",
+                    "departure": "2026-11-10 14:29:00",
+                    "occupancy": "11",
+                    "name": "Rothenthurm",
+                    "stopid": "8503282",
+                    "x": 693820,
+                    "y": 217938,
+                    "lon": 8.674673,
+                    "lat": 47.105789
+                  },
+                  {
+                    "arrival": "2026-11-10 14:37:00",
+                    "departure": "2026-11-10 14:38:00",
+                    "occupancy": "11",
+                    "name": "Biberbrugg",
+                    "stopid": "8503284",
+                    "x": 697374,
+                    "y": 223619,
+                    "lon": 8.722712,
+                    "lat": 47.156369
+                  },
+                  {
+                    "arrival": "2026-11-10 14:54:00",
+                    "departure": "2026-11-10 14:54:00",
+                    "occupancy": "11",
+                    "name": "Pfäffikon SZ",
+                    "stopid": "8503209",
+                    "x": 701487,
+                    "y": 228871,
+                    "lon": 8.778123,
+                    "lat": 47.202985
+                  },
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 15:03:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "5",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "3",
+                "attributes": {
+                  "0_8.6_R": "Platzreservierung möglich",
+                  "1_3.6_SN": "Cateringzone / Automaten"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 15:03:00",
+                "departure": "2026-11-10 15:03:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 15:07:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 180,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 15:07:00",
+                "departure": "2026-11-10 15:10:00",
+                "tripid": "T2026_085335_000838_032004_35796b2_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "885",
+                "terminal": "Goldingen, Egligen",
+                "*G": "B",
+                "*L": "885",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 15:12:00",
+                    "departure": "2026-11-10 15:12:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 15:13:00",
+                    "departure": "2026-11-10 15:13:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 15:14:00",
+                    "departure": "2026-11-10 15:14:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 15:15:00",
+                    "departure": "2026-11-10 15:15:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 15:15:00",
+                    "departure": "2026-11-10 15:15:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 15:16:00",
+                    "departure": "2026-11-10 15:16:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 15:17:00",
+                    "departure": "2026-11-10 15:17:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  },
+                  {
+                    "arrival": "2026-11-10 15:18:00",
+                    "departure": "2026-11-10 15:18:00",
+                    "name": "Kempraten, Belsito",
+                    "stopid": "8503354",
+                    "x": 704811,
+                    "y": 232984,
+                    "lon": 8.822943,
+                    "lat": 47.239456
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 15:20:00",
+                  "stopid": "8503353",
+                  "x": 705405,
+                  "y": 233083,
+                  "name": "Jona, Schönau",
+                  "sbb_name": "Jona, Schönau",
+                  "track": "",
+                  "lon": 8.83081,
+                  "lat": 47.240252
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 15:20:00",
+                "stopid": "8503353",
+                "name": "Jona, Schönau",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 15:20:00",
+                "exit": {
+                  "arrival": "2026-11-10 15:25:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.83081,
+                "lat": 47.240252
+              },
+              {
+                "arrival": "2026-11-10 15:25:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 7200,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 13:25:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 15:25:00",
+            "is_main": true,
+            "occupancy": "11",
+            "legs": [
+              {
+                "departure": "2026-11-10 13:25:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 13:34:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 13:34:00",
+                "departure": "2026-11-10 13:34:00",
+                "tripid": "T2026_045593_000820_100001_1bc48de_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 13:35:00",
+                    "departure": "2026-11-10 13:35:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 13:36:00",
+                  "stopid": "8573055",
+                  "x": 666374,
+                  "y": 211890,
+                  "name": "Luzern, Luzernerhof",
+                  "sbb_name": "Luzern, Luzernerhof",
+                  "waittime": 120,
+                  "track": "B",
+                  "lon": 8.312233,
+                  "lat": 47.05471
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 13:36:00",
+                "departure": "2026-11-10 13:38:00",
+                "tripid": "T2026_021684_000820_100001_a78f798_0",
+                "stopid": "8573055",
+                "name": "Luzern, Luzernerhof",
+                "type": "bus",
+                "line": "6",
+                "terminal": "Luzern, Büttenenhalde",
+                "*G": "B",
+                "*L": "6",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 13:39:00",
+                    "departure": "2026-11-10 13:40:00",
+                    "name": "Luzern, Casino-Palace",
+                    "stopid": "8577183",
+                    "x": 666849,
+                    "y": 211963,
+                    "lon": 8.318495,
+                    "lat": 47.055319
+                  },
+                  {
+                    "arrival": "2026-11-10 13:40:00",
+                    "departure": "2026-11-10 13:41:00",
+                    "name": "Luzern, Europe",
+                    "stopid": "8589781",
+                    "x": 667277,
+                    "y": 211988,
+                    "lon": 8.324132,
+                    "lat": 47.055501
+                  },
+                  {
+                    "arrival": "2026-11-10 13:41:00",
+                    "departure": "2026-11-10 13:41:00",
+                    "name": "Luzern, Dietschiberg",
+                    "stopid": "8577184",
+                    "x": 667488,
+                    "y": 211977,
+                    "lon": 8.326907,
+                    "lat": 47.05538
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 13:42:00",
+                  "stopid": "8577185",
+                  "x": 668117,
+                  "y": 211837,
+                  "name": "Luzern, Verkehrshaus/Lido",
+                  "sbb_name": "Luzern, Verkehrshaus/Lido",
+                  "waittime": 0,
+                  "track": "",
+                  "lon": 8.335164,
+                  "lat": 47.054057
+                },
+                "track": "D",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.312233,
+                "lat": 47.05471
+              },
+              {
+                "arrival": "2026-11-10 13:42:00",
+                "departure": "2026-11-10 13:42:00",
+                "stopid": "8577185",
+                "name": "Luzern, Verkehrshaus/Lido",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 13:46:00",
+                  "stopid": "8517336",
+                  "x": 668279,
+                  "y": 211824,
+                  "name": "Luzern Verkehrshaus",
+                  "sbb_name": "Luzern Verkehrshaus",
+                  "waittime": 0,
+                  "lon": 8.337294,
+                  "lat": 47.053923
+                },
+                "type": "walk",
+                "lon": 8.335164,
+                "lat": 47.054057
+              },
+              {
+                "arrival": "2026-11-10 13:46:00",
+                "departure": "2026-11-10 13:46:00",
+                "tripid": "T2026_002027_000082_000101_29f0d89_0",
+                "stopid": "8517336",
+                "name": "Luzern Verkehrshaus",
+                "type": "express_train",
+                "line": "VAE",
+                "terminal": "St. Gallen",
+                "*G": "IR",
+                "*L": "VAE",
+                "operator": "SOB-sob",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 13:50:00",
+                    "departure": "2026-11-10 13:51:00",
+                    "occupancy": "11",
+                    "name": "Meggen Zentrum",
+                    "stopid": "8505018",
+                    "x": 671109,
+                    "y": 210885,
+                    "lon": 8.374391,
+                    "lat": 47.04518
+                  },
+                  {
+                    "arrival": "2026-11-10 13:58:00",
+                    "departure": "2026-11-10 14:00:00",
+                    "occupancy": "11",
+                    "name": "Küssnacht am Rigi",
+                    "stopid": "8505002",
+                    "x": 675547,
+                    "y": 215209,
+                    "lon": 8.433507,
+                    "lat": 47.083581
+                  },
+                  {
+                    "arrival": "2026-11-10 14:11:00",
+                    "departure": "2026-11-10 14:16:00",
+                    "occupancy": "11",
+                    "name": "Arth-Goldau",
+                    "stopid": "8505004",
+                    "x": 684404,
+                    "y": 211487,
+                    "lon": 8.549436,
+                    "lat": 47.049035
+                  },
+                  {
+                    "arrival": "2026-11-10 14:29:00",
+                    "departure": "2026-11-10 14:29:00",
+                    "occupancy": "11",
+                    "name": "Rothenthurm",
+                    "stopid": "8503282",
+                    "x": 693820,
+                    "y": 217938,
+                    "lon": 8.674673,
+                    "lat": 47.105789
+                  },
+                  {
+                    "arrival": "2026-11-10 14:37:00",
+                    "departure": "2026-11-10 14:38:00",
+                    "occupancy": "11",
+                    "name": "Biberbrugg",
+                    "stopid": "8503284",
+                    "x": 697374,
+                    "y": 223619,
+                    "lon": 8.722712,
+                    "lat": 47.156369
+                  },
+                  {
+                    "arrival": "2026-11-10 14:54:00",
+                    "departure": "2026-11-10 14:54:00",
+                    "occupancy": "11",
+                    "name": "Pfäffikon SZ",
+                    "stopid": "8503209",
+                    "x": 701487,
+                    "y": 228871,
+                    "lon": 8.778123,
+                    "lat": 47.202985
+                  },
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 15:03:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "5",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "1",
+                "attributes": {
+                  "0_8.6_R": "Platzreservierung möglich",
+                  "1_3.6_SN": "Cateringzone / Automaten"
+                },
+                "lon": 8.337294,
+                "lat": 47.053923
+              },
+              {
+                "arrival": "2026-11-10 15:03:00",
+                "departure": "2026-11-10 15:03:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 15:07:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 180,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 15:07:00",
+                "departure": "2026-11-10 15:10:00",
+                "tripid": "T2026_085335_000838_032004_35796b2_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "885",
+                "terminal": "Goldingen, Egligen",
+                "*G": "B",
+                "*L": "885",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 15:12:00",
+                    "departure": "2026-11-10 15:12:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 15:13:00",
+                    "departure": "2026-11-10 15:13:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 15:14:00",
+                    "departure": "2026-11-10 15:14:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 15:15:00",
+                    "departure": "2026-11-10 15:15:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 15:15:00",
+                    "departure": "2026-11-10 15:15:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 15:16:00",
+                    "departure": "2026-11-10 15:16:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 15:17:00",
+                    "departure": "2026-11-10 15:17:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  },
+                  {
+                    "arrival": "2026-11-10 15:18:00",
+                    "departure": "2026-11-10 15:18:00",
+                    "name": "Kempraten, Belsito",
+                    "stopid": "8503354",
+                    "x": 704811,
+                    "y": 232984,
+                    "lon": 8.822943,
+                    "lat": 47.239456
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 15:20:00",
+                  "stopid": "8503353",
+                  "x": 705405,
+                  "y": 233083,
+                  "name": "Jona, Schönau",
+                  "sbb_name": "Jona, Schönau",
+                  "track": "",
+                  "lon": 8.83081,
+                  "lat": 47.240252
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 15:20:00",
+                "stopid": "8503353",
+                "name": "Jona, Schönau",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 15:20:00",
+                "exit": {
+                  "arrival": "2026-11-10 15:25:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.83081,
+                "lat": 47.240252
+              },
+              {
+                "arrival": "2026-11-10 15:25:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 7380,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 13:45:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 15:48:00",
+            "is_main": true,
+            "occupancy": "12",
+            "legs": [
+              {
+                "departure": "2026-11-10 13:45:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 13:54:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 13:54:00",
+                "departure": "2026-11-10 13:54:00",
+                "tripid": "T2026_045619_000820_100001_cc64a7e_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 13:55:00",
+                    "departure": "2026-11-10 13:55:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 13:56:00",
+                    "departure": "2026-11-10 13:57:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 13:58:00",
+                    "departure": "2026-11-10 13:58:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 14:00:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "R",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 14:00:00",
+                "departure": "2026-11-10 14:00:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 14:05:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 240,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 14:05:00",
+                "departure": "2026-11-10 14:09:00",
+                "tripid": "T2026_002626_000011_000101_1cc85ba_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "IR 70",
+                "terminal": "Zürich HB",
+                "*G": "IR",
+                "*L": "70",
+                "operator": "SBB",
+                "stops": [],
+                "exit": {
+                  "arrival": "2026-11-10 14:28:00",
+                  "stopid": "8502204",
+                  "x": 681601,
+                  "y": 225308,
+                  "name": "Zug",
+                  "sbb_name": "Zug",
+                  "waittime": 360,
+                  "track": "5",
+                  "lon": 8.515046,
+                  "lat": 47.173693
+                },
+                "track": "6",
+                "attributes": {
+                  "1_5.14_BZ": "Businesszone in 1. Klasse",
+                  "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 14:28:00",
+                "departure": "2026-11-10 14:34:00",
+                "tripid": "T2026_020456_000011_000101_5d413e2_0",
+                "stopid": "8502204",
+                "name": "Zug",
+                "type": "strain",
+                "line": "S24",
+                "terminal": "Weinfelden",
+                "*G": "S",
+                "*L": "24",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 14:37:00",
+                    "departure": "2026-11-10 14:37:00",
+                    "occupancy": "11",
+                    "name": "Baar",
+                    "stopid": "8502206",
+                    "x": 682191,
+                    "y": 227725,
+                    "lon": 8.523269,
+                    "lat": 47.195359
+                  },
+                  {
+                    "arrival": "2026-11-10 14:45:00",
+                    "departure": "2026-11-10 14:45:00",
+                    "occupancy": "11",
+                    "name": "Horgen Oberdorf",
+                    "stopid": "8502208",
+                    "x": 687130,
+                    "y": 234843,
+                    "lon": 8.589815,
+                    "lat": 47.258743
+                  },
+                  {
+                    "arrival": "2026-11-10 14:47:00",
+                    "departure": "2026-11-10 14:47:00",
+                    "occupancy": "11",
+                    "name": "Oberrieden Dorf",
+                    "stopid": "8502209",
+                    "x": 686180,
+                    "y": 236828,
+                    "lon": 8.577646,
+                    "lat": 47.27672
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 14:51:00",
+                  "stopid": "8503202",
+                  "x": 685175,
+                  "y": 238954,
+                  "name": "Thalwil",
+                  "sbb_name": "Thalwil",
+                  "waittime": 600,
+                  "track": "5",
+                  "lon": 8.564768,
+                  "lat": 47.295971
+                },
+                "track": "6",
+                "lon": 8.515046,
+                "lat": 47.173693
+              },
+              {
+                "arrival": "2026-11-10 14:51:00",
+                "departure": "2026-11-10 15:01:00",
+                "tripid": "T2026_018255_000011_000101_c2252f5_0",
+                "stopid": "8503202",
+                "name": "Thalwil",
+                "type": "strain",
+                "line": "S2",
+                "terminal": "Ziegelbrücke",
+                "*G": "S",
+                "*L": "2",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 15:05:00",
+                    "departure": "2026-11-10 15:05:00",
+                    "occupancy": "11",
+                    "name": "Horgen",
+                    "stopid": "8503204",
+                    "x": 687663,
+                    "y": 235154,
+                    "lon": 8.596917,
+                    "lat": 47.26147
+                  },
+                  {
+                    "arrival": "2026-11-10 15:11:00",
+                    "departure": "2026-11-10 15:12:00",
+                    "occupancy": "11",
+                    "name": "Wädenswil",
+                    "stopid": "8503206",
+                    "x": 693644,
+                    "y": 231668,
+                    "lon": 8.675205,
+                    "lat": 47.229298
+                  },
+                  {
+                    "arrival": "2026-11-10 15:15:00",
+                    "departure": "2026-11-10 15:15:00",
+                    "occupancy": "11",
+                    "name": "Richterswil",
+                    "stopid": "8503207",
+                    "x": 696125,
+                    "y": 229380,
+                    "lon": 8.707473,
+                    "lat": 47.208364
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 15:21:00",
+                  "stopid": "8503209",
+                  "x": 701487,
+                  "y": 228871,
+                  "name": "Pfäffikon SZ",
+                  "sbb_name": "Pfäffikon SZ",
+                  "waittime": 60,
+                  "track": "5",
+                  "lon": 8.778123,
+                  "lat": 47.202985
+                },
+                "track": "3",
+                "lon": 8.564768,
+                "lat": 47.295971
+              },
+              {
+                "arrival": "2026-11-10 15:21:00",
+                "departure": "2026-11-10 15:22:00",
+                "tripid": "T2026_018560_000011_000101_2d668e5_0",
+                "stopid": "8503209",
+                "name": "Pfäffikon SZ",
+                "type": "strain",
+                "line": "S5",
+                "terminal": "Zug",
+                "*G": "S",
+                "*L": "5",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 15:27:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "4",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "6",
+                "lon": 8.778123,
+                "lat": 47.202985
+              },
+              {
+                "arrival": "2026-11-10 15:27:00",
+                "departure": "2026-11-10 15:27:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 15:31:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 0,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 15:31:00",
+                "departure": "2026-11-10 15:31:00",
+                "tripid": "T2026_094059_000838_032001_8b3911d_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "994",
+                "terminal": "Jona, Bahnhof",
+                "*G": "B",
+                "*L": "994",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 15:32:00",
+                    "departure": "2026-11-10 15:32:00",
+                    "name": "Rapperswil SG, Cityplatz",
+                    "stopid": "8578524",
+                    "x": 704570,
+                    "y": 231569,
+                    "lon": 8.819432,
+                    "lat": 47.226769
+                  },
+                  {
+                    "arrival": "2026-11-10 15:33:00",
+                    "departure": "2026-11-10 15:34:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 15:34:00",
+                    "departure": "2026-11-10 15:34:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 15:36:00",
+                    "departure": "2026-11-10 15:36:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 15:36:00",
+                    "departure": "2026-11-10 15:36:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 15:37:00",
+                    "departure": "2026-11-10 15:37:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 15:38:00",
+                    "departure": "2026-11-10 15:38:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 15:39:00",
+                    "departure": "2026-11-10 15:39:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 15:40:00",
+                  "stopid": "8503354",
+                  "x": 704811,
+                  "y": 232984,
+                  "name": "Kempraten, Belsito",
+                  "sbb_name": "Kempraten, Belsito",
+                  "track": "",
+                  "lon": 8.822943,
+                  "lat": 47.239456
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 15:40:00",
+                "stopid": "8503354",
+                "name": "Kempraten, Belsito",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 15:40:00",
+                "exit": {
+                  "arrival": "2026-11-10 15:48:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.822943,
+                "lat": 47.239456
+              },
+              {
+                "arrival": "2026-11-10 15:48:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 8580,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 13:45:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 16:08:00",
+            "is_main": true,
+            "disruptions": {
+              "ch:1:sstid:100001:ski-oct_sip2-sx_prod-TT1078329_1": {
+                "id": "ch:1:sstid:100001:ski-oct_sip2-sx_prod-TT1078329_1",
+                "scope": "stopPlace",
+                "perspective": [
+                  "general",
+                  "stopPoint",
+                  "vehicleJourney"
+                ],
+                "periods": {
+                  "validity": [
+                    [
+                      1793970720,
+                      1794430800
+                    ]
+                  ],
+                  "publication": [
+                    [
+                      1793970720,
+                      1794430800
+                    ]
+                  ]
+                },
+                "texts": {
+                  "S": {
+                    "summary": "Nicht barrierefreier Zugang Zürich HB",
+                    "reason": "Grund: Liftstörung",
+                    "duration": "Dauer: Bis ca. 11.11.2026, 22:00",
+                    "description": "Betrifft: Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34",
+                    "recommendation": "Empfehlung: Reisende mit Mobilitätseinschränkung informieren sich beim Contact Center Handicap"
+                  },
+                  "M": {
+                    "summary": "Der Zugang zum Bahnhof Zürich HB ist eingeschränkt",
+                    "reason": "Grund: Liftstörung",
+                    "duration": "Einschränkungsdauer: Bis ca. 11.11.2026, 22:00",
+                    "description": "Betrifft: Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34",
+                    "recommendation": "Empfehlung: Reisende mit Mobilitätseinschränkung informieren sich bitte beim Contact Center Handicap: Tel. 0800 007 102 oder swisspass.ch/handicap"
+                  },
+                  "L": {
+                    "summary": "Der stufenfreie Zugang zum Bahnhof Zürich HB ist für Reisende mit Mobilitätseinschränkung nicht mehr garantiert.",
+                    "reason": "Der Grund dafür ist eine Liftstörung.",
+                    "duration": "Die Einschränkung dauert bis zirka 11.11.2026, 22:00.",
+                    "description": "Betroffen ist der Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34.",
+                    "recommendation": "Reisende mit Mobilitätseinschränkung informieren sich bitte beim Contact Center Handicap: Tel. 0800 007 102 oder swisspass.ch/handicap"
+                  }
+                },
+                "lines": [],
+                "Progress": "published",
+                "AlertCause": "liftFailure",
+                "Priority": "3",
+                "type": "stop"
+              }
+            },
+            "occupancy": "12",
+            "legs": [
+              {
+                "departure": "2026-11-10 13:45:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 13:54:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 13:54:00",
+                "departure": "2026-11-10 13:54:00",
+                "tripid": "T2026_045619_000820_100001_cc64a7e_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 13:55:00",
+                    "departure": "2026-11-10 13:55:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 13:56:00",
+                    "departure": "2026-11-10 13:57:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 13:58:00",
+                    "departure": "2026-11-10 13:58:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 14:00:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "R",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 14:00:00",
+                "departure": "2026-11-10 14:00:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 14:05:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 240,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 14:05:00",
+                "departure": "2026-11-10 14:09:00",
+                "tripid": "T2026_002626_000011_000101_1cc85ba_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "IR 70",
+                "terminal": "Zürich HB",
+                "*G": "IR",
+                "*L": "70",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 14:28:00",
+                    "departure": "2026-11-10 14:29:00",
+                    "occupancy": "12",
+                    "name": "Zug",
+                    "stopid": "8502204",
+                    "x": 681601,
+                    "y": 225308,
+                    "lon": 8.515046,
+                    "lat": 47.173693
+                  },
+                  {
+                    "name": "Zimmerberg-Basistunnel",
+                    "stopid": "0000176",
+                    "x": 681852,
+                    "y": 245100,
+                    "lon": 8.52196,
+                    "lat": 47.351666
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 14:51:00",
+                  "stopid": "8503000",
+                  "x": 683212,
+                  "y": 248030,
+                  "name": "Zürich HB",
+                  "sbb_name": "Zürich HB",
+                  "waittime": 1080,
+                  "track": "10",
+                  "lon": 8.540502,
+                  "lat": 47.377847
+                },
+                "track": "6",
+                "attributes": {
+                  "1_5.14_BZ": "Businesszone in 1. Klasse",
+                  "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 14:51:00",
+                "departure": "2026-11-10 15:09:00",
+                "tripid": "T2026_019557_000011_000101_c1fa67d_0",
+                "stopid": "8503000",
+                "name": "Zürich HB",
+                "type": "strain",
+                "line": "S15",
+                "terminal": "Rapperswil SG",
+                "*G": "S",
+                "*L": "15",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 15:11:00",
+                    "departure": "2026-11-10 15:12:00",
+                    "occupancy": "12",
+                    "name": "Zürich Stadelhofen",
+                    "stopid": "8503003",
+                    "x": 683832,
+                    "y": 246788,
+                    "lon": 8.548478,
+                    "lat": 47.366598
+                  },
+                  {
+                    "arrival": "2026-11-10 15:23:00",
+                    "departure": "2026-11-10 15:24:00",
+                    "occupancy": "11",
+                    "name": "Uster",
+                    "stopid": "8503125",
+                    "x": 696718,
+                    "y": 245179,
+                    "lon": 8.7187,
+                    "lat": 47.350364
+                  },
+                  {
+                    "arrival": "2026-11-10 15:30:00",
+                    "departure": "2026-11-10 15:30:00",
+                    "occupancy": "11",
+                    "name": "Wetzikon ZH",
+                    "stopid": "8503123",
+                    "x": 702339,
+                    "y": 241677,
+                    "lon": 8.792281,
+                    "lat": 47.318021
+                  },
+                  {
+                    "arrival": "2026-11-10 15:35:00",
+                    "departure": "2026-11-10 15:35:00",
+                    "occupancy": "11",
+                    "name": "Bubikon",
+                    "stopid": "8503122",
+                    "x": 704732,
+                    "y": 236472,
+                    "lon": 8.822713,
+                    "lat": 47.270837
+                  },
+                  {
+                    "arrival": "2026-11-10 15:38:00",
+                    "departure": "2026-11-10 15:39:00",
+                    "occupancy": "11",
+                    "name": "Rüti ZH",
+                    "stopid": "8503121",
+                    "x": 707125,
+                    "y": 235363,
+                    "lon": 8.854066,
+                    "lat": 47.260479
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 15:43:00",
+                  "stopid": "8503120",
+                  "x": 705711,
+                  "y": 232056,
+                  "name": "Jona",
+                  "sbb_name": "Jona",
+                  "waittime": 0,
+                  "track": "1",
+                  "lon": 8.83461,
+                  "lat": 47.230967
+                },
+                "track": "43/44",
+                "lon": 8.540502,
+                "lat": 47.377847
+              },
+              {
+                "arrival": "2026-11-10 15:43:00",
+                "departure": "2026-11-10 15:43:00",
+                "stopid": "8503120",
+                "name": "Jona",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 15:45:00",
+                  "stopid": "8591725",
+                  "x": 705717,
+                  "y": 231929,
+                  "name": "Jona, Bahnhof",
+                  "sbb_name": "Jona, Bahnhof",
+                  "waittime": 960,
+                  "lon": 8.834659,
+                  "lat": 47.229824
+                },
+                "type": "walk",
+                "lon": 8.83461,
+                "lat": 47.230967
+              },
+              {
+                "arrival": "2026-11-10 15:45:00",
+                "departure": "2026-11-10 16:01:00",
+                "tripid": "T2026_094060_000838_032001_55b7cec_0",
+                "stopid": "8591725",
+                "name": "Jona, Bahnhof",
+                "type": "bus",
+                "line": "994",
+                "terminal": "Rapperswil SG, Bahnhof",
+                "*G": "B",
+                "*L": "994",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 16:02:00",
+                    "departure": "2026-11-10 16:02:00",
+                    "name": "Jona, Allmeindstrasse",
+                    "stopid": "8591722",
+                    "x": 705887,
+                    "y": 232112,
+                    "lon": 8.836947,
+                    "lat": 47.231442
+                  },
+                  {
+                    "arrival": "2026-11-10 16:03:00",
+                    "departure": "2026-11-10 16:03:00",
+                    "name": "Jona, Grüt",
+                    "stopid": "8591729",
+                    "x": 705983,
+                    "y": 232542,
+                    "lon": 8.838316,
+                    "lat": 47.235294
+                  },
+                  {
+                    "arrival": "2026-11-10 16:04:00",
+                    "departure": "2026-11-10 16:04:00",
+                    "name": "Jona, Vita-Parcours",
+                    "stopid": "8591741",
+                    "x": 705865,
+                    "y": 232911,
+                    "lon": 8.836844,
+                    "lat": 47.238631
+                  },
+                  {
+                    "arrival": "2026-11-10 16:05:00",
+                    "departure": "2026-11-10 16:05:00",
+                    "name": "Jona, Schönau",
+                    "stopid": "8503353",
+                    "x": 705405,
+                    "y": 233083,
+                    "lon": 8.83081,
+                    "lat": 47.240252
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 16:06:00",
+                  "stopid": "8591732",
+                  "x": 705075,
+                  "y": 232999,
+                  "name": "Jona, Kreuzackerstrasse",
+                  "sbb_name": "Jona, Kreuzackerstrasse",
+                  "track": "",
+                  "lon": 8.826433,
+                  "lat": 47.239549
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.834659,
+                "lat": 47.229824
+              },
+              {
+                "arrival": "2026-11-10 16:06:00",
+                "stopid": "8591732",
+                "name": "Jona, Kreuzackerstrasse",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 16:06:00",
+                "exit": {
+                  "arrival": "2026-11-10 16:08:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.826433,
+                "lat": 47.239549
+              },
+              {
+                "arrival": "2026-11-10 16:08:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          }
+        ],
+        "url": "https://search.ch/fahrplan/Luzern,Obere-Bergstr.3@666012,212296..Jona,R%C3%BCtistr.84.3@705103,233004?time=13.00&date=11%2F10%2F2026",
+        "points": [
+          {
+            "text": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "url": "https://search.ch/map/Luzern,Obere-Bergstr.3@666012,212296",
+            "x": 666012,
+            "y": 212296,
+            "lon": 8.307528,
+            "lat": 47.058398
+          },
+          {
+            "text": "Jona, Rütistr. 84.3 @705103,233004",
+            "url": "https://search.ch/map/Jona,R%C3%BCtistr.84.3@705103,233004",
+            "x": 705103,
+            "y": 233004,
+            "lon": 8.826804,
+            "lat": 47.239589
+          }
+        ],
+        "description": "Von Luzern, Obere Bergstr. 3 @666012,212296 nach Jona, Rütistr. 84.3 @705103,233004 am Dienstag 10.11.2026",
+        "request": "route",
+        "eof": 1
+      }
+    },
+    {
+      "url": "https://search.ch/timetable/api/route.json?from=47.05840%2C8.30752&to=47.23959%2C8.82681&date=11%2F10%2F2026&time=18%3A00&num=4&show_attributes=1&show_coordinates=1",
+      "status": 200,
+      "response": {
+        "count": 4,
+        "min_duration": 7320,
+        "rawtime": 7320,
+        "max_duration": 8520,
+        "maxtime": 8520,
+        "connections": [
+          {
+            "duration": 7740,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 18:16:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 20:25:00",
+            "is_main": true,
+            "occupancy": "11",
+            "legs": [
+              {
+                "departure": "2026-11-10 18:16:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 18:25:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 18:25:00",
+                "departure": "2026-11-10 18:25:00",
+                "tripid": "T2026_004889_000820_100001_146f7ce_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "1",
+                "terminal": "Obernau, Dorf",
+                "*G": "B",
+                "*L": "1",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 18:27:00",
+                    "departure": "2026-11-10 18:27:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 18:28:00",
+                    "departure": "2026-11-10 18:28:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 18:29:00",
+                    "departure": "2026-11-10 18:30:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 18:31:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "A",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 18:31:00",
+                "departure": "2026-11-10 18:31:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 18:36:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 180,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 18:36:00",
+                "departure": "2026-11-10 18:39:00",
+                "tripid": "T2026_002037_000082_000101_49ffd51_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "VAE",
+                "terminal": "St. Gallen",
+                "*G": "IR",
+                "*L": "VAE",
+                "operator": "SOB-sob",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 18:45:00",
+                    "departure": "2026-11-10 18:46:00",
+                    "occupancy": "11",
+                    "name": "Luzern Verkehrshaus",
+                    "stopid": "8517336",
+                    "x": 668279,
+                    "y": 211824,
+                    "lon": 8.337294,
+                    "lat": 47.053923
+                  },
+                  {
+                    "arrival": "2026-11-10 18:50:00",
+                    "departure": "2026-11-10 18:51:00",
+                    "occupancy": "11",
+                    "name": "Meggen Zentrum",
+                    "stopid": "8505018",
+                    "x": 671109,
+                    "y": 210885,
+                    "lon": 8.374391,
+                    "lat": 47.04518
+                  },
+                  {
+                    "arrival": "2026-11-10 18:58:00",
+                    "departure": "2026-11-10 19:00:00",
+                    "occupancy": "11",
+                    "name": "Küssnacht am Rigi",
+                    "stopid": "8505002",
+                    "x": 675547,
+                    "y": 215209,
+                    "lon": 8.433507,
+                    "lat": 47.083581
+                  },
+                  {
+                    "arrival": "2026-11-10 19:11:00",
+                    "departure": "2026-11-10 19:16:00",
+                    "occupancy": "11",
+                    "name": "Arth-Goldau",
+                    "stopid": "8505004",
+                    "x": 684404,
+                    "y": 211487,
+                    "lon": 8.549436,
+                    "lat": 47.049035
+                  },
+                  {
+                    "arrival": "2026-11-10 19:29:00",
+                    "departure": "2026-11-10 19:29:00",
+                    "occupancy": "11",
+                    "name": "Rothenthurm",
+                    "stopid": "8503282",
+                    "x": 693820,
+                    "y": 217938,
+                    "lon": 8.674673,
+                    "lat": 47.105789
+                  },
+                  {
+                    "arrival": "2026-11-10 19:37:00",
+                    "departure": "2026-11-10 19:38:00",
+                    "occupancy": "11",
+                    "name": "Biberbrugg",
+                    "stopid": "8503284",
+                    "x": 697374,
+                    "y": 223619,
+                    "lon": 8.722712,
+                    "lat": 47.156369
+                  },
+                  {
+                    "arrival": "2026-11-10 19:54:00",
+                    "departure": "2026-11-10 19:54:00",
+                    "occupancy": "11",
+                    "name": "Pfäffikon SZ",
+                    "stopid": "8503209",
+                    "x": 701487,
+                    "y": 228871,
+                    "lon": 8.778123,
+                    "lat": 47.202985
+                  },
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:03:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "6",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "4",
+                "attributes": {
+                  "0_8.6_R": "Platzreservierung möglich",
+                  "1_3.6_SN": "Cateringzone / Automaten"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 20:03:00",
+                "departure": "2026-11-10 20:03:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 20:07:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 180,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 20:07:00",
+                "departure": "2026-11-10 20:10:00",
+                "tripid": "T2026_085485_000838_032003_482010f_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "885",
+                "terminal": "Laupen ZH, Schulhaus",
+                "*G": "B",
+                "*L": "885",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 20:12:00",
+                    "departure": "2026-11-10 20:12:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 20:13:00",
+                    "departure": "2026-11-10 20:13:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 20:14:00",
+                    "departure": "2026-11-10 20:14:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 20:15:00",
+                    "departure": "2026-11-10 20:15:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 20:15:00",
+                    "departure": "2026-11-10 20:15:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 20:16:00",
+                    "departure": "2026-11-10 20:16:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 20:17:00",
+                    "departure": "2026-11-10 20:17:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  },
+                  {
+                    "arrival": "2026-11-10 20:18:00",
+                    "departure": "2026-11-10 20:18:00",
+                    "name": "Kempraten, Belsito",
+                    "stopid": "8503354",
+                    "x": 704811,
+                    "y": 232984,
+                    "lon": 8.822943,
+                    "lat": 47.239456
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:20:00",
+                  "stopid": "8503353",
+                  "x": 705405,
+                  "y": 233083,
+                  "name": "Jona, Schönau",
+                  "sbb_name": "Jona, Schönau",
+                  "track": "",
+                  "lon": 8.83081,
+                  "lat": 47.240252
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 20:20:00",
+                "stopid": "8503353",
+                "name": "Jona, Schönau",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 20:20:00",
+                "exit": {
+                  "arrival": "2026-11-10 20:25:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.83081,
+                "lat": 47.240252
+              },
+              {
+                "arrival": "2026-11-10 20:25:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 7320,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 18:46:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 20:48:00",
+            "is_main": true,
+            "occupancy": "12",
+            "legs": [
+              {
+                "departure": "2026-11-10 18:46:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 18:55:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 18:55:00",
+                "departure": "2026-11-10 18:55:00",
+                "tripid": "T2026_005027_000820_100001_84f93cc_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "1",
+                "terminal": "Obernau, Dorf",
+                "*G": "B",
+                "*L": "1",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 18:57:00",
+                    "departure": "2026-11-10 18:57:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 18:58:00",
+                    "departure": "2026-11-10 18:58:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 18:59:00",
+                    "departure": "2026-11-10 19:00:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 19:01:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "A",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 19:01:00",
+                "departure": "2026-11-10 19:01:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 19:06:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 180,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 19:06:00",
+                "departure": "2026-11-10 19:09:00",
+                "tripid": "T2026_002636_000011_000101_57077dc_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "IR 70",
+                "terminal": "Zürich HB",
+                "*G": "IR",
+                "*L": "70",
+                "operator": "SBB",
+                "stops": [],
+                "exit": {
+                  "arrival": "2026-11-10 19:28:00",
+                  "stopid": "8502204",
+                  "x": 681601,
+                  "y": 225308,
+                  "name": "Zug",
+                  "sbb_name": "Zug",
+                  "waittime": 360,
+                  "track": "5",
+                  "lon": 8.515046,
+                  "lat": 47.173693
+                },
+                "track": "7",
+                "attributes": {
+                  "1_5.14_BZ": "Businesszone in 1. Klasse",
+                  "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 19:28:00",
+                "departure": "2026-11-10 19:34:00",
+                "tripid": "T2026_020476_000011_000101_faf6a50_0",
+                "stopid": "8502204",
+                "name": "Zug",
+                "type": "strain",
+                "line": "S24",
+                "terminal": "Weinfelden",
+                "*G": "S",
+                "*L": "24",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 19:37:00",
+                    "departure": "2026-11-10 19:37:00",
+                    "occupancy": "11",
+                    "name": "Baar",
+                    "stopid": "8502206",
+                    "x": 682191,
+                    "y": 227725,
+                    "lon": 8.523269,
+                    "lat": 47.195359
+                  },
+                  {
+                    "arrival": "2026-11-10 19:45:00",
+                    "departure": "2026-11-10 19:45:00",
+                    "occupancy": "11",
+                    "name": "Horgen Oberdorf",
+                    "stopid": "8502208",
+                    "x": 687130,
+                    "y": 234843,
+                    "lon": 8.589815,
+                    "lat": 47.258743
+                  },
+                  {
+                    "arrival": "2026-11-10 19:47:00",
+                    "departure": "2026-11-10 19:47:00",
+                    "occupancy": "11",
+                    "name": "Oberrieden Dorf",
+                    "stopid": "8502209",
+                    "x": 686180,
+                    "y": 236828,
+                    "lon": 8.577646,
+                    "lat": 47.27672
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 19:51:00",
+                  "stopid": "8503202",
+                  "x": 685175,
+                  "y": 238954,
+                  "name": "Thalwil",
+                  "sbb_name": "Thalwil",
+                  "waittime": 600,
+                  "track": "5",
+                  "lon": 8.564768,
+                  "lat": 47.295971
+                },
+                "track": "6",
+                "lon": 8.515046,
+                "lat": 47.173693
+              },
+              {
+                "arrival": "2026-11-10 19:51:00",
+                "departure": "2026-11-10 20:01:00",
+                "tripid": "T2026_018275_000011_000101_d590578_0",
+                "stopid": "8503202",
+                "name": "Thalwil",
+                "type": "strain",
+                "line": "S2",
+                "terminal": "Ziegelbrücke",
+                "*G": "S",
+                "*L": "2",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 20:05:00",
+                    "departure": "2026-11-10 20:05:00",
+                    "occupancy": "11",
+                    "name": "Horgen",
+                    "stopid": "8503204",
+                    "x": 687663,
+                    "y": 235154,
+                    "lon": 8.596917,
+                    "lat": 47.26147
+                  },
+                  {
+                    "arrival": "2026-11-10 20:11:00",
+                    "departure": "2026-11-10 20:12:00",
+                    "occupancy": "11",
+                    "name": "Wädenswil",
+                    "stopid": "8503206",
+                    "x": 693644,
+                    "y": 231668,
+                    "lon": 8.675205,
+                    "lat": 47.229298
+                  },
+                  {
+                    "arrival": "2026-11-10 20:15:00",
+                    "departure": "2026-11-10 20:15:00",
+                    "occupancy": "11",
+                    "name": "Richterswil",
+                    "stopid": "8503207",
+                    "x": 696125,
+                    "y": 229380,
+                    "lon": 8.707473,
+                    "lat": 47.208364
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:21:00",
+                  "stopid": "8503209",
+                  "x": 701487,
+                  "y": 228871,
+                  "name": "Pfäffikon SZ",
+                  "sbb_name": "Pfäffikon SZ",
+                  "waittime": 60,
+                  "track": "5",
+                  "lon": 8.778123,
+                  "lat": 47.202985
+                },
+                "track": "3",
+                "lon": 8.564768,
+                "lat": 47.295971
+              },
+              {
+                "arrival": "2026-11-10 20:21:00",
+                "departure": "2026-11-10 20:22:00",
+                "tripid": "T2026_018580_000011_000101_7df6b80_0",
+                "stopid": "8503209",
+                "name": "Pfäffikon SZ",
+                "type": "strain",
+                "line": "S5",
+                "terminal": "Zug",
+                "*G": "S",
+                "*L": "5",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:27:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "4",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "6",
+                "lon": 8.778123,
+                "lat": 47.202985
+              },
+              {
+                "arrival": "2026-11-10 20:27:00",
+                "departure": "2026-11-10 20:27:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 20:31:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 0,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 20:31:00",
+                "departure": "2026-11-10 20:31:00",
+                "tripid": "T2026_094105_000838_032001_7fd42a9_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "994",
+                "terminal": "Jona, Bahnhof",
+                "*G": "B",
+                "*L": "994",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 20:32:00",
+                    "departure": "2026-11-10 20:32:00",
+                    "name": "Rapperswil SG, Cityplatz",
+                    "stopid": "8578524",
+                    "x": 704570,
+                    "y": 231569,
+                    "lon": 8.819432,
+                    "lat": 47.226769
+                  },
+                  {
+                    "arrival": "2026-11-10 20:33:00",
+                    "departure": "2026-11-10 20:34:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 20:34:00",
+                    "departure": "2026-11-10 20:34:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 20:36:00",
+                    "departure": "2026-11-10 20:36:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 20:36:00",
+                    "departure": "2026-11-10 20:36:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 20:37:00",
+                    "departure": "2026-11-10 20:37:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 20:38:00",
+                    "departure": "2026-11-10 20:38:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 20:39:00",
+                    "departure": "2026-11-10 20:39:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:40:00",
+                  "stopid": "8503354",
+                  "x": 704811,
+                  "y": 232984,
+                  "name": "Kempraten, Belsito",
+                  "sbb_name": "Kempraten, Belsito",
+                  "track": "",
+                  "lon": 8.822943,
+                  "lat": 47.239456
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 20:40:00",
+                "stopid": "8503354",
+                "name": "Kempraten, Belsito",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 20:40:00",
+                "exit": {
+                  "arrival": "2026-11-10 20:48:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.822943,
+                "lat": 47.239456
+              },
+              {
+                "arrival": "2026-11-10 20:48:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 8520,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 18:46:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 21:08:00",
+            "is_main": true,
+            "disruptions": {
+              "ch:1:sstid:100001:ski-oct_sip2-sx_prod-TT1078329_1": {
+                "id": "ch:1:sstid:100001:ski-oct_sip2-sx_prod-TT1078329_1",
+                "scope": "stopPlace",
+                "perspective": [
+                  "general",
+                  "stopPoint",
+                  "vehicleJourney"
+                ],
+                "periods": {
+                  "validity": [
+                    [
+                      1793970720,
+                      1794430800
+                    ]
+                  ],
+                  "publication": [
+                    [
+                      1793970720,
+                      1794430800
+                    ]
+                  ]
+                },
+                "texts": {
+                  "S": {
+                    "summary": "Nicht barrierefreier Zugang Zürich HB",
+                    "reason": "Grund: Liftstörung",
+                    "duration": "Dauer: Bis ca. 11.11.2026, 22:00",
+                    "description": "Betrifft: Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34",
+                    "recommendation": "Empfehlung: Reisende mit Mobilitätseinschränkung informieren sich beim Contact Center Handicap"
+                  },
+                  "M": {
+                    "summary": "Der Zugang zum Bahnhof Zürich HB ist eingeschränkt",
+                    "reason": "Grund: Liftstörung",
+                    "duration": "Einschränkungsdauer: Bis ca. 11.11.2026, 22:00",
+                    "description": "Betrifft: Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34",
+                    "recommendation": "Empfehlung: Reisende mit Mobilitätseinschränkung informieren sich bitte beim Contact Center Handicap: Tel. 0800 007 102 oder swisspass.ch/handicap"
+                  },
+                  "L": {
+                    "summary": "Der stufenfreie Zugang zum Bahnhof Zürich HB ist für Reisende mit Mobilitätseinschränkung nicht mehr garantiert.",
+                    "reason": "Der Grund dafür ist eine Liftstörung.",
+                    "duration": "Die Einschränkung dauert bis zirka 11.11.2026, 22:00.",
+                    "description": "Betroffen ist der Personenlift Gleis 6/7 - Passage Sihlquai - Gleis 33/34.",
+                    "recommendation": "Reisende mit Mobilitätseinschränkung informieren sich bitte beim Contact Center Handicap: Tel. 0800 007 102 oder swisspass.ch/handicap"
+                  }
+                },
+                "lines": [],
+                "Progress": "published",
+                "AlertCause": "liftFailure",
+                "Priority": "3",
+                "type": "stop"
+              }
+            },
+            "occupancy": "12",
+            "legs": [
+              {
+                "departure": "2026-11-10 18:46:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Wesemlinrain",
+                "exit": {
+                  "arrival": "2026-11-10 18:55:00",
+                  "stopid": "8589848",
+                  "x": 666155,
+                  "y": 212344,
+                  "name": "Luzern, Wesemlinrain",
+                  "sbb_name": "Luzern, Wesemlinrain",
+                  "waittime": 0,
+                  "lon": 8.309417,
+                  "lat": 47.058816
+                }
+              },
+              {
+                "arrival": "2026-11-10 18:55:00",
+                "departure": "2026-11-10 18:55:00",
+                "tripid": "T2026_005027_000820_100001_84f93cc_0",
+                "stopid": "8589848",
+                "name": "Luzern, Wesemlinrain",
+                "type": "bus",
+                "line": "1",
+                "terminal": "Obernau, Dorf",
+                "*G": "B",
+                "*L": "1",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 18:57:00",
+                    "departure": "2026-11-10 18:57:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 18:58:00",
+                    "departure": "2026-11-10 18:58:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 18:59:00",
+                    "departure": "2026-11-10 19:00:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 19:01:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "A",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.309417,
+                "lat": 47.058816
+              },
+              {
+                "arrival": "2026-11-10 19:01:00",
+                "departure": "2026-11-10 19:01:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 19:06:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 180,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 19:06:00",
+                "departure": "2026-11-10 19:09:00",
+                "tripid": "T2026_002636_000011_000101_57077dc_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "IR 70",
+                "terminal": "Zürich HB",
+                "*G": "IR",
+                "*L": "70",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 19:28:00",
+                    "departure": "2026-11-10 19:29:00",
+                    "occupancy": "11",
+                    "name": "Zug",
+                    "stopid": "8502204",
+                    "x": 681601,
+                    "y": 225308,
+                    "lon": 8.515046,
+                    "lat": 47.173693
+                  },
+                  {
+                    "name": "Zimmerberg-Basistunnel",
+                    "stopid": "0000176",
+                    "x": 681852,
+                    "y": 245100,
+                    "lon": 8.52196,
+                    "lat": 47.351666
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 19:51:00",
+                  "stopid": "8503000",
+                  "x": 683212,
+                  "y": 248030,
+                  "name": "Zürich HB",
+                  "sbb_name": "Zürich HB",
+                  "waittime": 1080,
+                  "track": "11",
+                  "lon": 8.540502,
+                  "lat": 47.377847
+                },
+                "track": "7",
+                "attributes": {
+                  "1_5.14_BZ": "Businesszone in 1. Klasse",
+                  "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 19:51:00",
+                "departure": "2026-11-10 20:09:00",
+                "tripid": "T2026_019577_000011_000101_b135537_0",
+                "stopid": "8503000",
+                "name": "Zürich HB",
+                "type": "strain",
+                "line": "S15",
+                "terminal": "Rapperswil SG",
+                "*G": "S",
+                "*L": "15",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 20:11:00",
+                    "departure": "2026-11-10 20:12:00",
+                    "occupancy": "12",
+                    "name": "Zürich Stadelhofen",
+                    "stopid": "8503003",
+                    "x": 683832,
+                    "y": 246788,
+                    "lon": 8.548478,
+                    "lat": 47.366598
+                  },
+                  {
+                    "arrival": "2026-11-10 20:23:00",
+                    "departure": "2026-11-10 20:24:00",
+                    "occupancy": "11",
+                    "name": "Uster",
+                    "stopid": "8503125",
+                    "x": 696718,
+                    "y": 245179,
+                    "lon": 8.7187,
+                    "lat": 47.350364
+                  },
+                  {
+                    "arrival": "2026-11-10 20:30:00",
+                    "departure": "2026-11-10 20:30:00",
+                    "occupancy": "11",
+                    "name": "Wetzikon ZH",
+                    "stopid": "8503123",
+                    "x": 702339,
+                    "y": 241677,
+                    "lon": 8.792281,
+                    "lat": 47.318021
+                  },
+                  {
+                    "arrival": "2026-11-10 20:35:00",
+                    "departure": "2026-11-10 20:35:00",
+                    "occupancy": "11",
+                    "name": "Bubikon",
+                    "stopid": "8503122",
+                    "x": 704732,
+                    "y": 236472,
+                    "lon": 8.822713,
+                    "lat": 47.270837
+                  },
+                  {
+                    "arrival": "2026-11-10 20:38:00",
+                    "departure": "2026-11-10 20:39:00",
+                    "occupancy": "11",
+                    "name": "Rüti ZH",
+                    "stopid": "8503121",
+                    "x": 707125,
+                    "y": 235363,
+                    "lon": 8.854066,
+                    "lat": 47.260479
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:43:00",
+                  "stopid": "8503120",
+                  "x": 705711,
+                  "y": 232056,
+                  "name": "Jona",
+                  "sbb_name": "Jona",
+                  "waittime": 0,
+                  "track": "1",
+                  "lon": 8.83461,
+                  "lat": 47.230967
+                },
+                "track": "43/44",
+                "lon": 8.540502,
+                "lat": 47.377847
+              },
+              {
+                "arrival": "2026-11-10 20:43:00",
+                "departure": "2026-11-10 20:43:00",
+                "stopid": "8503120",
+                "name": "Jona",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 20:45:00",
+                  "stopid": "8591725",
+                  "x": 705717,
+                  "y": 231929,
+                  "name": "Jona, Bahnhof",
+                  "sbb_name": "Jona, Bahnhof",
+                  "waittime": 960,
+                  "lon": 8.834659,
+                  "lat": 47.229824
+                },
+                "type": "walk",
+                "lon": 8.83461,
+                "lat": 47.230967
+              },
+              {
+                "arrival": "2026-11-10 20:45:00",
+                "departure": "2026-11-10 21:01:00",
+                "tripid": "T2026_094106_000838_032001_dcf07ea_0",
+                "stopid": "8591725",
+                "name": "Jona, Bahnhof",
+                "type": "bus",
+                "line": "994",
+                "terminal": "Rapperswil SG, Bahnhof",
+                "*G": "B",
+                "*L": "994",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 21:02:00",
+                    "departure": "2026-11-10 21:02:00",
+                    "name": "Jona, Allmeindstrasse",
+                    "stopid": "8591722",
+                    "x": 705887,
+                    "y": 232112,
+                    "lon": 8.836947,
+                    "lat": 47.231442
+                  },
+                  {
+                    "arrival": "2026-11-10 21:03:00",
+                    "departure": "2026-11-10 21:03:00",
+                    "name": "Jona, Grüt",
+                    "stopid": "8591729",
+                    "x": 705983,
+                    "y": 232542,
+                    "lon": 8.838316,
+                    "lat": 47.235294
+                  },
+                  {
+                    "arrival": "2026-11-10 21:04:00",
+                    "departure": "2026-11-10 21:04:00",
+                    "name": "Jona, Vita-Parcours",
+                    "stopid": "8591741",
+                    "x": 705865,
+                    "y": 232911,
+                    "lon": 8.836844,
+                    "lat": 47.238631
+                  },
+                  {
+                    "arrival": "2026-11-10 21:05:00",
+                    "departure": "2026-11-10 21:05:00",
+                    "name": "Jona, Schönau",
+                    "stopid": "8503353",
+                    "x": 705405,
+                    "y": 233083,
+                    "lon": 8.83081,
+                    "lat": 47.240252
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 21:06:00",
+                  "stopid": "8591732",
+                  "x": 705075,
+                  "y": 232999,
+                  "name": "Jona, Kreuzackerstrasse",
+                  "sbb_name": "Jona, Kreuzackerstrasse",
+                  "track": "",
+                  "lon": 8.826433,
+                  "lat": 47.239549
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.834659,
+                "lat": 47.229824
+              },
+              {
+                "arrival": "2026-11-10 21:06:00",
+                "stopid": "8591732",
+                "name": "Jona, Kreuzackerstrasse",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 21:06:00",
+                "exit": {
+                  "arrival": "2026-11-10 21:08:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.826433,
+                "lat": 47.239549
+              },
+              {
+                "arrival": "2026-11-10 21:08:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          },
+          {
+            "duration": 7920,
+            "from": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "departure": "2026-11-10 19:11:00",
+            "to": "Jona, Rütistr. 84.3 @705103,233004",
+            "arrival": "2026-11-10 21:23:00",
+            "is_main": true,
+            "occupancy": "12",
+            "legs": [
+              {
+                "departure": "2026-11-10 19:11:00",
+                "name": "Luzern, Obere Bergstr. 3 @666012,212296",
+                "type": "walk",
+                "terminal": "Luzern, Schlossberg",
+                "exit": {
+                  "arrival": "2026-11-10 19:20:00",
+                  "stopid": "8589831",
+                  "x": 666111,
+                  "y": 212651,
+                  "name": "Luzern, Schlossberg",
+                  "sbb_name": "Luzern, Schlossberg",
+                  "waittime": 0,
+                  "lon": 8.308883,
+                  "lat": 47.061581
+                }
+              },
+              {
+                "arrival": "2026-11-10 19:20:00",
+                "departure": "2026-11-10 19:20:00",
+                "tripid": "T2026_046039_000820_100001_3c833dc_0",
+                "stopid": "8589831",
+                "name": "Luzern, Schlossberg",
+                "type": "bus",
+                "line": "19",
+                "terminal": "Luzern, Bahnhof",
+                "*G": "B",
+                "*L": "19",
+                "operator": "VBL",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 19:20:00",
+                    "departure": "2026-11-10 19:20:00",
+                    "name": "Luzern, Wesemlinrain",
+                    "stopid": "8589848",
+                    "x": 666155,
+                    "y": 212344,
+                    "lon": 8.309417,
+                    "lat": 47.058816
+                  },
+                  {
+                    "arrival": "2026-11-10 19:21:00",
+                    "departure": "2026-11-10 19:22:00",
+                    "name": "Luzern, Löwenplatz",
+                    "stopid": "8577149",
+                    "x": 666252,
+                    "y": 212101,
+                    "lon": 8.310658,
+                    "lat": 47.05662
+                  },
+                  {
+                    "arrival": "2026-11-10 19:22:00",
+                    "departure": "2026-11-10 19:23:00",
+                    "name": "Luzern, Luzernerhof",
+                    "stopid": "8573055",
+                    "x": 666374,
+                    "y": 211890,
+                    "lon": 8.312233,
+                    "lat": 47.05471
+                  },
+                  {
+                    "arrival": "2026-11-10 19:24:00",
+                    "departure": "2026-11-10 19:25:00",
+                    "name": "Luzern, Schwanenplatz",
+                    "stopid": "8573054",
+                    "x": 666122,
+                    "y": 211724,
+                    "lon": 8.308893,
+                    "lat": 47.053242
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 19:26:00",
+                  "stopid": "8508450",
+                  "x": 666228,
+                  "y": 211447,
+                  "name": "Luzern, Bahnhof",
+                  "sbb_name": "Luzern, Bahnhof",
+                  "waittime": 0,
+                  "track": "R",
+                  "lon": 8.310247,
+                  "lat": 47.05074
+                },
+                "track": "A",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.308883,
+                "lat": 47.061581
+              },
+              {
+                "arrival": "2026-11-10 19:26:00",
+                "departure": "2026-11-10 19:26:00",
+                "stopid": "8508450",
+                "name": "Luzern, Bahnhof",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 19:31:00",
+                  "stopid": "8505000",
+                  "x": 666223,
+                  "y": 211383,
+                  "name": "Luzern",
+                  "sbb_name": "Luzern",
+                  "waittime": 240,
+                  "lon": 8.310172,
+                  "lat": 47.050165
+                },
+                "type": "walk",
+                "lon": 8.310247,
+                "lat": 47.05074
+              },
+              {
+                "arrival": "2026-11-10 19:31:00",
+                "departure": "2026-11-10 19:35:00",
+                "tripid": "T2026_002135_000011_000101_a2a3715_0",
+                "stopid": "8505000",
+                "name": "Luzern",
+                "type": "express_train",
+                "line": "IR 75",
+                "terminal": "Konstanz",
+                "*G": "IR",
+                "*L": "75",
+                "operator": "SBB",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 19:48:00",
+                    "departure": "2026-11-10 19:48:00",
+                    "occupancy": "11",
+                    "name": "Rotkreuz",
+                    "stopid": "8502202",
+                    "x": 675236,
+                    "y": 221673,
+                    "lon": 8.430488,
+                    "lat": 47.141754
+                  },
+                  {
+                    "arrival": "2026-11-10 19:57:00",
+                    "departure": "2026-11-10 19:58:00",
+                    "occupancy": "11",
+                    "name": "Zug",
+                    "stopid": "8502204",
+                    "x": 681601,
+                    "y": 225308,
+                    "lon": 8.515046,
+                    "lat": 47.173693
+                  },
+                  {
+                    "arrival": "2026-11-10 20:01:00",
+                    "departure": "2026-11-10 20:01:00",
+                    "occupancy": "11",
+                    "name": "Baar",
+                    "stopid": "8502206",
+                    "x": 682191,
+                    "y": 227725,
+                    "lon": 8.523269,
+                    "lat": 47.195359
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:14:00",
+                  "stopid": "8503202",
+                  "x": 685175,
+                  "y": 238954,
+                  "name": "Thalwil",
+                  "sbb_name": "Thalwil",
+                  "waittime": 420,
+                  "track": "5",
+                  "lon": 8.564768,
+                  "lat": 47.295971
+                },
+                "track": "5",
+                "attributes": {
+                  "0_5.13_RZ": "Ruhezone in 1. Klasse",
+                  "1_5.14_BZ": "Businesszone in 1. Klasse",
+                  "1_5.9_FA": "Familienwagen mit Spielplatz",
+                  "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+                },
+                "lon": 8.310172,
+                "lat": 47.050165
+              },
+              {
+                "arrival": "2026-11-10 20:14:00",
+                "departure": "2026-11-10 20:21:00",
+                "tripid": "T2026_002383_000082_000101_75a386f_0",
+                "stopid": "8503202",
+                "name": "Thalwil",
+                "type": "express_train",
+                "line": "IR 35",
+                "terminal": "Chur",
+                "*G": "IR",
+                "*L": "35",
+                "operator": "SOB-sob",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 20:31:00",
+                    "departure": "2026-11-10 20:31:00",
+                    "occupancy": "11",
+                    "name": "Wädenswil",
+                    "stopid": "8503206",
+                    "x": 693644,
+                    "y": 231668,
+                    "lon": 8.675205,
+                    "lat": 47.229298
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:39:00",
+                  "stopid": "8503209",
+                  "x": 701487,
+                  "y": 228871,
+                  "name": "Pfäffikon SZ",
+                  "sbb_name": "Pfäffikon SZ",
+                  "waittime": 420,
+                  "track": "5",
+                  "lon": 8.778123,
+                  "lat": 47.202985
+                },
+                "track": "4",
+                "attributes": {
+                  "0_8.6_R": "Platzreservierung möglich",
+                  "1_3.6_SN": "Cateringzone / Automaten",
+                  "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+                },
+                "lon": 8.564768,
+                "lat": 47.295971
+              },
+              {
+                "arrival": "2026-11-10 20:39:00",
+                "departure": "2026-11-10 20:46:00",
+                "tripid": "T2026_016977_000082_000101_be6fee4_0",
+                "stopid": "8503209",
+                "name": "Pfäffikon SZ",
+                "type": "strain",
+                "line": "S40",
+                "terminal": "Rapperswil SG",
+                "*G": "S",
+                "*L": "40",
+                "operator": "SOB-sob",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 20:49:00",
+                    "departure": "2026-11-10 20:49:00",
+                    "occupancy": "11",
+                    "name": "Hurden",
+                    "stopid": "8503299",
+                    "x": 703179,
+                    "y": 230140,
+                    "lon": 8.800741,
+                    "lat": 47.214136
+                  },
+                  {
+                    "name": "Seedamm",
+                    "stopid": "0000139",
+                    "x": 703500,
+                    "y": 230499,
+                    "lon": 8.80506,
+                    "lat": 47.217314
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 20:53:00",
+                  "stopid": "8503110",
+                  "x": 704370,
+                  "y": 231355,
+                  "name": "Rapperswil SG",
+                  "sbb_name": "Rapperswil SG",
+                  "waittime": 0,
+                  "track": "2",
+                  "lon": 8.816742,
+                  "lat": 47.224876
+                },
+                "track": "2",
+                "lon": 8.778123,
+                "lat": 47.202985
+              },
+              {
+                "arrival": "2026-11-10 20:53:00",
+                "departure": "2026-11-10 20:53:00",
+                "stopid": "8503110",
+                "name": "Rapperswil SG",
+                "stops": null,
+                "exit": {
+                  "arrival": "2026-11-10 20:57:00",
+                  "stopid": "8576090",
+                  "x": 704404,
+                  "y": 231365,
+                  "name": "Rapperswil SG, Bahnhof",
+                  "sbb_name": "Rapperswil SG, Bahnhof",
+                  "waittime": 420,
+                  "lon": 8.817193,
+                  "lat": 47.22496
+                },
+                "type": "walk",
+                "lon": 8.816742,
+                "lat": 47.224876
+              },
+              {
+                "arrival": "2026-11-10 20:57:00",
+                "departure": "2026-11-10 21:04:00",
+                "tripid": "T2026_094107_000838_032001_1c7a977_0",
+                "stopid": "8576090",
+                "name": "Rapperswil SG, Bahnhof",
+                "type": "bus",
+                "line": "994",
+                "terminal": "Jona, Bahnhof",
+                "*G": "B",
+                "*L": "994",
+                "operator": "VZO",
+                "stops": [
+                  {
+                    "arrival": "2026-11-10 21:05:00",
+                    "departure": "2026-11-10 21:05:00",
+                    "name": "Rapperswil SG, Cityplatz",
+                    "stopid": "8578524",
+                    "x": 704570,
+                    "y": 231569,
+                    "lon": 8.819432,
+                    "lat": 47.226769
+                  },
+                  {
+                    "arrival": "2026-11-10 21:06:00",
+                    "departure": "2026-11-10 21:06:00",
+                    "name": "Rapperswil SG, Sonnenhof",
+                    "stopid": "8576079",
+                    "x": 704693,
+                    "y": 231804,
+                    "lon": 8.821111,
+                    "lat": 47.228863
+                  },
+                  {
+                    "arrival": "2026-11-10 21:07:00",
+                    "departure": "2026-11-10 21:07:00",
+                    "name": "Rapperswil SG, Kreuzliplatz",
+                    "stopid": "8587943",
+                    "x": 704960,
+                    "y": 231799,
+                    "lon": 8.824635,
+                    "lat": 47.228775
+                  },
+                  {
+                    "arrival": "2026-11-10 21:08:00",
+                    "departure": "2026-11-10 21:08:00",
+                    "name": "Rapperswil SG, Attenhoferstr.",
+                    "stopid": "8589512",
+                    "x": 704861,
+                    "y": 232038,
+                    "lon": 8.823383,
+                    "lat": 47.23094
+                  },
+                  {
+                    "arrival": "2026-11-10 21:09:00",
+                    "departure": "2026-11-10 21:09:00",
+                    "name": "Rapperswil SG, H.-Rathgeb-Weg",
+                    "stopid": "8589104",
+                    "x": 704706,
+                    "y": 232264,
+                    "lon": 8.821389,
+                    "lat": 47.232997
+                  },
+                  {
+                    "arrival": "2026-11-10 21:09:00",
+                    "departure": "2026-11-10 21:09:00",
+                    "name": "Rapperswil SG, Hanfländerstr.",
+                    "stopid": "8588012",
+                    "x": 704638,
+                    "y": 232453,
+                    "lon": 8.820536,
+                    "lat": 47.234708
+                  },
+                  {
+                    "arrival": "2026-11-10 21:10:00",
+                    "departure": "2026-11-10 21:10:00",
+                    "name": "Jona, Fluhstrasse",
+                    "stopid": "8576078",
+                    "x": 704544,
+                    "y": 232634,
+                    "lon": 8.819336,
+                    "lat": 47.236351
+                  },
+                  {
+                    "arrival": "2026-11-10 21:11:00",
+                    "departure": "2026-11-10 21:11:00",
+                    "name": "Kempraten, Bahnhof",
+                    "stopid": "8576077",
+                    "x": 704391,
+                    "y": 232872,
+                    "lon": 8.817371,
+                    "lat": 47.238515
+                  },
+                  {
+                    "arrival": "2026-11-10 21:12:00",
+                    "departure": "2026-11-10 21:12:00",
+                    "name": "Kempraten, Belsito",
+                    "stopid": "8503354",
+                    "x": 704811,
+                    "y": 232984,
+                    "lon": 8.822943,
+                    "lat": 47.239456
+                  },
+                  {
+                    "arrival": "2026-11-10 21:13:00",
+                    "departure": "2026-11-10 21:13:00",
+                    "name": "Jona, Lenggisrain",
+                    "stopid": "8591735",
+                    "x": 704569,
+                    "y": 233107,
+                    "lon": 8.819776,
+                    "lat": 47.2406
+                  },
+                  {
+                    "arrival": "2026-11-10 21:13:00",
+                    "departure": "2026-11-10 21:13:00",
+                    "name": "Jona, Sonnenblickstrasse",
+                    "stopid": "8591739",
+                    "x": 704610,
+                    "y": 233261,
+                    "lon": 8.820354,
+                    "lat": 47.241979
+                  },
+                  {
+                    "arrival": "2026-11-10 21:14:00",
+                    "departure": "2026-11-10 21:14:00",
+                    "name": "Jona, Spitzenwies",
+                    "stopid": "8591740",
+                    "x": 704453,
+                    "y": 233553,
+                    "lon": 8.818348,
+                    "lat": 47.24463
+                  },
+                  {
+                    "arrival": "2026-11-10 21:16:00",
+                    "departure": "2026-11-10 21:17:00",
+                    "name": "Jona, Wohnheim Balm",
+                    "stopid": "8591745",
+                    "x": 703795,
+                    "y": 233678,
+                    "lon": 8.809687,
+                    "lat": 47.245858
+                  },
+                  {
+                    "arrival": "2026-11-10 21:18:00",
+                    "departure": "2026-11-10 21:18:00",
+                    "name": "Jona, Spitzenwies",
+                    "stopid": "8591740",
+                    "x": 704453,
+                    "y": 233553,
+                    "lon": 8.818348,
+                    "lat": 47.24463
+                  },
+                  {
+                    "arrival": "2026-11-10 21:19:00",
+                    "departure": "2026-11-10 21:19:00",
+                    "name": "Jona, Sonnenblickstrasse",
+                    "stopid": "8591739",
+                    "x": 704610,
+                    "y": 233261,
+                    "lon": 8.820354,
+                    "lat": 47.241979
+                  },
+                  {
+                    "arrival": "2026-11-10 21:19:00",
+                    "departure": "2026-11-10 21:20:00",
+                    "name": "Jona, Lenggisrain",
+                    "stopid": "8591735",
+                    "x": 704569,
+                    "y": 233107,
+                    "lon": 8.819776,
+                    "lat": 47.2406
+                  },
+                  {
+                    "arrival": "2026-11-10 21:20:00",
+                    "departure": "2026-11-10 21:20:00",
+                    "name": "Jona, Lenggiserstrasse",
+                    "stopid": "8591734",
+                    "x": 704850,
+                    "y": 233049,
+                    "lon": 8.823474,
+                    "lat": 47.240034
+                  }
+                ],
+                "exit": {
+                  "arrival": "2026-11-10 21:21:00",
+                  "stopid": "8591732",
+                  "x": 705075,
+                  "y": 232999,
+                  "name": "Jona, Kreuzackerstrasse",
+                  "sbb_name": "Jona, Kreuzackerstrasse",
+                  "track": "",
+                  "lon": 8.826433,
+                  "lat": 47.239549
+                },
+                "track": "",
+                "attributes": {
+                  "1_2.2_NF": "Niederflureinstieg"
+                },
+                "lon": 8.817193,
+                "lat": 47.22496
+              },
+              {
+                "arrival": "2026-11-10 21:21:00",
+                "stopid": "8591732",
+                "name": "Jona, Kreuzackerstrasse",
+                "stops": null,
+                "type": "walk",
+                "departure": "2026-11-10 21:21:00",
+                "exit": {
+                  "arrival": "2026-11-10 21:23:00",
+                  "isaddress": true,
+                  "name": "Jona, Rütistr. 84.3 @705103,233004"
+                },
+                "lon": 8.826433,
+                "lat": 47.239549
+              },
+              {
+                "arrival": "2026-11-10 21:23:00",
+                "name": "Jona, Rütistr. 84.3 @705103,233004"
+              }
+            ]
+          }
+        ],
+        "url": "https://search.ch/fahrplan/Luzern,Obere-Bergstr.3@666012,212296..Jona,R%C3%BCtistr.84.3@705103,233004?time=18.00&date=11%2F10%2F2026",
+        "points": [
+          {
+            "text": "Luzern, Obere Bergstr. 3 @666012,212296",
+            "url": "https://search.ch/map/Luzern,Obere-Bergstr.3@666012,212296",
+            "x": 666012,
+            "y": 212296,
+            "lon": 8.307528,
+            "lat": 47.058398
+          },
+          {
+            "text": "Jona, Rütistr. 84.3 @705103,233004",
+            "url": "https://search.ch/map/Jona,R%C3%BCtistr.84.3@705103,233004",
+            "x": 705103,
+            "y": 233004,
+            "lon": 8.826804,
+            "lat": 47.239589
+          }
+        ],
+        "description": "Von Luzern, Obere Bergstr. 3 @666012,212296 nach Jona, Rütistr. 84.3 @705103,233004 am Dienstag 10.11.2026",
+        "request": "route",
+        "eof": 1
+      }
+    }
+  ]
+}

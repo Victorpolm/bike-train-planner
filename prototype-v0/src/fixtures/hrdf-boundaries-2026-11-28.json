@@ -1,0 +1,50 @@
+{
+  "description": "Positive reservation sections decoded from official imported HRDF bundles; timetable fixtures, not observed live vehicles.",
+  "checked": "2026-11-28",
+  "cases": [
+    {
+      "feed": {
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+        "url": "https://data.opentransportdata.swiss/dataset/timetable-54-2026-hrdf/permalink",
+        "edition": "30.10.2026 20:20:17",
+        "validFrom": "2025-12-14",
+        "validThrough": "2026-12-12",
+        "checked": "2026-11-02"
+      },
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100118:plan:81200d00-83af-4f06-b197-871cba866804",
+        "operatingDay": "2026-12-12",
+        "fromRef": "8507180",
+        "toRef": "8576542",
+        "fromOrder": 1,
+        "toOrder": 19,
+        "departure": "2026-12-12T08:48:00Z",
+        "arrival": "2026-12-12T09:09:00Z",
+        "bikeFiltered": false,
+        "attributes": []
+      }
+    },
+    {
+      "feed": {
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+        "url": "https://data.opentransportdata.swiss/dataset/timetable-54-2027-hrdf/permalink",
+        "edition": "27.11.2026 20:05:22",
+        "validFrom": "2026-12-13",
+        "validThrough": "2027-12-11",
+        "checked": "2026-11-28"
+      },
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100118:plan:eb3ef71a-a3d6-41ee-bc51-aa7e9b710179",
+        "operatingDay": "2026-12-13",
+        "fromRef": "8507180",
+        "toRef": "8576542",
+        "fromOrder": 1,
+        "toOrder": 23,
+        "departure": "2026-12-13T07:32:00Z",
+        "arrival": "2026-12-13T07:57:00Z",
+        "bikeFiltered": false,
+        "attributes": []
+      }
+    }
+  ]
+}

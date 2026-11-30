@@ -5,6 +5,7 @@ import { type Journey } from "./routing";
 import { fareCardSummary, DEFAULT_FARE_PROFILE } from "./fares";
 import { journeyTiming } from "./journeyTiming";
 import JourneyTimeSummary from "./ui/JourneyTimeSummary";
+import { automaticCyclingTrip } from "./uiTripOptions";
 export type RecoveryRequest = ReturnType<typeof confirmedOnwardRequest>;
 export default function OnwardRecovery({
   trip,
@@ -43,7 +44,7 @@ export default function OnwardRecovery({
     setResult(null);
     setBusy(true);
     try {
-      const request = confirmedOnwardRequest(nav, stage, atStop);
+      const request = confirmedOnwardRequest(automaticCyclingTrip(nav), stage, atStop);
       setMessage("Finding up to three onward options within your remaining limits…");
       const session = await plan(
         request.origin,

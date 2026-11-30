@@ -1,4 +1,3 @@
-import { bicycleOnTransitLeg } from "./bicycleAvailability";
 import { isSbb } from "./operatorBicycleRules";
 import { carriageForLeg } from "./bicycleCarriage";
 import JourneyDataQuality from "./JourneyDataQuality";
@@ -7,6 +6,9 @@ import type { Journey } from "./routing";
 import { useOnlineFare } from "./useOnlineFare";
 import PriceValue from "./ui/PriceValue";
 import TariffHealth from "./ui/TariffHealth";
+import SbbJourneyLinks from "./ui/SbbJourneyLinks";
+import PassengerFareComparison from "./ui/PassengerFareComparison";
+import { bicycleOnTransitLeg } from "./bicycleAvailability";
 export default function FareDetails({
   journey,
   profile,
@@ -18,6 +20,15 @@ export default function FareDetails({
 }) {
   const online = useOnlineFare(journey.transitLegs, profile, takeBikeOnTransit);
   const fare = fareSummary(journey.transitLegs, profile, online.quote, takeBikeOnTransit);
+  const bicycleTransit = journey.transitLegs.filter((leg) =>
+    bicycleOnTransitLeg(leg, takeBikeOnTransit),
+  );
+  const carriesBicycle = bicycleTransit.length > 0;
+  const mixedPossession =
+    carriesBicycle &&
+    journey.transitLegs.some(
+      (leg) => leg.mode === "transit" && !bicycleOnTransitLeg(leg, takeBikeOnTransit),
+    );
   return (
     <section className="fare-details">
       <h4>Tickets and price</h4>
@@ -27,9 +38,14 @@ export default function FareDetails({
           override the restriction.
         </p>
       )}
-      {!fare.takeBikeOnTransit && (
+      {!carriesBicycle && (
         <p>
           Your bicycle stays off public transport. No bicycle ticket or reservation is included.
+        </p>
+      )}
+      {mixedPossession && (
+        <p>
+          Bicycle tickets and reservations apply only to the transport sections after collection.
         </p>
       )}
       {journey.transitLegs.some((l) => l.facilityVisit) && (
@@ -45,7 +61,7 @@ export default function FareDetails({
             <PriceValue price={fare.passengerPrice} />
           </dd>
         </div>
-        {fare.takeBikeOnTransit && (
+        {carriesBicycle && (
           <>
             <div>
               <dt>Bicycle ticket</dt>
@@ -62,12 +78,25 @@ export default function FareDetails({
           </>
         )}
         <div>
-          <dt>Complete additional cost</dt>
+          <dt>
+            {carriesBicycle ? "Total · passenger + bicycle + reservation" : "Total · passenger"}
+          </dt>
           <dd>
             <PriceValue price={fare.totalPrice} />
           </dd>
         </div>
       </dl>
+      <PassengerFareComparison comparison={fare.passengerComparison} />
+      <p>
+        Additional cost after the valid passes in your traveller profile. A missing component keeps
+        the total unknown.
+      </p>
+      <SbbJourneyLinks
+        legs={journey.transitLegs}
+        profile={profile}
+        takeBike={takeBikeOnTransit}
+        explain
+      />
       {fare.published && (
         <p>
           Published standard fare for {fare.published.from} → {fare.published.to}, zones{" "}
@@ -118,18 +147,15 @@ export default function FareDetails({
         unavailable reduced route ticket.
       </p>
       {fare.required > 0 &&
-        journey.transitLegs.some(
-          (l) =>
-            bicycleOnTransitLeg(l, takeBikeOnTransit) &&
-            isSbb(l) &&
-            carriageForLeg(l, profile).bikeReservation === "required",
+        bicycleTransit.some(
+          (l) => isSbb(l) && carriageForLeg(l, profile).bikeReservation === "required",
         ) && (
           <p>
             Reserve before departure. SBB publishes a CHF 10 surcharge for missing a compulsory
             bicycle reservation; it does not guarantee transport.
           </p>
         )}
-      {fare.takeBikeOnTransit && (
+      {carriesBicycle && (
         <details>
           <summary>Bicycle travel on several days</summary>
           <PriceValue price={fare.multipleDayPrice} />

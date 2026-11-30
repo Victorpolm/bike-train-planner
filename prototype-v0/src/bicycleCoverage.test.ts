@@ -49,12 +49,13 @@ it("classifies the captured B31 with no bike icon: allowed, ticket required, no 
   assert.equal(result.permission, "confirmed");
   assert.equal(result.bikeTicket, "required");
   assert.equal(result.bikeReservation, "not-required");
-  assert.ok(result.nationalRule);
-  assert.match(result.guidance.join(" "), /dated service conditions were checked/);
+  assert.equal(result.nationalRule, null);
+  assert.equal(result.providerPolicyInference, true);
+  assert.equal(bicycleStatus(leg, profile).reservationBasis?.label, "Published rule");
   assert.match(bicycleStatus(leg, profile).title, /Bikes allowed · No reservation required/);
-  // A failed/missing conditions check cannot use absence as a reservation exemption.
+  // The reviewed provider policy survives a failed/missing conditions check.
   leg.bicycleEvidence!.prerequisites!.conditionsChecked = false;
-  assert.equal(carriageForLeg(leg, profile).bikeReservation, "unknown");
+  assert.equal(carriageForLeg(leg, profile).bikeReservation, "not-required");
 });
 it("retains Beatenbucht station identity when its platform is ambiguous without inventing transfer minutes", async () => {
   const leg = await captured("b21");
@@ -71,7 +72,7 @@ it("retains Beatenbucht station identity when its platform is ambiguous without 
   assert.equal(carriageForLeg(leg, profile).permission, "confirmed", "Ordinary dated permission survives a platform ambiguity");
   assert.equal(carriageForLeg(leg, profile).bikeReservation, "unknown", "National reservation inference still requires Swiss scope");
 });
-it("does not trust contradictory, unknown or stale provider station references", async () => {
+it("rejects contradictory and unknown references but retains identity across transfer-date changes", async () => {
   const response = await api("/api/station-transfers/v1", { method: "POST", body: JSON.stringify({ endpoints: [
     { ref: "ch:1:sloid:3000:10:18", stopId: "8507000", serviceDate: "2026-11-03" },
     { ref: "ch:1:sloid:999999999", stopId: "8503000", serviceDate: "2026-11-03" },
@@ -80,15 +81,15 @@ it("does not trust contradictory, unknown or stale provider station references",
   for (const endpoint of (await response.json()).endpoints) assert.notEqual(endpoint.stationIdentityVerified, true);
   const leg = await captured("b21");
   leg.stationArrival!.key = transferEndpointKey({ ...transferEndpointQuery(leg, "arrival"), serviceDate: "2026-11-04" });
-  assert.equal(domesticSwissLeg(leg), false);
+  assert.equal(domesticSwissLeg(leg), true);
 });
 it("keeps reservation notices, conflicts, unfamiliar codes, special bikes and exclusions stronger than T600", async () => {
   for (const [attributes, reservation] of [
     [[attr("A__VR")], "required"],
     [[attr("A__VR"), attr("I_note", "Bicycles: No reservation required")], "unknown"],
-    [[attr("A__VQ")], "unknown"],
+    [[attr("A__VQ")], "not-required"],
     [[attr("I_note", "Bikes: advance booking mandatory")], "unknown"],
-    [[attr("I_note", "Bicycles subject to special conditions")], "unknown"],
+    [[attr("I_note", "Bicycles subject to special conditions")], "not-required"],
   ] as const) {
     const leg = await captured("b31");
     leg.bicycleEvidence = withTripInfoRule(leg.bicycleEvidence!, interpretBicycleAttributes([...attributes]), fixture.b31.checked);
@@ -100,19 +101,23 @@ it("keeps reservation notices, conflicts, unfamiliar codes, special bikes and ex
   for (const change of [{operator:"ojp:605"}, {operator:"ojp:999999"}, {category:"SEV"}, {serviceName:"Replacement bus"}, {category:"FUNICULAR"}, {toId:"8000001"}]) {
     const leg = Object.assign(await captured("b21"), change);
     leg.bicycleEvidence = { ...leg.bicycleEvidence!, operator:leg.operator, toId:leg.toId! };
-    assert.equal(carriageForLeg(leg, profile).bikeReservation, "unknown");
+    const generalDefault = change.operator === "ojp:605" || change.operator === "ojp:999999" || change.category === "FUNICULAR";
+    assert.equal(carriageForLeg(leg, profile).bikeReservation, generalDefault ? "not-required" : "unknown");
   }
   const leg = await captured("b21");
   assert.equal(carriageForLeg(leg, { ...profile, bicycle:{...profile.bicycle, kind:"cargo",lengthCm:null} }).bikeReservation,"unknown");
   leg.departure = new Date("2026-12-13T08:00:00Z"); leg.arrival = new Date("2026-12-13T08:20:00Z");
   leg.bicycleEvidence!.departure = leg.departure.toISOString();
-  assert.equal(carriageForLeg(leg,profile).bikeReservation,"unknown");
+  assert.equal(carriageForLeg(leg,profile).nationalRule,null,"Expired T600 scope cannot support the conclusion");
+  assert.equal(carriageForLeg(leg,profile).bikeReservation,"not-required");
+  assert.equal(carriageForLeg(leg,profile).generalReservationRule?.basis,"default","Independent dated permission can still use the general reservation default");
 });
 it("membership alone cannot establish permission, while explicit ordinary-bike permission survives a foreign section", async () => {
   const leg = await captured("b21");
   leg.bicycleEvidence!.permission = "unknown";
   assert.equal(carriageForLeg(leg,profile).permission,"uncertain");
-  assert.equal(carriageForLeg(leg,profile).bikeReservation,"unknown");
+  assert.equal(carriageForLeg(leg,profile).bikeReservation,"not-required");
+  assert.equal(bicycleStatus(leg,profile).reservationApplicability,"conditional");
   leg.bicycleEvidence!.permission = "allowed";leg.toId="8000001";leg.bicycleEvidence!.toId=leg.toId;
   assert.equal(bicyclePermission(leg,profile),"confirmed");
   const electric = {...profile,bicycle:{...profile.bicycle,drive:"assist25" as const}};

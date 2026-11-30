@@ -3,6 +3,7 @@ import { it } from "node:test";
 import { fareSummary, DEFAULT_FARE_PROFILE } from "./fares.ts";
 import { publishedRouteFare } from "./fareCatalog.ts";
 import { bicyclePermission } from "./bicyclePermission.ts";
+import { profileBikeRule } from "./bikeEligibility.ts";
 import { carriageForLeg } from "./bicycleCarriage.ts";
 import { localTicketGuidance } from "./localTransport.ts";
 import { DEFAULT_BICYCLE } from "./travelProfile.ts";
@@ -47,8 +48,17 @@ it("applies local child and luggage entitlements without treating every local co
  const folded={...profile,bicycle:{...DEFAULT_BICYCLE,kind:"folding" as const,carriage:"folded" as const}};
  assert.equal(bicyclePermission(tram(),folded),"confirmed");
  assert.equal(fareSummary([tram()],folded).bikeChf,2,"Legacy folding profiles use ordinary bicycle fares");
- assert.equal(fareSummary([tram()],{...folded,bicycle:{...folded.bicycle,carriage:"bagged"}}).bikeChf,0);
+ assert.equal(fareSummary([tram()],{...folded,bicycle:{...folded.bicycle,carriage:"bagged"}}).bikeChf,null,"Legacy folding profiles normalize to ordinary bicycles, whose TPG bagged entitlement is unverified");
  assert.equal(fareSummary([tram({operator:"Engadin Bus",category:"B",service:"1"})],{...profile,age:12,accompaniedBy16Plus:true}).bikeChf,null);
+});
+it("does not apply TPG's folded-and-bagged exception to an ordinary bicycle in a bag",()=>{
+ const bagged={...profile,bicycle:{...DEFAULT_BICYCLE,kind:"ordinary" as const,carriage:"bagged" as const}};
+ const rule=profileBikeRule(tram(),bagged);
+ assert.equal(rule.permission,"uncertain");assert.equal(rule.handLuggage,false);
+ assert.equal(rule.reservationExempt,false);assert.equal(rule.pricingUncertain,true);
+ assert.equal(bicyclePermission(tram(),bagged),"uncertain");
+ assert.equal(fareSummary([tram()],bagged).knownBikeTotal,null);
+ assert.match(rule.guidance.join(" "),/folded folding bicycle.*suitable bag/);
 });
 it("uses BERNMOBIL's own pass acceptance and enforces peak boundaries even for bagged bicycles",()=>{
  const leg=tram({operator:"OJP:827",service:"9"});

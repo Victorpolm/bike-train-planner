@@ -6,6 +6,7 @@ import { chooseCyclingRoute } from "./cyclingPreferences.ts";
 import { applySwisstopo, parseTopoReply, simplifyTopoLine, TLM_ROADS, TLM_HIKING, type TopoFeature } from "./swisstopo.ts";
 import { handleSwisstopo } from "../server/swisstopoHandler.ts";
 import { CyclingClient } from "./cyclingClient.ts";
+import { haversineKm } from "./routing.ts";
 
 const a = { lat: 47.3, lon: 8.4 }, b = { lat: 47.301, lon: 8.4 };
 function route(tags: Record<string, string> = { highway: "cycleway" }): CyclingRoute {
@@ -93,10 +94,16 @@ it("recovers a disconnected station centroid at its nearby public anchor and inc
     const [start] = url.searchParams.get("lonlats")!.split("|").map(p => p.split(",").map(Number));
     return Response.json({ features: [{ geometry: { type: "LineString", coordinates: [[...start, 400], [end.lon, end.lat, 400]] }, properties: { "total-time": 180, "track-length": 630 } }] });
   };
-  const client = new CyclingClient(new AbortController().signal, fetcher, 0, false, null);
+  const client = new CyclingClient(new AbortController().signal, fetcher, 0, false, async input => {
+    const [from, to] = new URL(String(input)).pathname.split("/").at(-1)!.split(";")
+      .map(p => { const [lon, lat] = p.split(",").map(Number); return { lon, lat }; });
+    return Response.json({ code: "Ok", routes: [{ duration: 60, distance: haversineKm(from, to) * 1000,
+      geometry: { type: "LineString", coordinates: [[from.lon, from.lat], [to.lon, to.lat]] }, legs: [{ steps: [{ mode: "walking" }] }] }] });
+  });
   const result = await client.route(original, end);
   assert.ok(result); assert.equal(calls.length, 2);
   assert.notEqual(calls[0].searchParams.get("lonlats"), calls[1].searchParams.get("lonlats"));
   assert.equal(result.from, original); assert.ok(result.startGapM > 20 && result.startGapM < 100);
+  assert.ok(result.endpointWalking?.start, "The public anchor must be reached by a returned pedestrian path");
   assert.ok(result.connectorMinutes > 0); assert.ok(result.minutes > 3);
 });

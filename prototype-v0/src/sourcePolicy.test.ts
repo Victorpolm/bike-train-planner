@@ -26,9 +26,12 @@ test("client policy suppresses old cached/enriched records without obscuring OSM
   assert.equal(mergeFacilitySources([restricted], [], ["toilets"]).length, 0);
   assert.deepEqual(withReviewedAmenities(osm, ["toilets"]), osm);
 });
-test("production fare endpoint cannot expose integration quotes even when credentials are configured", async () => {
-  const response = await handleFare(new Request("https://planner.example/api/fares/quote", { method: "POST", body: "{}" }), { OJP_API_KEY: "test-not-real", OJP_FARE_API_KEY: "test-not-real" });
-  assert.equal(response.status, 503); assert.match((await response.json()).error, /hidden/); assert.equal(response.headers.get("Cache-Control"), "no-store");
+test("fare endpoint reports integration availability and still validates requests before upstream access", async () => {
+  const env = { OJP_API_KEY: "test-not-real", OJP_FARE_API_KEY: "test-not-real" };
+  const status = await handleFare(new Request("https://planner.example/api/fares/status"), env);
+  assert.deepEqual(await status.json(), { available: true, environment: "test" });
+  const response = await handleFare(new Request("https://planner.example/api/fares/quote", { method: "POST", headers: {"Content-Type":"application/json"}, body: "{}" }), env);
+  assert.equal(response.status, 400); assert.equal(response.headers.get("Cache-Control"), "no-store");
 });
 test("device-data deletion touches only this app's personal records and reports storage failure", () => {
   const storage = new Map<string, string>([...LOCAL_PERSONAL_KEYS.map(k => [k, "personal"] as [string, string]), ["unrelated", "keep"]]);

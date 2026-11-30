@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import InlineHelp from "./ui/InlineHelp";
 import {
   personalSettings,
   samePersonalSettings,
@@ -25,6 +26,7 @@ export default function TravellerProfiles({
   disabled: boolean;
   onEdit: () => void;
 }) {
+  const id = useId();
   const [editing, setEditing] = useState<"new" | "rename" | "delete" | null>(null);
   const [name, setName] = useState("");
   useEffect(() => setEditing(null), [library.activeId]);
@@ -57,9 +59,16 @@ export default function TravellerProfiles({
   return (
     <section className="traveller-profiles" aria-label="Traveller profile">
       <div className="traveller-row">
-        <label>
-          <span>Traveller</span>
+        <div className="profile-field">
+          <div className="field-heading">
+            <label htmlFor={`${id}-traveller`}>Traveller</label>
+            <InlineHelp
+              label="About saved traveller profiles"
+              text="Profiles are optional, with one traveller per search. They are saved only in this browser; clearing browser data removes them. Save changes to a profile to remember them for later trips."
+            />
+          </div>
           <select
+            id={`${id}-traveller`}
             value={library.activeId ?? ""}
             disabled={disabled}
             onChange={(e) => {
@@ -76,7 +85,7 @@ export default function TravellerProfiles({
               </option>
             ))}
           </select>
-        </label>
+        </div>
         <button
           type="button"
           disabled={disabled}
@@ -110,6 +119,12 @@ export default function TravellerProfiles({
             >
               Save to profile
             </button>
+            {changed && (
+              <InlineHelp
+                label="About unsaved profile changes"
+                text="These settings have changed for this trip. Save to profile to remember them."
+              />
+            )}
             <button
               type="button"
               disabled={disabled}
@@ -126,16 +141,24 @@ export default function TravellerProfiles({
           </>
         )}
       </div>
-      {changed && (
-        <p className="profile-hint">
-          Changed for this trip. Save to profile to remember these settings.
-        </p>
-      )}
       {(editing === "new" || editing === "rename") && (
         <div className="profile-editor">
-          <label>
-            <span>{editing === "new" ? "New profile name" : "Profile name"}</span>
+          <div className="profile-field">
+            <div className="field-heading">
+              <label htmlFor={`${id}-name`}>
+                {editing === "new" ? "New profile name" : "Profile name"}
+              </label>
+              <InlineHelp
+                label="About naming this profile"
+                text={
+                  editing === "new"
+                    ? "Saves the fare, age and riding settings shown below."
+                    : "Renames the saved profile; trip overrides stay separate."
+                }
+              />
+            </div>
             <input
+              id={`${id}-name`}
               autoFocus
               value={name}
               maxLength={60}
@@ -151,12 +174,7 @@ export default function TravellerProfiles({
                     ?.click();
               }}
             />
-          </label>
-          <p className="profile-hint">
-            {editing === "new"
-              ? "Saves the fare, age and riding settings shown below."
-              : "Renames the saved profile; trip overrides stay separate."}
-          </p>
+          </div>
           <div className="profile-actions">
             <button
               type="button"
@@ -210,12 +228,8 @@ export default function TravellerProfiles({
           </div>
         </div>
       )}
-      <p className="profile-hint">
-        Optional · one traveller per search · saved only in this browser. Clearing browser data
-        removes profiles.
-      </p>
       {notice && (
-        <p className="profile-hint" role="status">
+        <p className="profile-status" role="status">
           {notice}
         </p>
       )}

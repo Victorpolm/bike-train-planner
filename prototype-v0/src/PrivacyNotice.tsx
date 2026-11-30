@@ -106,8 +106,10 @@ export default function PrivacyNotice() {
           Journey and routing caches are held in browser/server memory and expire for reuse after
           short periods (typically seconds to 30 minutes); memory entries can remain until eviction
           or process exit. Public map datasets are also cached in this browser, reused for 24 hours
-          (30 minutes for official parking) and shown as older data for at most seven days; stored
-          records can remain until replacement or clearing site data. Quota storage contains
+          (30 minutes for official parking) and shown as older data for at most seven days.
+          Background cleanup removes recognized obsolete or unusable public map records in small
+          batches while the app is open. Unknown future formats are preserved; clearing site data
+          removes the browser's stored copies. Quota storage contains
           provider-key hashes and hourly counters, not journey endpoints; old counters are cleaned
           when the key is next used and key-clock rows currently have no automatic expiry.
         </p>

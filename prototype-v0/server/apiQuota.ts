@@ -1,4 +1,5 @@
 import { waitFor } from "../src/http.ts";
+import type { ServerTiming } from "./serverTiming.ts";
 
 type Statement = { bind(...values: (string | number)[]): Statement; };
 export type QuotaDatabase = {
@@ -12,7 +13,7 @@ export class QuotaError extends Error {
     super(message); this.name = "QuotaError"; this.status = status; this.retryAfter = retryAfter;
   }
 }
-export type QuotaGate = (env: QuotaEnvironment, key: string, signal: AbortSignal) => Promise<void>;
+export type QuotaGate = (env: QuotaEnvironment, key: string, signal: AbortSignal, timing?: ServerTiming) => Promise<void>;
 const HOUR = 3_600_000, DAY = 24 * HOUR;
 // 1.5 s between admissions gives <=40 calls/minute, below the published50.
 // Sum the current hour and previous24 hours: a conservative rolling24h20k
@@ -57,14 +58,15 @@ export async function reserveApiCall(env: QuotaEnvironment, key: string, now = D
     throw new QuotaError("The shared API quota service is unavailable. Please try again shortly.", 503);
   }
 }
-export const claimApiCall: QuotaGate = async (env, key, signal) => {
+export const claimApiCall: QuotaGate = async (env, key, signal, timing) => {
   for (;;) {
     signal.throwIfAborted();
-    const delay = await reserveApiCall(env, key);
+    const delay = timing ? await timing.measure("quota_db", () => reserveApiCall(env, key)) : await reserveApiCall(env, key);
     signal.throwIfAborted();
     if (!delay) return;
     if (delay > 10_000) throw new QuotaError("The journey-data provider is temporarily busy. Try again shortly.", 429, Math.ceil(delay / 1000));
-    await waitFor(delay, signal);
+    if (timing) await timing.measure("quota_wait", () => waitFor(delay, signal));
+    else await waitFor(delay, signal);
   }
 };
 export async function coolDownApi(env: QuotaEnvironment, key: string) {

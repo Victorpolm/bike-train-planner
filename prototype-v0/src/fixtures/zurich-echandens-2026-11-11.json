@@ -1,0 +1,2418 @@
+{
+  "baselineSiteVersion": 89,
+  "baselineCommit": "b9f738d0d95c0209def394826d883823fe6d9c79",
+  "scope": "Captured 11 November 2026, 13:00 Europe/Zurich, Zürich HB to Echandens; public timetable and owner-private OJP endpoints. No authentication material retained. Dates/stop identities are original.",
+  "search": {
+    "checked": "2026-11-11T08:46:00.878Z",
+    "query": {
+      "from": "Zürich HB",
+      "to": "Echandens, place",
+      "date": "11/11/2026",
+      "time": "13:00",
+      "num": "3",
+      "show_attributes": "1",
+      "show_coordinates": "1"
+    },
+    "status": 200,
+    "response": {
+      "connections": [
+        {
+          "legs": [
+            {
+              "departure": "2026-11-11 13:04:00",
+              "stopid": "8503000",
+              "name": "Zürich HB",
+              "type": "express_train",
+              "line": "IC 5",
+              "terminal": "Lausanne",
+              "*G": "IC",
+              "*L": "5",
+              "operator": "SBB",
+              "exit": {
+                "arrival": "2026-11-11 14:58:00",
+                "stopid": "8504200",
+                "x": 539084,
+                "y": 181463,
+                "name": "Yverdon-les-Bains",
+                "sbb_name": "Yverdon-les-Bains",
+                "waittime": 1080,
+                "track": "2",
+                "lon": 6.640943,
+                "lat": 46.78155
+              },
+              "track": "32",
+              "attributes": {
+                "0_1.11_WR": "Restaurant",
+                "0_5.13_RZ": "Ruhezone in 1. Klasse",
+                "0_8.6_R": "Platzreservierung möglich",
+                "1_5.12_TT": "Neigezug",
+                "1_5.14_BZ": "Businesszone in 1. Klasse",
+                "1_5.1_FZ": "Familienzone ohne Spielplatz",
+                "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+              },
+              "lon": 8.540502,
+              "lat": 47.377847
+            },
+            {
+              "arrival": "2026-11-11 14:58:00",
+              "departure": "2026-11-11 15:16:00",
+              "stopid": "8504200",
+              "name": "Yverdon-les-Bains",
+              "type": "train",
+              "line": "R",
+              "terminal": "Bex",
+              "*G": "R",
+              "*L": "1",
+              "operator": "SBB",
+              "exit": {
+                "arrival": "2026-11-11 15:41:00",
+                "stopid": "8501117",
+                "x": 531984,
+                "y": 155530,
+                "name": "Bussigny",
+                "sbb_name": "Bussigny",
+                "waittime": 0,
+                "track": "3",
+                "lon": 6.551814,
+                "lat": 46.547597
+              },
+              "track": "2",
+              "lon": 6.640943,
+              "lat": 46.78155
+            },
+            {
+              "arrival": "2026-11-11 15:41:00",
+              "departure": "2026-11-11 15:41:00",
+              "stopid": "8501117",
+              "name": "Bussigny",
+              "exit": {
+                "arrival": "2026-11-11 15:43:00",
+                "stopid": "8595216",
+                "x": 531993,
+                "y": 155456,
+                "name": "Bussigny, gare sud",
+                "sbb_name": "Bussigny, gare sud",
+                "waittime": 120,
+                "lon": 6.551942,
+                "lat": 46.546933
+              },
+              "type": "walk",
+              "lon": 6.551814,
+              "lat": 46.547597
+            },
+            {
+              "arrival": "2026-11-11 15:43:00",
+              "departure": "2026-11-11 15:45:00",
+              "stopid": "8595216",
+              "name": "Bussigny, gare sud",
+              "type": "bus",
+              "line": "702",
+              "terminal": "Tolochenaz, Les Saux",
+              "*G": "B",
+              "*L": "702",
+              "operator": "MBC Auto",
+              "exit": {
+                "arrival": "2026-11-11 15:51:00",
+                "stopid": "8588875",
+                "x": 531142,
+                "y": 154095,
+                "name": "Echandens, centre",
+                "sbb_name": "Echandens, centre",
+                "track": "B",
+                "lon": 6.541051,
+                "lat": 46.534603
+              },
+              "track": "Y",
+              "attributes": {
+                "1_2.2_NF": "Niederflureinstieg"
+              },
+              "lon": 6.551942,
+              "lat": 46.546933
+            },
+            {
+              "arrival": "2026-11-11 15:51:00",
+              "stopid": "8588875",
+              "name": "Echandens, centre",
+              "type": "walk",
+              "departure": "2026-11-11 15:51:00",
+              "exit": {
+                "arrival": "2026-11-11 15:54:00",
+                "isaddress": true,
+                "name": "Echandens, Place du Saugey"
+              },
+              "lon": 6.541051,
+              "lat": 46.534603
+            },
+            {
+              "arrival": "2026-11-11 15:54:00",
+              "name": "Echandens, Place du Saugey"
+            }
+          ]
+        },
+        {
+          "legs": [
+            {
+              "departure": "2026-11-11 13:32:00",
+              "stopid": "8503000",
+              "name": "Zürich HB",
+              "type": "express_train",
+              "line": "IC 1",
+              "terminal": "Genève-Aéroport",
+              "*G": "IC",
+              "*L": "1",
+              "operator": "SBB",
+              "exit": {
+                "arrival": "2026-11-11 15:52:00",
+                "stopid": "8501118",
+                "x": 534050,
+                "y": 154334,
+                "name": "Renens VD",
+                "sbb_name": "Renens VD",
+                "waittime": 0,
+                "track": "5",
+                "lon": 6.57892,
+                "lat": 46.537046
+              },
+              "track": "32",
+              "attributes": {
+                "0_1.11_WR": "Restaurant",
+                "0_5.13_RZ": "Ruhezone in 1. Klasse",
+                "0_8.6_R": "Platzreservierung möglich",
+                "1_5.14_BZ": "Businesszone in 1. Klasse",
+                "1_5.9_FA": "Familienwagen mit Spielplatz",
+                "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+              },
+              "lon": 8.540502,
+              "lat": 47.377847
+            },
+            {
+              "arrival": "2026-11-11 15:52:00",
+              "departure": "2026-11-11 15:52:00",
+              "stopid": "8501118",
+              "name": "Renens VD",
+              "exit": {
+                "arrival": "2026-11-11 15:55:00",
+                "stopid": "8530749",
+                "x": 534019,
+                "y": 154398,
+                "name": "Renens VD, gare",
+                "sbb_name": "Renens VD, gare",
+                "waittime": 0,
+                "lon": 6.578507,
+                "lat": 46.537619
+              },
+              "type": "walk",
+              "lon": 6.57892,
+              "lat": 46.537046
+            },
+            {
+              "arrival": "2026-11-11 15:55:00",
+              "departure": "2026-11-11 15:55:00",
+              "stopid": "8530749",
+              "name": "Renens VD, gare",
+              "type": "tram",
+              "line": "m1",
+              "terminal": "Lausanne, Flon",
+              "*G": "M",
+              "*L": "m1",
+              "operator": "TL",
+              "exit": {
+                "arrival": "2026-11-11 16:00:00",
+                "stopid": "8501214",
+                "x": 533051,
+                "y": 152694,
+                "name": "Ecublens VD, EPFL",
+                "sbb_name": "Ecublens VD, EPFL",
+                "waittime": 0,
+                "track": "",
+                "lon": 6.566136,
+                "lat": 46.522195
+              },
+              "track": "61/62",
+              "attributes": {
+                "0_2.8_2": "Nur 2. Klasse",
+                "1_2.2_NF": "Niederflureinstieg"
+              },
+              "lon": 6.578507,
+              "lat": 46.537619
+            },
+            {
+              "arrival": "2026-11-11 16:00:00",
+              "departure": "2026-11-11 16:00:00",
+              "stopid": "8501214",
+              "name": "Ecublens VD, EPFL",
+              "exit": {
+                "arrival": "2026-11-11 16:02:00",
+                "stopid": "8579233",
+                "x": 533107,
+                "y": 152679,
+                "name": "Ecublens VD, EPFL (bus)",
+                "sbb_name": "Ecublens VD, EPFL (bus)",
+                "waittime": 60,
+                "lon": 6.566868,
+                "lat": 46.522066
+              },
+              "type": "walk",
+              "lon": 6.566136,
+              "lat": 46.522195
+            },
+            {
+              "arrival": "2026-11-11 16:02:00",
+              "departure": "2026-11-11 16:03:00",
+              "stopid": "8579233",
+              "name": "Ecublens VD, EPFL (bus)",
+              "type": "bus",
+              "line": "705",
+              "terminal": "Lonay, parc",
+              "*G": "B",
+              "*L": "705",
+              "operator": "MBC Auto",
+              "exit": {
+                "arrival": "2026-11-11 16:15:00",
+                "stopid": "8588875",
+                "x": 531142,
+                "y": 154095,
+                "name": "Echandens, centre",
+                "sbb_name": "Echandens, centre",
+                "track": "B",
+                "lon": 6.541051,
+                "lat": 46.534603
+              },
+              "track": "A",
+              "attributes": {
+                "1_2.2_NF": "Niederflureinstieg"
+              },
+              "lon": 6.566868,
+              "lat": 46.522066
+            },
+            {
+              "arrival": "2026-11-11 16:15:00",
+              "stopid": "8588875",
+              "name": "Echandens, centre",
+              "type": "walk",
+              "departure": "2026-11-11 16:15:00",
+              "exit": {
+                "arrival": "2026-11-11 16:18:00",
+                "isaddress": true,
+                "name": "Echandens, Place du Saugey"
+              },
+              "lon": 6.541051,
+              "lat": 46.534603
+            },
+            {
+              "arrival": "2026-11-11 16:18:00",
+              "name": "Echandens, Place du Saugey"
+            }
+          ]
+        },
+        {
+          "legs": [
+            {
+              "departure": "2026-11-11 14:04:00",
+              "stopid": "8503000",
+              "name": "Zürich HB",
+              "type": "express_train",
+              "line": "IC 5",
+              "terminal": "Lausanne",
+              "*G": "IC",
+              "*L": "5",
+              "operator": "SBB",
+              "exit": {
+                "arrival": "2026-11-11 16:18:00",
+                "stopid": "8501118",
+                "x": 534050,
+                "y": 154334,
+                "name": "Renens VD",
+                "sbb_name": "Renens VD",
+                "waittime": 0,
+                "track": "4",
+                "lon": 6.57892,
+                "lat": 46.537046
+              },
+              "track": "32",
+              "attributes": {
+                "0_1.11_WR": "Restaurant",
+                "0_5.13_RZ": "Ruhezone in 1. Klasse",
+                "0_8.6_R": "Platzreservierung möglich",
+                "1_5.12_TT": "Neigezug",
+                "1_5.14_BZ": "Businesszone in 1. Klasse",
+                "1_5.1_FZ": "Familienzone ohne Spielplatz",
+                "1_8.7_FS": "Gratis-Internet mit der App SBB FreeSurf"
+              },
+              "lon": 8.540502,
+              "lat": 47.377847
+            },
+            {
+              "arrival": "2026-11-11 16:18:00",
+              "departure": "2026-11-11 16:18:00",
+              "stopid": "8501118",
+              "name": "Renens VD",
+              "exit": {
+                "arrival": "2026-11-11 16:21:00",
+                "stopid": "8530749",
+                "x": 534019,
+                "y": 154398,
+                "name": "Renens VD, gare",
+                "sbb_name": "Renens VD, gare",
+                "waittime": 240,
+                "lon": 6.578507,
+                "lat": 46.537619
+              },
+              "type": "walk",
+              "lon": 6.57892,
+              "lat": 46.537046
+            },
+            {
+              "arrival": "2026-11-11 16:21:00",
+              "departure": "2026-11-11 16:25:00",
+              "stopid": "8530749",
+              "name": "Renens VD, gare",
+              "type": "tram",
+              "line": "m1",
+              "terminal": "Lausanne, Flon",
+              "*G": "M",
+              "*L": "m1",
+              "operator": "TL",
+              "exit": {
+                "arrival": "2026-11-11 16:30:00",
+                "stopid": "8501214",
+                "x": 533051,
+                "y": 152694,
+                "name": "Ecublens VD, EPFL",
+                "sbb_name": "Ecublens VD, EPFL",
+                "waittime": 0,
+                "track": "",
+                "lon": 6.566136,
+                "lat": 46.522195
+              },
+              "track": "61/62",
+              "attributes": {
+                "0_2.8_2": "Nur 2. Klasse",
+                "1_2.2_NF": "Niederflureinstieg"
+              },
+              "lon": 6.578507,
+              "lat": 46.537619
+            },
+            {
+              "arrival": "2026-11-11 16:30:00",
+              "departure": "2026-11-11 16:30:00",
+              "stopid": "8501214",
+              "name": "Ecublens VD, EPFL",
+              "exit": {
+                "arrival": "2026-11-11 16:32:00",
+                "stopid": "8579233",
+                "x": 533107,
+                "y": 152679,
+                "name": "Ecublens VD, EPFL (bus)",
+                "sbb_name": "Ecublens VD, EPFL (bus)",
+                "waittime": 60,
+                "lon": 6.566868,
+                "lat": 46.522066
+              },
+              "type": "walk",
+              "lon": 6.566136,
+              "lat": 46.522195
+            },
+            {
+              "arrival": "2026-11-11 16:32:00",
+              "departure": "2026-11-11 16:33:00",
+              "stopid": "8579233",
+              "name": "Ecublens VD, EPFL (bus)",
+              "type": "bus",
+              "line": "705",
+              "terminal": "Echandens, centre",
+              "*G": "B",
+              "*L": "705",
+              "operator": "MBC Auto",
+              "exit": {
+                "arrival": "2026-11-11 16:45:00",
+                "stopid": "8588875",
+                "x": 531142,
+                "y": 154095,
+                "name": "Echandens, centre",
+                "sbb_name": "Echandens, centre",
+                "track": "B",
+                "lon": 6.541051,
+                "lat": 46.534603
+              },
+              "track": "A",
+              "attributes": {
+                "1_2.2_NF": "Niederflureinstieg"
+              },
+              "lon": 6.566868,
+              "lat": 46.522066
+            },
+            {
+              "arrival": "2026-11-11 16:45:00",
+              "stopid": "8588875",
+              "name": "Echandens, centre",
+              "type": "walk",
+              "departure": "2026-11-11 16:45:00",
+              "exit": {
+                "arrival": "2026-11-11 16:48:00",
+                "isaddress": true,
+                "name": "Echandens, Place du Saugey"
+              },
+              "lon": 6.541051,
+              "lat": 46.534603
+            },
+            {
+              "arrival": "2026-11-11 16:48:00",
+              "name": "Echandens, Place du Saugey"
+            }
+          ]
+        }
+      ],
+      "url": "https://search.ch/fahrplan/Z%C3%BCrich-HB..Echandens,Place-du-Saugey?time=13.00&date=11%2F11%2F2026"
+    }
+  },
+  "ojp": {
+    "query": {
+      "from": {
+        "id": "8503000",
+        "name": "Zürich HB",
+        "lat": 47.377847,
+        "lon": 8.540502
+      },
+      "to": {
+        "id": "8588875",
+        "name": "Echandens, centre",
+        "lat": 46.534603,
+        "lon": 6.541051
+      },
+      "departure": "2026-11-11T12:00:00Z"
+    },
+    "checked": "2026-11-11T08:47:51.611Z",
+    "status": 200,
+    "response": {
+      "checked": "2026-11-11T08:47:59.982Z",
+      "warnings": [],
+      "legs": [
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:3000",
+            "name": "Zürich HB",
+            "lat": 47.37846,
+            "lon": 8.53672
+          },
+          "to": {
+            "id": "ch:1:sloid:1118",
+            "name": "Renens VD",
+            "lat": 46.53754,
+            "lon": 6.57896
+          },
+          "departure": "2026-11-11T12:32:00.000Z",
+          "arrival": "2026-11-11T14:52:00.000Z",
+          "service": "IC1",
+          "serviceName": "IC1",
+          "category": "IC",
+          "operator": "ojp:11",
+          "direction": "Genève-Aéroport",
+          "departurePlatform": "32",
+          "arrivalPlatform": "5",
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100001:720-001",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:3000:500:32",
+            "toRef": "ch:1:sloid:1118:3:5",
+            "fromOrder": 1,
+            "toOrder": 6,
+            "departure": "2026-11-11T12:32:00.000Z",
+            "arrival": "2026-11-11T14:52:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A__BZ",
+                "text": "Businesszone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__FA",
+                "text": "Familienwagen mit Spielplatz",
+                "scope": "service"
+              },
+              {
+                "code": "A__RZ",
+                "text": "Ruhezone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "A___R",
+                "text": "Platzreservierung möglich",
+                "scope": "service"
+              },
+              {
+                "code": "A__WR",
+                "text": "Restaurant",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_108276_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_111055_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_109019_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_107099_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A__BZ",
+                "text": "Businesszone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__FA",
+                "text": "Familienwagen mit Spielplatz",
+                "scope": "service"
+              },
+              {
+                "code": "A__RZ",
+                "text": "Ruhezone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "A___R",
+                "text": "Platzreservierung möglich",
+                "scope": "service"
+              },
+              {
+                "code": "A__WR",
+                "text": "Restaurant",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_108276_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_111055_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_109019_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_107099_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91001DR_InfoCall796_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "walk",
+          "from": {
+            "id": "ch:1:sloid:1118",
+            "name": "Renens VD",
+            "lat": 46.53754,
+            "lon": 6.57896
+          },
+          "to": {
+            "id": "ch:1:sloid:30749",
+            "name": "Renens VD, gare",
+            "lat": 46.53773,
+            "lon": 6.57757
+          },
+          "departure": "2026-11-11T14:52:00.000Z",
+          "arrival": "2026-11-11T14:55:00.000Z",
+          "service": "Transfer on foot",
+          "serviceName": null,
+          "category": null,
+          "operator": null,
+          "direction": null,
+          "departurePlatform": null,
+          "arrivalPlatform": null
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:30749",
+            "name": "Renens VD, gare",
+            "lat": 46.53773,
+            "lon": 6.57757
+          },
+          "to": {
+            "id": "ch:1:sloid:1214",
+            "name": "Ecublens VD, EPFL",
+            "lat": 46.52217,
+            "lon": 6.56613
+          },
+          "departure": "2026-11-11T14:55:00.000Z",
+          "arrival": "2026-11-11T15:00:00.000Z",
+          "service": "M m1",
+          "serviceName": "m1",
+          "category": "M",
+          "operator": "ojp:151",
+          "direction": "Lausanne, Flon",
+          "departurePlatform": null,
+          "arrivalPlatform": null,
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100122:plan1:2026_ATT2-70-20-Semaine-70-9745266",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:30749:0:1734",
+            "toRef": "ch:1:sloid:1214:0:1892",
+            "fromOrder": 1,
+            "toOrder": 6,
+            "departure": "2026-11-11T14:55:00.000Z",
+            "arrival": "2026-11-11T15:00:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A___2",
+                "text": "Nur 2. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "A___2",
+                "text": "Nur 2. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "walk",
+          "from": {
+            "id": "ch:1:sloid:1214",
+            "name": "Ecublens VD, EPFL",
+            "lat": 46.52217,
+            "lon": 6.56613
+          },
+          "to": {
+            "id": "ch:1:sloid:79233",
+            "name": "Ecublens VD, EPFL (bus)",
+            "lat": 46.52208,
+            "lon": 6.56636
+          },
+          "departure": "2026-11-11T15:00:00.000Z",
+          "arrival": "2026-11-11T15:02:00.000Z",
+          "service": "Transfer on foot",
+          "serviceName": null,
+          "category": null,
+          "operator": null,
+          "direction": null,
+          "departurePlatform": null,
+          "arrivalPlatform": null
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:79233",
+            "name": "Ecublens VD, EPFL (bus)",
+            "lat": 46.52208,
+            "lon": 6.56636
+          },
+          "to": {
+            "id": "ch:1:sloid:88875",
+            "name": "Echandens, centre",
+            "lat": 46.53466,
+            "lon": 6.54109
+          },
+          "departure": "2026-11-11T15:03:00.000Z",
+          "arrival": "2026-11-11T15:15:00.000Z",
+          "service": "B 705",
+          "serviceName": "705",
+          "category": "B",
+          "operator": "ojp:764",
+          "direction": "Lonay, parc",
+          "departurePlatform": "A",
+          "arrivalPlatform": "B",
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100566:plan:5082_705-R-201_1603_3BPS3TRNF",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:79233:0:99254",
+            "toRef": "ch:1:sloid:88875:0:816267",
+            "fromOrder": 1,
+            "toOrder": 9,
+            "departure": "2026-11-11T15:03:00.000Z",
+            "arrival": "2026-11-11T15:15:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:3000",
+            "name": "Zürich HB",
+            "lat": 47.37846,
+            "lon": 8.53672
+          },
+          "to": {
+            "id": "ch:1:sloid:1118",
+            "name": "Renens VD",
+            "lat": 46.53754,
+            "lon": 6.57896
+          },
+          "departure": "2026-11-11T13:04:00.000Z",
+          "arrival": "2026-11-11T15:18:00.000Z",
+          "service": "IC5",
+          "serviceName": "IC5",
+          "category": "IC",
+          "operator": "ojp:11",
+          "direction": "Lausanne",
+          "departurePlatform": "32",
+          "arrivalPlatform": "4",
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100001:524-001",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:3000:500:32",
+            "toRef": "ch:1:sloid:1118:3:4",
+            "fromOrder": 1,
+            "toOrder": 9,
+            "departure": "2026-11-11T13:04:00.000Z",
+            "arrival": "2026-11-11T15:18:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A__WR",
+                "text": "Restaurant",
+                "scope": "service"
+              },
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A___R",
+                "text": "Platzreservierung möglich",
+                "scope": "service"
+              },
+              {
+                "code": "A__TT",
+                "text": "Neigezug",
+                "scope": "service"
+              },
+              {
+                "code": "A__BZ",
+                "text": "Businesszone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__FZ",
+                "text": "Familienzone ohne Spielplatz",
+                "scope": "service"
+              },
+              {
+                "code": "A__RZ",
+                "text": "Ruhezone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__PH",
+                "text": "Kein Niederflur",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_108276_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_107772_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_106652_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_106641_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109175_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109111_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109096_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "A__WR",
+                "text": "Restaurant",
+                "scope": "service"
+              },
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A___R",
+                "text": "Platzreservierung möglich",
+                "scope": "service"
+              },
+              {
+                "code": "A__TT",
+                "text": "Neigezug",
+                "scope": "service"
+              },
+              {
+                "code": "A__BZ",
+                "text": "Businesszone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__FZ",
+                "text": "Familienzone ohne Spielplatz",
+                "scope": "service"
+              },
+              {
+                "code": "A__RZ",
+                "text": "Ruhezone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__PH",
+                "text": "Kein Niederflur",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_108276_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_107772_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_106652_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_106641_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109175_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109111_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109096_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "A__WR",
+                "text": "Restaurant",
+                "scope": "service"
+              },
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A___R",
+                "text": "Platzreservierung möglich",
+                "scope": "service"
+              },
+              {
+                "code": "A__TT",
+                "text": "Neigezug",
+                "scope": "service"
+              },
+              {
+                "code": "A__BZ",
+                "text": "Businesszone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__FZ",
+                "text": "Familienzone ohne Spielplatz",
+                "scope": "service"
+              },
+              {
+                "code": "A__RZ",
+                "text": "Ruhezone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__PH",
+                "text": "Kein Niederflur",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_108276_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_107772_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_106652_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_106641_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109175_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109111_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109096_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "A__WR",
+                "text": "Restaurant",
+                "scope": "service"
+              },
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A___R",
+                "text": "Platzreservierung möglich",
+                "scope": "service"
+              },
+              {
+                "code": "A__TT",
+                "text": "Neigezug",
+                "scope": "service"
+              },
+              {
+                "code": "A__BZ",
+                "text": "Businesszone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__FZ",
+                "text": "Familienzone ohne Spielplatz",
+                "scope": "service"
+              },
+              {
+                "code": "A__RZ",
+                "text": "Ruhezone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__PH",
+                "text": "Kein Niederflur",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_108276_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_107772_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_106652_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_106641_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109175_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109111_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_109096_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91005AR_InfoCall389_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "walk",
+          "from": {
+            "id": "ch:1:sloid:1118",
+            "name": "Renens VD",
+            "lat": 46.53754,
+            "lon": 6.57896
+          },
+          "to": {
+            "id": "ch:1:sloid:30749",
+            "name": "Renens VD, gare",
+            "lat": 46.53773,
+            "lon": 6.57757
+          },
+          "departure": "2026-11-11T15:18:00.000Z",
+          "arrival": "2026-11-11T15:21:00.000Z",
+          "service": "Transfer on foot",
+          "serviceName": null,
+          "category": null,
+          "operator": null,
+          "direction": null,
+          "departurePlatform": null,
+          "arrivalPlatform": null
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:30749",
+            "name": "Renens VD, gare",
+            "lat": 46.53773,
+            "lon": 6.57757
+          },
+          "to": {
+            "id": "ch:1:sloid:1214",
+            "name": "Ecublens VD, EPFL",
+            "lat": 46.52217,
+            "lon": 6.56613
+          },
+          "departure": "2026-11-11T15:25:00.000Z",
+          "arrival": "2026-11-11T15:30:00.000Z",
+          "service": "M m1",
+          "serviceName": "m1",
+          "category": "M",
+          "operator": "ojp:151",
+          "direction": "Lausanne, Flon",
+          "departurePlatform": null,
+          "arrivalPlatform": null,
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100122:plan1:2026_ATT2-70-20-Semaine-70-9745271",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:30749:0:1734",
+            "toRef": "ch:1:sloid:1214:0:1892",
+            "fromOrder": 1,
+            "toOrder": 6,
+            "departure": "2026-11-11T15:25:00.000Z",
+            "arrival": "2026-11-11T15:30:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A___2",
+                "text": "Nur 2. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "A___2",
+                "text": "Nur 2. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "walk",
+          "from": {
+            "id": "ch:1:sloid:1214",
+            "name": "Ecublens VD, EPFL",
+            "lat": 46.52217,
+            "lon": 6.56613
+          },
+          "to": {
+            "id": "ch:1:sloid:79233",
+            "name": "Ecublens VD, EPFL (bus)",
+            "lat": 46.52208,
+            "lon": 6.56636
+          },
+          "departure": "2026-11-11T15:30:00.000Z",
+          "arrival": "2026-11-11T15:32:00.000Z",
+          "service": "Transfer on foot",
+          "serviceName": null,
+          "category": null,
+          "operator": null,
+          "direction": null,
+          "departurePlatform": null,
+          "arrivalPlatform": null
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:79233",
+            "name": "Ecublens VD, EPFL (bus)",
+            "lat": 46.52208,
+            "lon": 6.56636
+          },
+          "to": {
+            "id": "ch:1:sloid:88875",
+            "name": "Echandens, centre",
+            "lat": 46.53466,
+            "lon": 6.54109
+          },
+          "departure": "2026-11-11T15:33:00.000Z",
+          "arrival": "2026-11-11T15:45:00.000Z",
+          "service": "B 705",
+          "serviceName": "705",
+          "category": "B",
+          "operator": "ojp:764",
+          "direction": "Echandens, centre",
+          "departurePlatform": "A",
+          "arrivalPlatform": "B",
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100566:plan:5088_705-R-203_1633_3BPS3TRNF",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:79233:0:99254",
+            "toRef": "ch:1:sloid:88875:0:816267",
+            "fromOrder": 1,
+            "toOrder": 9,
+            "departure": "2026-11-11T15:33:00.000Z",
+            "arrival": "2026-11-11T15:45:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:1118",
+            "name": "Renens VD",
+            "lat": 46.53754,
+            "lon": 6.57896
+          },
+          "to": {
+            "id": "ch:1:sloid:1045",
+            "name": "Denges-Echandens",
+            "lat": 46.52896,
+            "lon": 6.5404
+          },
+          "departure": "2026-11-11T15:39:00.000Z",
+          "arrival": "2026-11-11T15:42:00.000Z",
+          "service": "R8",
+          "serviceName": "R8",
+          "category": "R",
+          "operator": "ojp:11",
+          "direction": "Allaman",
+          "departurePlatform": "1",
+          "arrivalPlatform": "1",
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100001:24852-001",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:1118:1:1",
+            "toRef": "ch:1:sloid:1045:2:1",
+            "fromOrder": 1,
+            "toOrder": 2,
+            "departure": "2026-11-11T15:39:00.000Z",
+            "arrival": "2026-11-11T15:42:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91008JR_InfoCall653_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91008JR_InfoCall653_107037_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91008JR_InfoCall653_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91008JR_InfoCall653_107037_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:3000",
+            "name": "Zürich HB",
+            "lat": 47.37846,
+            "lon": 8.53672
+          },
+          "to": {
+            "id": "ch:1:sloid:4300",
+            "name": "Biel/Bienne",
+            "lat": 47.13243,
+            "lon": 7.24307
+          },
+          "departure": "2026-11-11T13:29:00.000Z",
+          "arrival": "2026-11-11T14:43:00.000Z",
+          "service": "IR55",
+          "serviceName": "IR55",
+          "category": "IR",
+          "operator": "ojp:11",
+          "direction": "Biel/Bienne",
+          "departurePlatform": "17",
+          "arrivalPlatform": "4",
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100001:1774-001",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:3000:9:17",
+            "toRef": "ch:1:sloid:4300:3:4",
+            "fromOrder": 1,
+            "toOrder": 6,
+            "departure": "2026-11-11T13:29:00.000Z",
+            "arrival": "2026-11-11T14:43:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_106652_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_106646_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_106641_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_106636_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_109175_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_106652_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_106646_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_106641_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_106636_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91055CH_InfoCall128_109175_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:4300",
+            "name": "Biel/Bienne",
+            "lat": 47.13243,
+            "lon": 7.24307
+          },
+          "to": {
+            "id": "ch:1:sloid:1118",
+            "name": "Renens VD",
+            "lat": 46.53754,
+            "lon": 6.57896
+          },
+          "departure": "2026-11-11T14:48:00.000Z",
+          "arrival": "2026-11-11T15:48:00.000Z",
+          "service": "IC51",
+          "serviceName": "IC51",
+          "category": "IC",
+          "operator": "ojp:11",
+          "direction": "Lausanne",
+          "departurePlatform": "5",
+          "arrivalPlatform": "4",
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100001:1626-001",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:4300:3:5",
+            "toRef": "ch:1:sloid:1118:3:4",
+            "fromOrder": 1,
+            "toOrder": 4,
+            "departure": "2026-11-11T14:48:00.000Z",
+            "arrival": "2026-11-11T15:48:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A__TT",
+                "text": "Neigezug",
+                "scope": "service"
+              },
+              {
+                "code": "A__BZ",
+                "text": "Businesszone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__FZ",
+                "text": "Familienzone ohne Spielplatz",
+                "scope": "service"
+              },
+              {
+                "code": "A__RZ",
+                "text": "Ruhezone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__PH",
+                "text": "Kein Niederflur",
+                "scope": "service"
+              },
+              {
+                "code": "A__WR",
+                "text": "Restaurant",
+                "scope": "service"
+              },
+              {
+                "code": "A___R",
+                "text": "Platzreservierung möglich",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91051BR_InfoCall302_109175_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91051BR_InfoCall302_109111_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91051BR_InfoCall302_109096_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91051BR_InfoCall302_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "A__FS",
+                "text": "Gratis-Internet mit der App SBB FreeSurf",
+                "scope": "service"
+              },
+              {
+                "code": "A__TT",
+                "text": "Neigezug",
+                "scope": "service"
+              },
+              {
+                "code": "A__BZ",
+                "text": "Businesszone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__FZ",
+                "text": "Familienzone ohne Spielplatz",
+                "scope": "service"
+              },
+              {
+                "code": "A__RZ",
+                "text": "Ruhezone in 1. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__PH",
+                "text": "Kein Niederflur",
+                "scope": "service"
+              },
+              {
+                "code": "A__WR",
+                "text": "Restaurant",
+                "scope": "service"
+              },
+              {
+                "code": "A___R",
+                "text": "Platzreservierung möglich",
+                "scope": "service"
+              },
+              {
+                "code": "ojp91051BR_InfoCall302_109175_1",
+                "text": "Aussteigeseite: Rechts",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91051BR_InfoCall302_109111_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91051BR_InfoCall302_109096_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              },
+              {
+                "code": "ojp91051BR_InfoCall302_107098_1",
+                "text": "Aussteigeseite: Links",
+                "scope": "stop"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "walk",
+          "from": {
+            "id": "ch:1:sloid:1118",
+            "name": "Renens VD",
+            "lat": 46.53754,
+            "lon": 6.57896
+          },
+          "to": {
+            "id": "ch:1:sloid:30749",
+            "name": "Renens VD, gare",
+            "lat": 46.53773,
+            "lon": 6.57757
+          },
+          "departure": "2026-11-11T15:48:00.000Z",
+          "arrival": "2026-11-11T15:51:00.000Z",
+          "service": "Transfer on foot",
+          "serviceName": null,
+          "category": null,
+          "operator": null,
+          "direction": null,
+          "departurePlatform": null,
+          "arrivalPlatform": null
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:30749",
+            "name": "Renens VD, gare",
+            "lat": 46.53773,
+            "lon": 6.57757
+          },
+          "to": {
+            "id": "ch:1:sloid:1214",
+            "name": "Ecublens VD, EPFL",
+            "lat": 46.52217,
+            "lon": 6.56613
+          },
+          "departure": "2026-11-11T15:54:00.000Z",
+          "arrival": "2026-11-11T15:59:00.000Z",
+          "service": "M m1",
+          "serviceName": "m1",
+          "category": "M",
+          "operator": "ojp:151",
+          "direction": "Lausanne, Flon",
+          "departurePlatform": null,
+          "arrivalPlatform": null,
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100122:plan1:2026_ATT2-70-20-Semaine-70-9745276",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:30749:0:1734",
+            "toRef": "ch:1:sloid:1214:0:1892",
+            "fromOrder": 1,
+            "toOrder": 6,
+            "departure": "2026-11-11T15:54:00.000Z",
+            "arrival": "2026-11-11T15:59:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A___2",
+                "text": "Nur 2. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "A___2",
+                "text": "Nur 2. Klasse",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        },
+        {
+          "mode": "walk",
+          "from": {
+            "id": "ch:1:sloid:1214",
+            "name": "Ecublens VD, EPFL",
+            "lat": 46.52217,
+            "lon": 6.56613
+          },
+          "to": {
+            "id": "ch:1:sloid:79233",
+            "name": "Ecublens VD, EPFL (bus)",
+            "lat": 46.52208,
+            "lon": 6.56636
+          },
+          "departure": "2026-11-11T15:59:00.000Z",
+          "arrival": "2026-11-11T16:01:00.000Z",
+          "service": "Transfer on foot",
+          "serviceName": null,
+          "category": null,
+          "operator": null,
+          "direction": null,
+          "departurePlatform": null,
+          "arrivalPlatform": null
+        },
+        {
+          "mode": "transit",
+          "from": {
+            "id": "ch:1:sloid:79233",
+            "name": "Ecublens VD, EPFL (bus)",
+            "lat": 46.52208,
+            "lon": 6.56636
+          },
+          "to": {
+            "id": "ch:1:sloid:88875",
+            "name": "Echandens, centre",
+            "lat": 46.53466,
+            "lon": 6.54109
+          },
+          "departure": "2026-11-11T16:03:00.000Z",
+          "arrival": "2026-11-11T16:15:00.000Z",
+          "service": "B 705",
+          "serviceName": "705",
+          "category": "B",
+          "operator": "ojp:764",
+          "direction": "Lonay, parc",
+          "departurePlatform": "A",
+          "arrivalPlatform": "B",
+          "reference": {
+            "journeyRef": "ch:1:sjyid:100566:plan:5094_705-R-201_1703_3BPS3TRNF",
+            "operatingDay": "2026-11-11",
+            "fromRef": "ch:1:sloid:79233:0:99254",
+            "toRef": "ch:1:sloid:88875:0:816267",
+            "fromOrder": 1,
+            "toOrder": 9,
+            "departure": "2026-11-11T16:03:00.000Z",
+            "arrival": "2026-11-11T16:15:00.000Z",
+            "bikeFiltered": true,
+            "attributes": [
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              },
+              {
+                "code": "A__NF",
+                "text": "Niederflureinstieg",
+                "scope": "service"
+              }
+            ]
+          },
+          "rule": {
+            "permission": "allowed",
+            "basis": "ojp-filter",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          }
+        }
+      ]
+    },
+    "details": [
+      {
+        "path": "/api/ojp/tripinfo",
+        "body": {
+          "journeyRef": "ch:1:sjyid:100001:524-001",
+          "operatingDay": "2026-11-11",
+          "fromRef": "ch:1:sloid:3000:500:32",
+          "toRef": "ch:1:sloid:1118:3:4",
+          "fromOrder": 1,
+          "toOrder": 9,
+          "departure": "2026-11-11T13:04:00.000Z",
+          "arrival": "2026-11-11T15:18:00.000Z",
+          "bikeFiltered": true,
+          "attributes": [
+            {
+              "code": "A__WR",
+              "text": "Restaurant",
+              "scope": "service"
+            },
+            {
+              "code": "A__FS",
+              "text": "Gratis-Internet mit der App SBB FreeSurf",
+              "scope": "service"
+            },
+            {
+              "code": "A___R",
+              "text": "Platzreservierung möglich",
+              "scope": "service"
+            },
+            {
+              "code": "A__TT",
+              "text": "Neigezug",
+              "scope": "service"
+            },
+            {
+              "code": "A__BZ",
+              "text": "Businesszone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__FZ",
+              "text": "Familienzone ohne Spielplatz",
+              "scope": "service"
+            },
+            {
+              "code": "A__RZ",
+              "text": "Ruhezone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__PH",
+              "text": "Kein Niederflur",
+              "scope": "service"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_108276_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_107772_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_106652_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_106641_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109175_1",
+              "text": "Aussteigeseite: Rechts",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109111_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109096_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_107098_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "A__WR",
+              "text": "Restaurant",
+              "scope": "service"
+            },
+            {
+              "code": "A__FS",
+              "text": "Gratis-Internet mit der App SBB FreeSurf",
+              "scope": "service"
+            },
+            {
+              "code": "A___R",
+              "text": "Platzreservierung möglich",
+              "scope": "service"
+            },
+            {
+              "code": "A__TT",
+              "text": "Neigezug",
+              "scope": "service"
+            },
+            {
+              "code": "A__BZ",
+              "text": "Businesszone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__FZ",
+              "text": "Familienzone ohne Spielplatz",
+              "scope": "service"
+            },
+            {
+              "code": "A__RZ",
+              "text": "Ruhezone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__PH",
+              "text": "Kein Niederflur",
+              "scope": "service"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_108276_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_107772_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_106652_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_106641_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109175_1",
+              "text": "Aussteigeseite: Rechts",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109111_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109096_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_107098_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "A__WR",
+              "text": "Restaurant",
+              "scope": "service"
+            },
+            {
+              "code": "A__FS",
+              "text": "Gratis-Internet mit der App SBB FreeSurf",
+              "scope": "service"
+            },
+            {
+              "code": "A___R",
+              "text": "Platzreservierung möglich",
+              "scope": "service"
+            },
+            {
+              "code": "A__TT",
+              "text": "Neigezug",
+              "scope": "service"
+            },
+            {
+              "code": "A__BZ",
+              "text": "Businesszone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__FZ",
+              "text": "Familienzone ohne Spielplatz",
+              "scope": "service"
+            },
+            {
+              "code": "A__RZ",
+              "text": "Ruhezone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__PH",
+              "text": "Kein Niederflur",
+              "scope": "service"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_108276_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_107772_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_106652_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_106641_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109175_1",
+              "text": "Aussteigeseite: Rechts",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109111_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109096_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_107098_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "A__WR",
+              "text": "Restaurant",
+              "scope": "service"
+            },
+            {
+              "code": "A__FS",
+              "text": "Gratis-Internet mit der App SBB FreeSurf",
+              "scope": "service"
+            },
+            {
+              "code": "A___R",
+              "text": "Platzreservierung möglich",
+              "scope": "service"
+            },
+            {
+              "code": "A__TT",
+              "text": "Neigezug",
+              "scope": "service"
+            },
+            {
+              "code": "A__BZ",
+              "text": "Businesszone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__FZ",
+              "text": "Familienzone ohne Spielplatz",
+              "scope": "service"
+            },
+            {
+              "code": "A__RZ",
+              "text": "Ruhezone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__PH",
+              "text": "Kein Niederflur",
+              "scope": "service"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_108276_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_107772_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_106652_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_106641_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109175_1",
+              "text": "Aussteigeseite: Rechts",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109111_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_109096_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp91005AR_InfoCall389_107098_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            }
+          ]
+        },
+        "status": 200,
+        "response": {
+          "rule": {
+            "permission": "unknown",
+            "basis": "unassessed",
+            "bikeReservation": "unknown",
+            "reservationUnspecified": true,
+            "notes": [],
+            "attributes": [],
+            "reservationTimetable": {
+              "status": "no-match",
+              "source": {
+                "title": "Swiss HRDF bicycle-reservation timetable",
+                "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+                "checked": "2026-11-02"
+              },
+              "edition": "30.10.2026 20:20:17",
+              "validFrom": "2025-12-14",
+              "validThrough": "2026-12-12"
+            }
+          },
+          "checked": "2026-11-11T08:48:07.829Z",
+          "realtime": {
+            "checkedAt": "2026-11-11T08:48:07.829Z",
+            "providerTimestampVerified": true,
+            "estimatedDeparture": null,
+            "estimatedArrival": null,
+            "departurePlatform": null,
+            "arrivalPlatform": null,
+            "cancelled": false,
+            "departureCancelled": false,
+            "arrivalCancelled": false,
+            "undefinedDelay": false
+          },
+          "formationReference": {
+            "operator": "ojp:11",
+            "evu": "SBBP",
+            "trainNumber": "524",
+            "from": "Zürich HB",
+            "to": "Renens VD",
+            "departure": "2026-11-11T13:04:00.000Z",
+            "arrival": "2026-11-11T15:18:00.000Z",
+            "journeyRef": "ch:1:sjyid:100001:524-001",
+            "operatingDay": "2026-11-11"
+          },
+          "formation": {
+            "status": "matched",
+            "message": "A bicycle-equipped coach runs through your section. Reservation requirements are checked separately against service and operator rules.",
+            "checked": "2026-11-11T08:48:07.887Z",
+            "source": "https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/formationsdaten/",
+            "coaches": [
+              "7",
+              "6",
+              "5",
+              "4",
+              "3",
+              "2"
+            ],
+            "rule": {
+              "permission": "allowed",
+              "basis": "service-rule",
+              "bikeReservation": "unknown",
+              "reservationUnspecified": true,
+              "attributes": [
+                {
+                  "code": "A__VH",
+                  "text": "A bicycle-equipped coach runs through your section. Reservation requirements are checked separately against service and operator rules.",
+                  "scope": "segment"
+                }
+              ],
+              "notes": [
+                "A bicycle-equipped coach runs through your section. Reservation requirements are checked separately against service and operator rules."
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

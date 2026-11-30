@@ -25,6 +25,18 @@ it("closes synchronous and asynchronous failed stages without changing their err
   await assert.rejects(timing.measure("places", async () => { now = 8; throw error; }), e => e === error);
   assert.deepEqual(timing.finish("failed").stages, { solving: { calls: 1, milliseconds: 3 }, places: { calls: 1, milliseconds: 5 } });
 });
+it("separates a selected mixed journey from an earlier transit result and its later bicycle confirmation", () => {
+  let now = 0; const timing = new SearchTiming(() => now);
+  now = 5; timing.result(true, false, true);
+  now = 7; timing.result(true, true, true, true, false);
+  now = 14; timing.result(true, true, true, true, true);
+  now = 30; timing.result(true, true, true, true, true);
+  const result = timing.finish("complete");
+  assert.equal(result.firstTransitMs, 5);
+  assert.equal(result.firstConfirmedTransitMs, 5);
+  assert.equal(result.firstSelectedMixedMs, 7);
+  assert.equal(result.firstConfirmedMixedMs, 14);
+});
 it("measures reading the HTTP body as well as receiving headers without retaining request data", async () => {
   let now = 0; const timing = new SearchTiming(() => now), abort = new AbortController(); bindSearchTiming(abort.signal, timing);
   const data = await fetchJson("https://example.org/private?lat=47.123", abort.signal, 1000, async () => {

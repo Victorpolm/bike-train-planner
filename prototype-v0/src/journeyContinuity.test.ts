@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { it } from "node:test";
 import { emptyJourneyLibrary, saveJourney, parseJourneyLibrary, encodeJourneyLibrary, loadJourneyLibrary, writeJourneyLibrary, JOURNEY_STORAGE_KEY, MAX_SAVED_JOURNEYS } from "./savedJourneys.ts";
 import { reopenJourney } from "./reopenJourney.ts";
-import { navigationTrip, remainingNavigationStops, navigationReplan, type NavigationInput } from "./navigation.ts";
+import { navigationTrip, remainingNavigationStops, navigationReplan, advanceProgress, type NavigationInput } from "./navigation.ts";
 import { withoutBicycle, canFollowWithBicycle } from "./bicycleContinuity.ts";
 import { DEFAULT_OPTIONS, emptyNetwork, validateOptions, metrics } from "./model.ts";
 import { cyclingKey, zeroCycling } from "./cycling.ts";
-import { zeroWalking } from "./walking.ts";
+import { zeroWalking, walkingLimit, withoutWalkingLimit } from "./walking.ts";
+import { preferenceOptions } from "./preferences.ts";
+import { automaticCyclingTrip } from "./uiTripOptions.ts";
 import { walkingJourney } from "./walkingJourney.ts";
 import { requiredVisitLeg, validateRequiredStops } from "./requiredVisits.ts";
 import { solveWaypoints } from "./waypoints.ts";
@@ -33,6 +35,22 @@ it("round-trips exact paths, facility duration, Date objects and resume stage wi
   assert.deepEqual(restored, library); assert.ok(restored.journeys[0].trip.cycling!.arrival instanceof Date);
   assert.equal(restored.journeys[0].stage, 1); assert.equal(restored.journeys[0].trip.cycling!.stops![0].visit.minutes, 7);
 });
+it("serializes unlimited walking explicitly and preserves finite legacy snapshots when planning again", () => {
+  const legacy = saved(), before = encodeJourneyLibrary(legacy);
+  const oldOptions = parseJourneyLibrary(before).journeys[0].trip.options;
+  assert.equal(oldOptions.maxWalkingMinutes, 30);
+  const next = withoutWalkingLimit(oldOptions); validateOptions(next);
+  assert.equal(walkingLimit(next), next.horizonMinutes);
+  assert.equal(preferenceOptions("balanced", "none").maxWalkingMinutes, "unlimited");
+  assert.deepEqual({ ...next, maxWalkingMinutes: 30 }, oldOptions);
+  assert.equal(encodeJourneyLibrary(legacy), before);
+  const t = trip(); t.options = next;
+  const raw = encodeJourneyLibrary(saveJourney(emptyJourneyLibrary(), t, 0, "Unlimited walking", "unlimited", start));
+  assert.match(raw, /"maxWalkingMinutes":"unlimited"/);
+  assert.equal(parseJourneyLibrary(raw).journeys[0].trip.options.maxWalkingMinutes, "unlimited");
+  for (const invalid of [Infinity, NaN, null, "none", 61])
+    assert.throws(() => validateOptions({ ...next, maxWalkingMinutes: invalid as any }), /Walking sections/);
+});
 it("takes an independent snapshot instead of mutating saved routes on subsequent edits", () => {
   const t = trip(), library = saveJourney(emptyJourneyLibrary(), t, 0, "", "one", start);
   t.cycling!.routes![0].points[0].lat = 40; t.cycling!.stops![0].visit.minutes = 99; t.options.maxBikeMinutes = 1;
@@ -47,6 +65,24 @@ it("reopens a dated snapshot without fetching or manufacturing a fresh timetable
   assert.equal(session.client.requests, 0); assert.equal(session.network.edges.size, 0);
   assert.equal(session.cyclingComparison, entry.trip.cycling);
   assert.match([...session.client.warnings].join(" "), /saved itinerary/);
+});
+it("saves bike-only references separately from pickup stops while retaining bicycle availability", () => {
+  const pickup: Place = { label: "Second bicycle parking", lat: 47.05, lon: 8.12 };
+  for (const cyclingPosition of ["anywhere", "end-only"] as const) {
+    const t = trip();
+    t.options = { ...t.options, bicycleAtOrigin: cyclingPosition === "anywhere", takeBikeOnTransit: false, cyclingPosition, bicyclePickup: pickup };
+    // The full bicycle-only path is a reference. Its shape does not visit the
+    // second bicycle, but the original trip's availability must survive saving.
+    const restored = parseJourneyLibrary(encodeJourneyLibrary(
+      saveJourney(emptyJourneyLibrary(), t, 0, "Bike-only reference", cyclingPosition, start),
+    )).journeys[0].trip;
+    assert.deepEqual(restored.options, t.options);
+    assert.deepEqual(restored.waypoints, []);
+    assert.deepEqual(restored.cycling, t.cycling);
+    assert.ok(!remainingNavigationStops(navigationTrip(restored), 0).some(point => point.bicyclePickup));
+    assert.equal(canFollowWithBicycle(restored, null), cyclingPosition === "anywhere",
+      "Opening a saved end-only reference cannot make a bicycle appear at the origin");
+  }
 });
 it("reports blocked or corrupt storage without deleting existing data", () => {
   const bad = loadJourneyLibrary({ getItem: () => "{broken" }); assert.equal(bad.library.journeys.length, 0); assert.match(bad.notice, /not been removed/);
@@ -124,6 +160,22 @@ it("offers a checked direct walk back to the bicycle, with zero transit and zero
   assert.equal(canFollowWithBicycle(t, { place: b, parkedAt: start }), true);
   assert.ok(saveJourney(emptyJourneyLibrary(), t, 0, "Return", "return", start));
 });
+it("keeps unlimited walking after saving, reopening and partly following a long return walk", () => {
+  const network = walkingNetwork(); network.walking!.get(cyclingKey(a, c))!.minutes = 90;
+  const options = withoutBicycle(withoutWalkingLimit(DEFAULT_OPTIONS));
+  const journey = walkingJourney(network, [a, c], start, options)!;
+  assert.ok(journey); assert.equal(journey.totalMinutes, 90);
+  const input = { ...trip(), journey, cycling: null, options };
+  const restored = parseJourneyLibrary(encodeJourneyLibrary(saveJourney(emptyJourneyLibrary(), input, 0, "Return", "return", start))).journeys[0].trip;
+  const nav = navigationTrip(restored), now = +at(45), fix = { ...b, timestamp: now, accuracy: 5 };
+  const progress = advanceProgress(nav.stages[0], fix, null, now)!;
+  assert.ok(progress.highWaterM > 0);
+  const before = JSON.stringify(restored), request = navigationReplan(nav, 0, false, progress, fix, now);
+  assert.equal(request.options.maxWalkingMinutes, "unlimited");
+  assert.equal(request.options.maxBikeMinutes, 0); assert.equal(request.options.bicycleAtOrigin, false);
+  assert.equal(JSON.stringify(restored), before);
+  assert.equal(walkingJourney(network, [a, c], start, { ...options, horizonMinutes: 60 }), null);
+});
 it("walking return keeps visits, arrival deadline, opening hours and per-section limits", () => {
   const n = walkingNetwork(), points = [a, { ...b, visit }, c], o = withoutBicycle(DEFAULT_OPTIONS);
   const j = walkingJourney(n, points, start, { ...o, arriveBy: at(30).toISOString() })!;
@@ -162,15 +214,18 @@ for (const mode of ["baseline", "extended"] as const) {
     assert.ok(result.journeys.every(j => +j.arrival >= +at(50)));
   });
 }
-it("the real acquisition flow publishes a checked walking route without making a bicycle route request", async () => {
+it("the real acquisition flow keeps walking results without inventing a bike-only journey while parked", async () => {
   const seen: string[] = [], updates: number[] = [];
   const result = await plan(a, c, "baseline", withoutBicycle(DEFAULT_OPTIONS), new AbortController().signal, () => {}, s => updates.push(s.baseline.journeys.length), {
     start, gapMs: 0, fetcher: async input => { seen.push(String(input)); return new Response(JSON.stringify({ connections: [] })); },
     walkingFetcher: async input => { seen.push(String(input)); return new Response(JSON.stringify({ code: "Ok", routes: [{ distance: 1600, duration: 1200,
       geometry: { type: "LineString", coordinates: [[a.lon, a.lat], [c.lon, c.lat]] }, legs: [{ steps: [{ mode: "walking" }] }] }] })); },
-    cyclingFetcher: async () => { throw new Error("Bicycle routing must not be used while parked"); },
+    cyclingFetcher: async () => Response.json({ features: [{ geometry: { type: "LineString", coordinates: [[a.lon, a.lat, 400], [c.lon, c.lat, 400]] },
+      properties: { "track-length": 1600, "total-time": 600 } }] }),
   });
-  assert.equal(result.cyclingClient, undefined); assert.equal(result.cyclingComparison, undefined);
+  assert.equal(result.cyclingClient, undefined);
+  assert.equal(result.cyclingComparison, null);
+  assert.equal(result.cyclingStatus, "unavailable");
   assert.ok(result.baseline.journeys.length); assert.ok(updates.some(n => n > 0));
   assert.equal(result.baseline.journeys[0].transitLegs[0].mode, "walk");
   assert.ok(seen.length > 0);
@@ -192,4 +247,40 @@ it("saved mixed timetables retain live identity and scheduled Dates without muta
   assert.equal(JSON.stringify(stored.trip.journey), JSON.stringify(journey)); assert.ok(stored.trip.journey!.transitLegs[0].arrival instanceof Date);
   assert.equal(reopenJourney(stored).savedAt, stored.savedAt);
   assert.equal(remainingNavigationStops(navigationTrip(stored.trip), 0).filter(p => p.visit).length, 1);
+});
+
+it("keeps the origin bicycle available when it accompanies transit but riding is allowed only afterwards", () => {
+  const reference = trip();
+  reference.options = { ...reference.options, bicycleAtOrigin: true, cyclingPosition: "end-only", takeBikeOnTransit: true };
+  assert.equal(canFollowWithBicycle(reference, null), true);
+  reference.options = { ...reference.options, takeBikeOnTransit: false, bicyclePickup: b };
+  assert.equal(canFollowWithBicycle(reference, null), true, "Carriage permission cannot remove the origin bicycle");
+  reference.options = { ...reference.options, bicycleAtOrigin: false };
+  assert.equal(canFollowWithBicycle(reference, null), false);
+});
+
+it("keeps older inferred end-only references inspectable without authorizing a bicycle at the origin", () => {
+  const reference = trip();
+  reference.options = { ...reference.options, bicycleAtOrigin: undefined, cyclingPosition: "end-only", takeBikeOnTransit: false };
+  const stored = saveJourney(emptyJourneyLibrary(), reference, 0, "Old reference", "old", start).journeys[0].trip;
+  assert.equal(stored.options.bicycleAtOrigin, undefined);
+  assert.equal(canFollowWithBicycle(stored, null), false);
+  assert.throws(() => navigationReplan(navigationTrip(stored), 0, false, null, fix(a), +start), /older journey/);
+  assert.throws(() => automaticCyclingTrip(navigationTrip(stored)), /older journey/,
+    "Check the original end-only custody evidence before removing placement");
+  const declared = { ...stored, options: { ...stored.options, bicycleAtOrigin: true } };
+  assert.equal(canFollowWithBicycle(declared, null), true);
+});
+
+it("keeps an old implicit parking snapshot readable without replaying it as a bicycle on transit", () => {
+  const options = { ...DEFAULT_OPTIONS, maxBikeMinutes: 0, maxAccessMinutes: 0, maxEgressMinutes: 0 };
+  const journey = solveWaypoints(transitNetwork(), [a, c], start, options, "baseline").journeys[0];
+  const legacy = { ...trip(), journey: { ...journey, transitLegs: journey.transitLegs.map(leg => ({ ...leg,
+    bicycleOnBoard: undefined, bicycleWithTraveller: undefined })) }, cycling: null, waypoints: [],
+    options: { ...options, bicycleAtOrigin: undefined, takeBikeOnTransit: false, cyclingPosition: "start-only" as const } };
+  const library = { ...emptyJourneyLibrary(), journeys: [{ id: "old-park", name: "Old parking plan", savedAt: start, trip: legacy, stage: 0 }] };
+  const restored = parseJourneyLibrary(encodeJourneyLibrary(library)).journeys[0].trip;
+  assert.equal(canFollowWithBicycle(restored, null), false);
+  assert.throws(() => navigationReplan(navigationTrip(restored), 0, false, null, fix(a), +start), /older journey/);
+  assert.throws(() => automaticCyclingTrip(navigationTrip(restored)), /older journey/);
 });

@@ -1,5 +1,5 @@
 import type { PlaceValue } from "./PlaceInput.tsx";
-import { bicycleStopAction } from "./bicycleAvailability.ts";
+import { bicycleStopAction, requiresBicyclePickup } from "./bicycleAvailability.ts";
 import type { Options } from "./model.ts";
 import type { Place } from "./routing.ts";
 
@@ -11,17 +11,23 @@ export type WaypointInput = {
 };
 
 function placeWithoutBicycleAction(place: Place): Place {
-  const { bicycleAction: _action, ...location } = place;
+  const { bicycleAction: _action, bicyclePickup: _pickup, ...location } = place;
   return location;
 }
 
-/** Restore the form without changing the saved itinerary. */
+/** Restore the form without changing the saved itinerary. Older explicit pickup
+ * locations become visible ordered stops; no location is inferred from a flag. */
 export function restoreWaypointInputs(
   points: readonly Place[],
-  _options: Options,
+  options: Options,
   nextId: () => string,
 ): WaypointInput[] {
   const stops = [...points];
+  const pickup = options.bicyclePickup;
+  if (requiresBicyclePickup(options) && pickup && !stops.some(point =>
+    bicycleStopAction(point) === "collect" && point.lat === pickup.lat && point.lon === pickup.lon)) {
+    stops.push({ ...pickup, bicycleAction: "collect" });
+  }
   return stops.map(point => ({
     id: nextId(),
     value: { text: point.label, place: placeWithoutBicycleAction(point) },

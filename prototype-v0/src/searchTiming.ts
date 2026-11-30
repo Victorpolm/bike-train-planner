@@ -1,8 +1,10 @@
+import { readServerTiming, type ServerTimingTotals } from "./serverTimingMetrics.ts";
 export const TIMING_STAGES = ["places", "setup", "stops", "timetable", "transfers", "cycling", "walking", "network", "queue", "pacing", "reuse", "solving"] as const;
 export type TimingStage = typeof TIMING_STAGES[number];
 export type TimingStatus = "running" | "complete" | "limited" | "cancelled" | "failed";
 export type SearchTimingReport = {
   status: TimingStatus; elapsedMs: number; firstResultMs: number | null; firstTransitMs: number | null;
+  firstConfirmedTransitMs?: number | null; firstSelectedMixedMs?: number | null; firstConfirmedMixedMs?: number | null; server?: ServerTimingTotals;
   stages: Partial<Record<TimingStage, { calls: number; milliseconds: number }>>;
   refreshes: number; reusedRefreshes: number; solverCalls: number;
 };
@@ -16,6 +18,10 @@ export class SearchTiming {
   private status: TimingStatus = "running";
   private firstResult: number | null = null;
   private firstTransit: number | null = null;
+  private firstConfirmedTransit: number | null = null;
+  private firstSelectedMixed: number | null = null;
+  private firstConfirmedMixed: number | null = null;
+  private serverTotals?: ServerTimingTotals;
   private stages: SearchTimingReport["stages"] = {};
   private active = new Set<() => void>();
   private refreshes = 0;
@@ -39,11 +45,22 @@ export class SearchTiming {
   async measure<T>(stage: TimingStage, operation: () => Promise<T>): Promise<T> {
     const end = this.begin(stage); try { return await operation(); } finally { end(); }
   }
-  result(transit: boolean, cycling: boolean) {
+  result(transit: boolean, cycling: boolean, confirmedTransit = false, selectedMixed = false, confirmedMixed = false) {
     if (this.ended !== undefined) return;
     const elapsed = Math.max(0, this.now() - this.started);
     if ((transit || cycling) && this.firstResult === null) this.firstResult = elapsed;
     if (transit && this.firstTransit === null) this.firstTransit = elapsed;
+    if (confirmedTransit && this.firstConfirmedTransit === null) this.firstConfirmedTransit = elapsed;
+    if (selectedMixed && this.firstSelectedMixed === null) this.firstSelectedMixed = elapsed;
+    if (confirmedMixed && this.firstConfirmedMixed === null) this.firstConfirmedMixed = elapsed;
+  }
+  serverResponse(header: string | null) {
+    if (this.ended !== undefined) return;
+    const parsed = readServerTiming(header); if (!parsed) return;
+    const totals = this.serverTotals ??= { responses: 0, durations: {}, counts: {} };
+    totals.responses++;
+    for (const [key, value] of Object.entries(parsed.durations)) totals.durations[key as keyof typeof totals.durations] = (totals.durations[key as keyof typeof totals.durations] ?? 0) + value;
+    for (const [key, value] of Object.entries(parsed.counts)) totals.counts[key as keyof typeof totals.counts] = (totals.counts[key as keyof typeof totals.counts] ?? 0) + value;
   }
   refresh(reused: boolean) { if (this.ended === undefined) { this.refreshes++; this.reused += Number(reused); } }
   solve(count = 1) { if (this.ended === undefined) this.solves += count; }
@@ -56,7 +73,9 @@ export class SearchTiming {
   }
   report(): SearchTimingReport {
     return { status: this.status, elapsedMs: Math.max(0, (this.ended ?? this.now()) - this.started),
-      firstResultMs: this.firstResult, firstTransitMs: this.firstTransit,
+      firstResultMs: this.firstResult, firstTransitMs: this.firstTransit, firstConfirmedTransitMs: this.firstConfirmedTransit,
+      firstSelectedMixedMs: this.firstSelectedMixed, firstConfirmedMixedMs: this.firstConfirmedMixed,
+      ...(this.serverTotals ? { server: { responses: this.serverTotals.responses, durations: { ...this.serverTotals.durations }, counts: { ...this.serverTotals.counts } } } : {}),
       stages: Object.fromEntries(Object.entries(this.stages).map(([key, value]) => [key, { ...value }])),
       refreshes: this.refreshes, reusedRefreshes: this.reused, solverCalls: this.solves };
   }

@@ -1,4 +1,5 @@
 import type { BicycleHandling } from "./bicycleHandling.ts";
+import type { BicycleCapacity } from "./bicycleCapacity.ts";
 import { freshFormation, type FormationEvidence } from "./formation.ts";
 import { profileBikeRule } from "./bikeEligibility.ts";
 import { travelProfileKey, type TravelProfile } from "./travelProfile.ts";
@@ -12,7 +13,10 @@ export type BicycleScope = typeof BICYCLE_SCOPES[number];
 // exact dated service and boarded segment, not just an operator or route family.
 export type BicycleEvidence = {
   permission: "allowed" | "prohibited" | "unknown";
+  capacity?: BicycleCapacity;
   formation?: FormationEvidence;
+  detailCheck?: { status: "checked" | "no-match" | "failed" | "budget-exhausted"; checked?: string };
+  reservationTimetable?: import("./reservationTimetable.ts").ReservationTimetableCheck;
   handling?: BicycleHandling;
   fromId: string; toId: string; departure: string; service: string; operator: string | null;
   source: { title: string; url: string; checked: string };
@@ -78,14 +82,17 @@ export function permissionInputs(leg: TransitLeg): unknown[] {
   // fields/conditions and point mutations must all invalidate a cached verdict.
   // Keep these dependencies aligned whenever a permission rule is extended.
   return [leg.mode, leg.category, leg.operator, leg.service, leg.serviceName, leg.from, leg.to,
+    JSON.stringify(leg.stopIdentities),
     leg.stationArrival?.status, leg.stationArrival?.key, leg.stationArrival?.stationId, leg.stationArrival?.stationIdentityVerified,
     leg.stationDeparture?.status, leg.stationDeparture?.key, leg.stationDeparture?.stationId, leg.stationDeparture?.stationIdentityVerified,
-    leg.ojp?.fromRef, leg.ojp?.toRef, leg.ojp?.operatingDay, leg.departurePlatform, leg.arrivalPlatform,
+    leg.ojp?.fromRef, leg.ojp?.toRef, leg.ojp?.operatingDay, leg.ojp?.journeyRef,
+    leg.ojp?.fromOrder, leg.ojp?.toOrder, leg.ojp?.departure, leg.ojp?.arrival,
+    JSON.stringify(leg.formationReference), leg.departurePlatform, leg.arrivalPlatform,
     leg.realtime?.departurePlatform, leg.realtime?.arrivalPlatform,
     leg.fromId, leg.toId, leg.departure?.getTime(), leg.arrival?.getTime(),
     leg.fromPoint?.lat, leg.fromPoint?.lon, leg.toPoint?.lat, leg.toPoint?.lon,
     freshFormation(e?.formation), JSON.stringify(e?.formation), !!e, e?.permission, e?.fromId, e?.toId, e?.departure, e?.service, e?.operator,
-    JSON.stringify(e?.handling), e?.source.title, e?.source.url, e?.source.checked, ...(e?.conditions ?? [])];
+    JSON.stringify(e?.handling), JSON.stringify(e?.capacity), e?.source.title, e?.source.url, e?.source.checked, ...(e?.conditions ?? [])];
 }
 export function bicyclePermission(leg: TransitLeg, profile?: TravelProfile): Permission {
   const inputs = [...permissionInputs(leg), travelProfileKey(profile)], cached = permissionCache.get(leg);

@@ -6,6 +6,7 @@ import { hillSearch } from "./hills.ts";
 
 /** Use all displayed batches, even when no other objective can produce a card. */
 export function climbingNotice(options: Options, proposals: Pick<Proposal, "categories">[]): string | null {
+  if (options.objectives?.length) return null;
   if (!hillSearch(options) || proposals.some(p => p.categories.includes("Gentlest cycling") || p.categories.includes("Reduce climbing"))) return null;
   return options.hills?.mode === "gentler"
     ? "Gentlest cycling is unavailable: no eligible journey has complete elevation within the time allowance."
@@ -33,7 +34,7 @@ export function recommend(confirmed: Journey[], possible: Journey[], allTransit:
   }
   const signature = (proposals: Proposal[]) => JSON.stringify(proposals.map(p => [p.journey.id, [...p.categories].sort()]).sort());
   const categories = new Set([...merged.values()].flatMap(p => p.categories));
-  const unavailable = requestedObjectives(options).filter(o => ["less-traffic", "fewer-reservations", "cheapest"].includes(o) && !categories.has(objectiveLabels[o]));
+  const unavailable = requestedObjectives(options).filter(o => ["less-traffic", "less-effort", "fewer-reservations", "cheapest"].includes(o) && !categories.has(objectiveLabels[o]));
   return { groups, proposals: [...merged.values()], unavailable, identical: groups.every(g => signature(g.proposals) === signature(groups[0].proposals)) };
 }
 export function compareCycling(journey: Journey, cycling: CyclingComparison): string {

@@ -1,13 +1,27 @@
 import { domesticSwissLeg, swissStopId } from "./transitScope.ts";
-import { swissDateTimeInput } from "./departure.ts";
 export { domesticSwissLeg } from "./transitScope.ts";
-import { normalizeCode as norm, operatorCode } from "./normalization.ts";
+import { normalizeCode as norm, normalizeName, operatorCode } from "./normalization.ts";
+import { swissDateTimeInput } from "./departure.ts";
 import { localOperatorBicycleRule } from "./localTransport.ts";
+import { operationalRuleCurrent } from "./operationalRuleReviews.ts";
+import { ticinoBicycleRule } from "./ticinoBicycleRules.ts";
+import type { ProviderReservationPolicy } from "./providerReservation.ts";
 import type { TransitLeg } from "./routing.ts";
+import type { BicycleCapacity } from "./bicycleCapacity.ts";
 
-export const SOB_BICYCLES = { title: "SOB bicycle carriage", url: "https://unterwegs.sob.ch/de/stories/velotransport", checked: "2026-09-24" };
+export const SOB_BICYCLES = { title: "SOB bicycle carriage", url: "https://unterwegs.sob.ch/de/stories/velotransport", checked: "2026-11-28" };
 export const SOB_RESERVATIONS = { title: "SOB: bicycle reservations are not available",
-  url: "https://kundendienst.sob.ch/de/support/solutions/articles/205000044871-ist-eine-veloreservation-im-voralpen-express-treno-gottardo-aare-linth-alpenrhein-express-m%C3%B6glich-", checked: "2026-09-24" };
+  url: "https://direkt.sob.ch/themen/einblick/unterwegs-im-zug-mit-gepaeck-velo-oder-kinderwagen", checked: "2026-11-28" };
+
+/** SOB explicitly includes S-Bahn. Reviewed scope is ordinary domestic rail;
+ * the review boundary is ours, not an asserted expiry of the operator policy. */
+export function sobRegionalRule(leg: TransitLeg) {
+  return leg.mode === "transit" && operatorCode(leg.operator) === "SOB" && norm(leg.category) === "S"
+    && /^S\s*\d+$/.test(norm(leg.service)) && domesticSwissLeg(leg)
+    && !/replacement|ersatz|remplacement/i.test(`${leg.service} ${leg.serviceName ?? ""}`)
+    && !!leg.departure && !!leg.arrival && Number.isFinite(+leg.departure) && Number.isFinite(+leg.arrival) && +leg.arrival > +leg.departure
+    && operationalRuleCurrent("sob-regional",leg);
+}
 
 // Narrow applicability: these are SOB's named mainline services. Do not apply
 // their rule to replacement buses, another operator, or an unclassified service.
@@ -15,7 +29,7 @@ export const SOB_RESERVATIONS = { title: "SOB: bicycle reservations are not avai
 export function sobMainlineRule(leg: TransitLeg) {
   return leg.mode === "transit" && Number.isFinite(leg.departure?.getTime())
     && operatorCode(leg.operator) === "SOB"
-    && ["IR", "PE"].includes(norm(leg.category));
+    && ["IR", "PE"].includes(norm(leg.category)) && operationalRuleCurrent("sob-mainline",leg);
 }
 
 export const SBB_IR_BICYCLES = { title: "SBB: bicycles on InterRegio services",
@@ -31,24 +45,29 @@ export function sbbInterRegioRule(leg: TransitLeg) {
 type RuleSource = { title: string; url: string; checked: string };
 export type OperatorBicycleRule = {
   permission: "allowed" | "unknown" | "prohibited";
+  reason?: "peak-prohibited" | "peak-conditional" | "peak-hours-unpublished" | "rule-expired";
   reservation: "required" | "not-required" | "unknown";
+  reservationPolicy?: ProviderReservationPolicy;
+  /** Missing reservation information only; unresolved scope must remain false. */
+  reservationUnspecified?: boolean;
+  capacity?: BicycleCapacity;
   ticket: "required";
   source: RuleSource;
   instructions: string[];
 };
 const BLS_BICYCLES: RuleSource = { title: "BLS bicycle tickets and carriage conditions",
-  url: "https://www.bls.ch/en/fahren/fahrgastinformation/velofahrende/velomitnahme", checked: "2026-09-25" };
+  url: "https://www.bls.ch/en/fahren/fahrgastinformation/velofahrende/velomitnahme", checked: "2026-11-28" };
 const RHB_BICYCLES: RuleSource = { title: "RhB Rail & Bike",
-  url: "https://www.rhb.ch/en/transport/rail-bike/", checked: "2026-09-25" };
+  url: "https://www.rhb.ch/en/transport/rail-bike/", checked: "2026-11-28" };
 const ZB_BICYCLES: RuleSource = { title: "Zentralbahn: bicycles on all train lines, no bicycle reservations",
-  url: "https://www.zentralbahn.ch/de/planen/im-zug/bequem-reisen-1", checked: "2026-11-02" };
+  url: "https://www.zentralbahn.ch/de/planen/im-zug/bequem-reisen-1", checked: "2026-11-28" };
 /** Reviewed ordinary rail scope; never applies to replacement buses or foreign legs. */
 export function zentralbahnRail(leg: TransitLeg) {
   return leg.mode === "transit" && operatorCode(leg.operator) === "ZB" && domesticSwissLeg(leg)
     && ["S", "R", "RE", "IR", "PE"].includes(norm(leg.category))
     && !/replacement|ersatz|remplacement/i.test(`${leg.service} ${leg.serviceName ?? ""}`)
     && !!leg.departure && !!leg.arrival && Number.isFinite(+leg.departure) && Number.isFinite(+leg.arrival) && +leg.arrival >= +leg.departure
-    && swissDateTimeInput(leg.departure).slice(0, 10) >= "2026-11-02" && swissDateTimeInput(leg.arrival).slice(0, 10) <= "2026-12-12";
+    && operationalRuleCurrent("zentralbahn",leg);
 }
 export function isSbb(leg: TransitLeg) {
   return operatorCode(leg.operator) === "SBB";
@@ -100,18 +119,44 @@ function easter(year: number) {
   const m = Math.floor((a + 11 * h + 22 * l) / 451), month = Math.floor((h + l - 7 * m + 114) / 31);
   return Date.UTC(year, month - 1, (h + l - 7 * m + 114) % 31 + 1);
 }
+// SBB's 2026 designation table, p13, identifies 900–909 as the ordinary
+// Genève-Aéroport–Lausanne–Bern–Zürich–Chur IC family, without an IC line number:
+// https://company.sbb.ch/content/dam/internet/corporate/downloads/de/sbb-als-geschaeftspartner/flotte-unterhalt/onestopshop/Bezeichnung-der-zuege-2026.pdf.sbbdownload.pdf
+// Boarded-stop scope was checked against 2026 official field 900 (903 on p3):
+// https://widgets.oev-info.ch/publikation/jahresfpl/900.pdf
+// Reviewed 2026-11-29. Do not roll this allocation into a new timetable year.
+const domesticIc900Stops = new Set(["8503000", "8509411", "8509002", "8509000"]); // Zürich HB, Sargans, Landquart, Chur
+function reviewedDomesticIc900(leg: TransitLeg): boolean {
+  const train = leg.formationReference, ref = leg.ojp;
+  if (leg.mode !== "transit" || !isSbb(leg) || norm(leg.category) !== "IC" || norm(leg.service) !== "IC"
+    || leg.serviceName && norm(leg.serviceName) !== "IC" || !train || !ref || !/^90\d$/.test(train.trainNumber)
+    || operatorCode(train.operator) !== "SBB" || train.evu !== "SBBP"
+    || !ref.journeyRef || !ref.fromRef || !ref.toRef || train.journeyRef !== ref.journeyRef || train.operatingDay !== ref.operatingDay
+    || !Number.isInteger(ref.fromOrder) || ref.fromOrder < 1 || !Number.isInteger(ref.toOrder) || ref.toOrder <= ref.fromOrder
+    || !leg.departure || !leg.arrival || !Number.isFinite(+leg.departure) || !Number.isFinite(+leg.arrival)
+    || +leg.arrival <= +leg.departure
+    || Date.parse(train.departure) !== +leg.departure || Date.parse(ref.departure) !== +leg.departure
+    || Date.parse(train.arrival) !== +leg.arrival || Date.parse(ref.arrival) !== +leg.arrival
+    || !normalizeName(leg.from) || !normalizeName(leg.to)
+    || normalizeName(train.from) !== normalizeName(leg.from) || normalizeName(train.to) !== normalizeName(leg.to)) return false;
+  const day = swissDateTimeInput(leg.departure).slice(0, 10);
+  if (day !== ref.operatingDay || day < "2025-12-14" || day > "2026-12-12"
+    || swissDateTimeInput(leg.arrival).slice(0, 10) > "2026-12-12") return false;
+  const from = swissStopId(leg, "departure"), to = swissStopId(leg, "arrival");
+  return !!from && !!to && from !== to && domesticIc900Stops.has(from) && domesticIc900Stops.has(to);
+}
 export function sbbIcReservation(leg: TransitLeg): "required" | "not-required" | "unknown" {
-  if (!leg.departure) return "unknown";
+  if (!leg.departure || !Number.isFinite(+leg.departure)) return "unknown";
   const category = norm(leg.category), line = norm(leg.service).replace(/\s/g, "");
   if (["EC", "ICE", "RJX"].includes(category)) return "required";
   if (category !== "IC") return "not-required";
   // The published all-year exception concerns the international IC corridor, not every service labelled IC4.
   const corridor = new Set(["8503000", "8503006", "8503400"]);
   const from = swissStopId(leg, "departure"), to = swissStopId(leg, "arrival");
-  if (isSbb(leg) && from && to && corridor.has(from) && corridor.has(to) && from !== to && (from === "8503400" || to === "8503400")) return "required";
+  if (from && to && corridor.has(from) && corridor.has(to) && from !== to && (from === "8503400" || to === "8503400")) return "required";
   // IC without a Swiss line identifier could be the year-round international IC.
   // Never infer an exemption merely because both boarded stops are in Switzerland.
-  if (!/^IC(?:1|2|3|5|6|8|21|51|61|81)$/.test(line)) return "unknown";
+  if (!/^IC(?:1|2|3|5|6|8|21|51|61|81)$/.test(line) && !reviewedDomesticIc900(leg)) return "unknown";
   const date = localDate(leg.departure), md = date.month * 100 + date.day;
   if (md < 321 || md > 1031) return "not-required";
   if (["IC2", "IC21", "IC5", "IC51"].includes(line)) return "required";
@@ -128,7 +173,13 @@ export function operatorBicycleRule(leg: TransitLeg): OperatorBicycleRule | null
   if (["EV", "SEV"].includes(category) || /replacement|ersatz|remplacement/i.test(`${leg.service} ${leg.serviceName ?? ""}`)) return null;
   const local = localOperatorBicycleRule(leg);
   if (local) return local;
-  if (zentralbahnRail(leg)) return { permission: "allowed", reservation: "not-required", ticket: "required", source: ZB_BICYCLES,
+  const ticino = ticinoBicycleRule(leg);
+  if (ticino) return ticino;
+  if (sobRegionalRule(leg)) return { permission: "allowed", reservation: "not-required", ticket: "required", source: SOB_RESERVATIONS,
+    capacity: { subjectToSpace: true },
+    instructions: ["Bicycle spaces on SOB S-Bahn trains cannot be reserved. Carriage is subject to available room and the crew’s decision.",
+      "Carry a bicycle ticket or pass, load and unload independently, and keep doors and passageways clear. Dated service restrictions take precedence."] };
+  if (zentralbahnRail(leg)) return { permission: "allowed", reservation: "not-required", ticket: "required", source: ZB_BICYCLES, capacity: { subjectToSpace: true },
     instructions: ["Zentralbahn permits self-loaded bicycles on all its train lines. Bicycle spaces cannot be reserved; carriage depends on available room.",
       "Carry a bicycle ticket, Bike Day Pass or valid annual bike pass. Use the designated bicycle area and load/unload independently."] };
   if (["SZU", "SZU-SZU", "SIHLTAL ZÜRICH UETLIBERG BAHN"].includes(operator)
@@ -137,27 +188,31 @@ export function operatorBicycleRule(leg: TransitLeg): OperatorBicycleRule | null
     return { permission: "prohibited", reservation: "not-required", ticket: "required",
       source: { title: "ZVV: Uitikon Waldegg–Uetliberg bicycle restriction", url: "https://www.zvv.ch/en/travelcards-and-tickets/tickets/self-service-bicycle-transport.html", checked: "2026-09-27" },
       instructions: ["Unfolded bicycles cannot be carried between Uitikon Waldegg and Uetliberg. This rule does not prohibit travel on the lower part of S10 or on S12."] };
-  if (sobMainlineRule(leg)) return { permission: "allowed", reservation: "not-required", ticket: "required", source: SOB_BICYCLES,
+  if (sobMainlineRule(leg)) return { permission: "allowed", reservation: "not-required", ticket: "required", source: SOB_BICYCLES, capacity: { subjectToSpace: true },
     instructions: ["Use a bicycle ticket or pass and the designated bicycle compartment. Load and unload the bicycle yourself.",
       "Bicycle spaces on these SOB services cannot be reserved. Carriage depends on space."] };
-  if (operator === "BLS" && ["S", "R", "RE", "IR", "B", "BUS", "BAT", "SHIP", "BOAT"].includes(category)) {
-    return { permission: "allowed", reservation: "not-required", ticket: "required", source: BLS_BICYCLES,
+  if (operator === "BLS" && ["S", "R", "RE", "IR", "B", "BUS", "BAT", "SHIP", "BOAT"].includes(category) && operationalRuleCurrent("bls",leg)) {
+    const peakUnspecified=["B","BUS","BAT","SHIP","BOAT"].includes(category);
+    return { permission: peakUnspecified?"unknown":"allowed", reason:peakUnspecified?"peak-hours-unpublished":undefined,
+      reservation: "not-required", ticket: "required", source: BLS_BICYCLES, capacity: { subjectToSpace: true },
       instructions: ["A bicycle ticket or pass is required. BLS carries bicycles without reservation, when space permits.",
-        "Load your bicycle yourself; use its designated area and give priority to wheelchairs and pushchairs."] };
+        "Load your bicycle yourself; use its designated area and give priority to wheelchairs and pushchairs.",
+        ...(peakUnspecified?["BLS publishes peak-time restrictions for buses and boats without exact hours. Confirm this departure's carriage permission; no reservation does not establish permission."]:[])] };
   }
   if (operator === "RHB"
     && ["S", "R", "RE", "IR"].includes(category) && domesticSwissLeg(leg)) {
-    return { permission: "allowed", reservation: "unknown", ticket: "required", source: RHB_BICYCLES,
+    return { permission: operationalRuleCurrent("rhb",leg)?"allowed":"unknown", reservation: "unknown", reservationPolicy: operationalRuleCurrent("rhb",leg) ? "no-individual-requirement" : "unreviewed", ticket: "required", source: RHB_BICYCLES, capacity: { subjectToSpace: true },
       instructions: ["Carry your passenger ticket and a bicycle ticket or pass. Load and unload the bicycle yourself in the marked compartment or luggage car.",
         "Be at the loading area in good time. Dated exclusions override this ordinary-service rule; space is limited.",
-        "The general RhB page does not establish the reservation condition for every departure. Check this train's timetable notes."] };
+        "Groups of ten or more cannot self-load bicycles and need separate advance arrangements. This is distinct from an individual bicycle-space reservation."] };
   }
   if (!isSbb(leg) || !domesticSwissLeg(leg) || !["IC", "IR", "RE", "S", "R", "EC", "ICE", "RJX"].includes(category)) return null;
   // During regional rush-hour windows the timetable must establish carriage.
   // Missing regional geography must not create an overbroad permission default.
   const possiblePeakRestriction = ["S", "RE"].includes(category) && overlapsRegionalPeak(leg);
   return { permission: possiblePeakRestriction ? "unknown" : "allowed", ticket: "required",
-    reservation: sbbIcReservation(leg), source: { ...SBB_IR_BICYCLES, title: "SBB bicycle carriage and reservation calendar", checked: "2026-11-01" },
+    reason: possiblePeakRestriction ? "peak-conditional" : undefined,
+    reservation: sbbIcReservation(leg), reservationPolicy: category === "IC" ? "calendar-dependent" : "explicit", capacity: { subjectToSpace: true }, source: { ...SBB_IR_BICYCLES, title: "SBB bicycle carriage and reservation calendar", checked: reviewedDomesticIc900(leg) ? "2026-11-29" : "2026-11-01" },
     instructions: ["Carry a bicycle ticket or pass as well as your passenger ticket or travelcard. Your adult GA does not include bicycle carriage.",
       "Load and unload the bicycle yourself. Use the marked bicycle area, remove bulky luggage and keep doors clear.",
       ...(possiblePeakRestriction ? [regionalBicycleWindow(leg).label + ": limited weekday bicycle carriage in the morning and 16:00–19:00. Missing dated permission remains unknown, not prohibited."] : []),

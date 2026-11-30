@@ -1,36 +1,30 @@
+import InlineHelp from "./InlineHelp";
 import type { TripPreset } from "../tripPresets";
-import {
-  samePersonalSettings,
-  type PersonalSettings,
-  type TravellerLibrary,
-} from "../travellerProfiles";
 
 export default function TripPresetPicker({
   value,
   disabled,
   onChange,
-  library,
-  settings,
-  notice,
-  onSelectProfile,
 }: {
   value: TripPreset;
   disabled: boolean;
   onChange: (preset: TripPreset) => void;
-  library: TravellerLibrary;
-  settings: PersonalSettings;
-  notice: string;
-  onSelectProfile: (id: string) => void;
 }) {
   return (
     <div className="trip-preset-module">
       <fieldset className="trip-presets" disabled={disabled}>
-        <legend>Your trip</legend>
+        <legend className="preference-heading">
+          Trip style
+          <InlineHelp
+            label="About trip styles"
+            text="Commuter compares Fastest and Less effort, with up to 30 minutes cycling, fewer turns and unverified bicycle access included by default. Bikepacking compares Fewer boardings and Relaxed cycling, with no separate cycling cap and verified bicycle access only. Personalized lets you choose the objectives. Adjust trip preferences below; these do not change your saved traveller profile. All secondary goals share the 25% extra-time allowance, capped at 2 hours, relative to the fastest found transit journey."
+          />
+        </legend>
         <div role="group" aria-label="Trip style">
           {(
             [
-              ["commuter", "Commuter", "Time, boardings & cycling"],
-              ["bikepacking", "Bikepacking", "Time, boardings & traffic"],
+              ["commuter", "Commuter", "Fastest & less effort"],
+              ["bikepacking", "Bikepacking", "Fewer boardings & relaxed cycling"],
               ["personalized", "Personalized", "Choose your objectives"],
             ] as const
           ).map(([key, label, hint]) => (
@@ -45,58 +39,7 @@ export default function TripPresetPicker({
             </button>
           ))}
         </div>
-        {library.profiles.length > 0 && (
-          <section className="saved-trip-profiles" aria-label="Saved traveller profiles">
-            <p className="trip-profile-label">Your profiles</p>
-            <div className="trip-profile-cards">
-              {library.profiles.map((profile) => {
-                const active = profile.id === library.activeId;
-                const edited = active && !samePersonalSettings(profile, settings);
-                return (
-                  <button
-                    type="button"
-                    key={profile.id}
-                    aria-pressed={active}
-                    onClick={() => onSelectProfile(profile.id)}
-                  >
-                    <strong>{profile.name}</strong>
-                    <span>
-                      {profile.pace.flatSpeedKmh} km/h ·{" "}
-                      {profile.fare.passenger === "full"
-                        ? "Full fare"
-                        : profile.fare.passenger === "half-fare"
-                          ? "Half Fare"
-                          : "GA"}
-                    </span>
-                    <span className="trip-profile-state">
-                      {edited
-                        ? "Edited for this trip · tap to restore"
-                        : active
-                          ? "Selected profile"
-                          : "Use profile"}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <p className="profile-hint">
-              Applies your rider and ticket settings. Your trip style stays selected.
-            </p>
-          </section>
-        )}
       </fieldset>
-      {notice && (
-        <p className="profile-hint" role="status">
-          {notice}
-        </p>
-      )}
-      <p className="preset-summary">
-        {value === "commuter"
-          ? "Up to 30 min cycling · fewer turns · unverified bike access included"
-          : value === "bikepacking"
-            ? "No separate cycling cap · lower traffic stress · verified bike access only"
-            : "Choose the preferences for this journey below."}
-      </p>
     </div>
   );
 }

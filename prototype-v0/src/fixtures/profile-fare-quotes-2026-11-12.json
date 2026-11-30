@@ -1,0 +1,196 @@
+{
+  "checked": "2026-11-12T12:43:39.564Z",
+  "reports": [
+    {
+      "name": "Reported full journey, default adult",
+      "status": 200,
+      "ms": 7791,
+      "quote": {
+        "status": "quoted",
+        "passenger": {
+          "chf": 51.2,
+          "productId": "125",
+          "product": "Streckenbillett",
+          "flexibility": "flexible",
+          "availability": "unknown"
+        },
+        "bicycle": {
+          "chf": 25.6,
+          "productId": "40245",
+          "product": "Velobillett",
+          "flexibility": "unknown",
+          "availability": "unknown"
+        },
+        "checked": "2026-11-12T12:43:24.820Z",
+        "environment": "test",
+        "traveller": {
+          "age": 30,
+          "travelClass": "second",
+          "passenger": "full"
+        },
+        "itinerarySource": "assembled"
+      },
+      "total": 66.2,
+      "passenger": 51.2,
+      "bicycle": 15,
+      "reservation": 0,
+      "summary": {
+        "price": "CHF 66.20 estimated additional cost",
+        "detail": "Passenger: CHF 51.20 · Bicycle ticket: CHF 15.00 · Bicycle reservation: CHF 0.00. OJP test fare estimate; confirm price and conditions."
+      }
+    },
+    {
+      "name": "ICE age 30 full second",
+      "status": 200,
+      "ms": 2929,
+      "quote": {
+        "status": "quoted",
+        "passenger": {
+          "chf": 9.6,
+          "productId": "84004",
+          "product": "Sparbillett",
+          "flexibility": "train-bound",
+          "availability": "capacity-limited"
+        },
+        "bicycle": {
+          "chf": 5.9,
+          "productId": "40245",
+          "product": "Velobillett",
+          "flexibility": "unknown",
+          "availability": "unknown"
+        },
+        "checked": "2026-11-12T12:43:27.294Z",
+        "environment": "test",
+        "traveller": {
+          "age": 30,
+          "travelClass": "second",
+          "passenger": "full"
+        },
+        "itinerarySource": "retained"
+      },
+      "total": null,
+      "passenger": 9.6,
+      "bicycle": 5.9,
+      "reservation": 2,
+      "summary": {
+        "price": "Total needs a fare quote",
+        "detail": "Passenger: CHF 9.60 · Bicycle ticket: CHF 5.90 · Bicycle reservation: CHF 2.00. Complete journey total unavailable. A flexible total is unavailable; see the separately labelled restricted offer. · OJP test fare estimate; confirm price and conditions."
+      }
+    },
+    {
+      "name": "ICE age 42 Half Fare second",
+      "status": 200,
+      "ms": 3077,
+      "quote": {
+        "status": "quoted",
+        "passenger": {
+          "chf": 5.9,
+          "productId": "125",
+          "product": "Streckenbillett",
+          "flexibility": "flexible",
+          "availability": "unknown"
+        },
+        "bicycle": {
+          "chf": 5.9,
+          "productId": "40245",
+          "product": "Velobillett",
+          "flexibility": "unknown",
+          "availability": "unknown"
+        },
+        "checked": "2026-11-12T12:43:30.250Z",
+        "environment": "test",
+        "traveller": {
+          "age": 42,
+          "travelClass": "second",
+          "passenger": "half-fare"
+        },
+        "itinerarySource": "retained"
+      },
+      "total": null,
+      "passenger": 5.9,
+      "bicycle": 5.9,
+      "reservation": 2,
+      "summary": {
+        "price": "Total needs a fare quote",
+        "detail": "Passenger: CHF 5.90 · Bicycle ticket: CHF 5.90 · Bicycle reservation: CHF 2.00. Complete journey total unavailable. A flexible total is unavailable; see the separately labelled restricted offer. · OJP test fare estimate; confirm price and conditions."
+      }
+    },
+    {
+      "name": "ICE age 42 full first",
+      "status": 200,
+      "ms": 3151,
+      "quote": {
+        "status": "quoted",
+        "passenger": {
+          "chf": 20.2,
+          "productId": "125",
+          "product": "Streckenbillett",
+          "flexibility": "flexible",
+          "availability": "unknown"
+        },
+        "bicycle": {
+          "chf": 5.9,
+          "productId": "40245",
+          "product": "Velobillett",
+          "flexibility": "unknown",
+          "availability": "unknown"
+        },
+        "checked": "2026-11-12T12:43:33.322Z",
+        "environment": "test",
+        "traveller": {
+          "age": 42,
+          "travelClass": "first",
+          "passenger": "full"
+        },
+        "itinerarySource": "retained"
+      },
+      "total": null,
+      "passenger": 20.2,
+      "bicycle": 5.9,
+      "reservation": 2,
+      "summary": {
+        "price": "Total needs a fare quote",
+        "detail": "Passenger: CHF 20.20 · Bicycle ticket: CHF 5.90 · Bicycle reservation: CHF 2.00. Complete journey total unavailable. A flexible total is unavailable; see the separately labelled restricted offer. · OJP test fare estimate; confirm price and conditions."
+      }
+    },
+    {
+      "name": "ICE age 12 full second",
+      "status": 200,
+      "ms": 3134,
+      "quote": {
+        "status": "quoted",
+        "passenger": {
+          "chf": 5.9,
+          "productId": "125",
+          "product": "Streckenbillett",
+          "flexibility": "flexible",
+          "availability": "unknown"
+        },
+        "bicycle": {
+          "chf": 5.9,
+          "productId": "40245",
+          "product": "Velobillett",
+          "flexibility": "unknown",
+          "availability": "unknown"
+        },
+        "checked": "2026-11-12T12:43:36.527Z",
+        "environment": "test",
+        "traveller": {
+          "age": 12,
+          "travelClass": "second",
+          "passenger": "full"
+        },
+        "itinerarySource": "retained"
+      },
+      "total": null,
+      "passenger": 5.9,
+      "bicycle": 5.9,
+      "reservation": 2,
+      "summary": {
+        "price": "Total needs a fare quote",
+        "detail": "Passenger: CHF 5.90 · Bicycle ticket: CHF 5.90 · Bicycle reservation: CHF 2.00. Complete journey total unavailable. A flexible total is unavailable; see the separately labelled restricted offer. · OJP test fare estimate; confirm price and conditions."
+      }
+    }
+  ],
+  "note": "Live integration estimates, not production tariffs. Captured on private version 96 before the restricted-total display fix; original unknown totals retained as evidence."
+}

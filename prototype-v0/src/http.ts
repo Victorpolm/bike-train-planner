@@ -1,4 +1,4 @@
-import { beginTiming } from "./searchTiming.ts";
+import { beginTiming, searchTiming } from "./searchTiming.ts";
 // AbortController works on browsers that do not yet implement AbortSignal.any/timeout.
 // Keep the deadline active while reading the response body, not only its headers.
 export async function fetchJson<T>(url: string | URL, signal: AbortSignal | undefined,
@@ -12,6 +12,7 @@ export async function fetchJson<T>(url: string | URL, signal: AbortSignal | unde
   try {
     if (controller.signal.aborted) throw controller.signal.reason;
     const response = await fetcher(url, { ...init, signal: controller.signal });
+    if (String(url).startsWith("/api/ojp/")) searchTiming(signal)?.serverResponse(response.headers.get("Server-Timing"));
     if (!response.ok) {
       // Status alone is ambiguous: routing services can return HTTP 400 for a
       // timeout as well as a missing path. Bound the diagnostic; the UI never
@@ -52,8 +53,16 @@ export class HttpError extends Error {
   }
 }
 
+// BRouter uses HTTP 400 when its worker is interrupted. This is not evidence
+// of a disconnected cycling network; retain the existing bounded recovery.
+export function routingServiceInterrupted(error: unknown) {
+  return error instanceof HttpError && error.status === 400
+    && /operation killed by thread[- ]priority[- ]watchdog/i.test(error.detail);
+}
+
 export function transientFailure(error: unknown) {
   return error instanceof HttpError ? [408, 429, 500, 502, 503, 504].includes(error.status)
+    || routingServiceInterrupted(error)
     || error.status === 400 && /timeout|timed out|time limit/i.test(error.detail)
     : error instanceof Error && ["TimeoutError", "TypeError", "SyntaxError"].includes(error.name);
 }

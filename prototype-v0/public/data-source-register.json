@@ -3,6 +3,23 @@
   "scope": "Re.route private Swiss beta. API access, data licences and software licences are separate. Unknown rights are not permission. This register is an engineering audit, not legal clearance.",
   "sources": [
     {
+      "id": "official-stop-directory",
+      "source": "SBB Infrastruktur — DiDok service points based on opentransportdata.swiss",
+      "licence": "Dataset-specific SBB Open Data terms. Official catalogue: terms_by / NonCommercialAllowed-CommercialAllowed-ReferenceRequired. Commercial and non-commercial reuse with source attribution; no CC-BY or CC0 designation is asserted.",
+      "attribution": "data.sbb.ch — SBB Infrastruktur; DiDok / opentransportdata.swiss, compiled by the Federal Office of Transport. The metadata also credits the Federal Office of Topography swisstopo. Independent processed stop index: Re.route. Bundled export downloaded 29 November 2026; catalogue data processed 29 November 2026 at 05:05:19 UTC. Runtime refreshes retain their exact source and retrieval timestamps.",
+      "caching": "A checksum-verified compact directory of 54,941 service points is bundled on the server. Bounded background refreshes can replace it with a newer verified edition in one fixed edge-cache entry; one separate fixed small entry records failure cooldown. Local discovery requires both publisher processing and download timestamps to be valid, non-future and below 24 hours old. Missing, invalid, future or stale timestamps cause live fallback. The bundled service-date review window is 29 November–29 December 2026; a verified runtime import retains its own 30-day window and each record’s exact published validity. The browser receives a bounded shortlist, not the whole directory.",
+      "redistribution": "The linked SBB terms permit processing and publication with direct data.sbb.ch attribution and Re.route identified as processor. No authorised-database attribution exemption is assumed. This dataset-specific permission does not establish rights to unrelated Trafimage/INSA facilities or plans.",
+      "limits": "Publisher updates daily. The 24-hour freshness guard remains unchanged. App loads and stop queries can warm an official JSONL refresh in the background; no cron or notification schedule was enabled. Refresh requires edge caching and verified streaming SHA-256 support, checks matching metadata before and after download, and caps duration, bytes and records. Unsupported or failed refresh keeps live fallback. Service-point identity and coordinates do not establish a departure, station access, bicycle permission or fare validity.",
+      "status": "Enabled for bounded Swiss-pilot candidate discovery and relevant border records. Source export and catalogue metadata verified 29 November 2026; linked licence reviewed 28 November 2026. Data access and bicycle-carriage rules remain separate.",
+      "links": [
+        "https://data.sbb.ch/explore/dataset/dienststellen-gemass-opentransportdataswiss/",
+        "https://data.sbb.ch/api/explore/v2.1/catalog/datasets/dienststellen-gemass-opentransportdataswiss",
+        "https://data.sbb.ch/page/licence/",
+        "https://opendata.swiss/de/dataset/haltestellen-des-offentlichen-verkehrs",
+        "https://opentransportdata.swiss/"
+      ]
+    },
+    {
       "id": "official-cycling",
       "source": "SwitzerlandMobility / FEDRO / cantons — cycling routes and closures via geo.admin.ch",
       "licence": "Open Government Data, open use with source attribution (BY); GeoIV Article 21. Applies to the Veloland geometry and closure data. Texts/photos/logos have separate conditions.",
@@ -122,14 +139,15 @@
     {
       "id": "ojp-fare",
       "source": "OJP Fare integration/test system",
-      "licence": "ODMCH/API conditions; integration access does not establish production ticket/fare access.",
-      "attribution": "Provider/test-system source retained in test tooling; reviewed published tariffs use their own citations.",
-      "caching": "Production endpoint disabled; no new test-fare requests from cards or price comparison.",
-      "redistribution": "Integration quotations are not a confirmed production offer or sale. Production arrangements and wording must be resolved before re-enabling.",
-      "limits": "No test quotes shown in the app. Unknown passenger fares stay unknown; reviewed published bicycle/day-pass and limited local tariffs remain.",
-      "status": "Disabled in shipped client and server; parser/integration tests retained.",
+      "licence": "ODMCH terms permit processing and publication with attribution. The public endpoint supplies non-binding integration data, not production purchase prices.",
+      "attribution": "OJP test fare estimate with provider link and retrieval time; published tariffs retain their own sources.",
+      "caching": "Bounded memory caches: successful estimates five minutes, unavailable estimates thirty seconds; shared quota and serialized upstream requests.",
+      "redistribution": "Labelled estimates displayed for the exact selected future Swiss itinerary and traveller. Confirm the final price on SBB/CFF.",
+      "limits": "No claim of production prices, guaranteed ticket availability, or supported pricing for every pass or bicycle configuration.",
+      "status": "Enabled 12 November 2026 following user request and primary-source review; supersedes the previous disabled policy.",
       "links": [
-        "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojp-fare/"
+        "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojp-fare/",
+        "https://opentransportdata.swiss/en/terms-of-use/"
       ]
     },
     {
@@ -241,7 +259,7 @@
       "attribution": "Per-rule original publisher URL, checked date and validity dates.",
       "caching": "Reviewed dated constants/catalogues; source monitoring retrieves private review candidates before renewal. Prices and rule validity are never extended just because a document was downloaded.",
       "redistribution": "No full tariff documents, photographs or website prose redistributed. App estimates and operator purchase offers are distinguished.",
-      "limits": "Bicycle permissions, ticket entitlement, reservation requirement and available space are separate. Normal day-pass prices do not establish every operator/reservation charge. The June 2026 T600 matrix supplies 148 conservative unqualified business-number candidates. Shared reservation inference is limited to ordinary domestic bus/tram services with independently established permission and a successful exact-service conditions check; excluded/ambiguous scope and unknown notes remain unresolved. Review boundary: 12 December 2026.",
+      "limits": "Bicycle permissions, ticket entitlement, reservation requirement and available space are separate. Normal day-pass prices do not establish every operator/reservation charge. The June 2026 T600 matrix supplies 148 conservative unqualified business-number candidates. Shared reservation inference is limited to ordinary domestic bus/tram services with independently established permission and a successful exact-service conditions check; excluded/ambiguous scope and unknown notes remain unresolved. Review boundary: 12 December 2026. Reviewed provider policies are a separate source of reservation defaults across modes, with permission, explicit exceptions and capacity kept separate. FLP S60 and FART domestic bus/R70 clock restrictions were reviewed on 11 November 2026 for travel through 12 December; FART uses the official Ticino holiday calendar. Missing requirements in the positive-only HRDF index do not establish exemptions. On 11 November 2026 the user selected an additional attributed general no-reservation fallback for independently permitted domestic Swiss services without a known exception. Explicit API verdicts, IC/international calendars, selected summer PostBus services, the 2026 TMR Entremont April–October exception and unresolved known policy scope take priority. This broader default is a product inference, not API proof or SBB certification of every operator. MBC bus/funicular reservation advice remains conditional when its unspecified peak restriction leaves carriage uncertain.",
       "status": "Enabled for reviewed national and local scopes. Operator-specific sources take precedence over conflicting generic summaries; unresolved peak hours, trailer fares and group conditions remain explicit.",
       "links": [
         "https://www.sbb.ch/en/offers/bike-day-pass",
@@ -251,7 +269,15 @@
         "https://www.unireso.com/titres-de-transport/",
         "https://www.allianceswisspass.ch/awbf",
         "https://www.allianceswisspass.ch/fr/asp/Telechargements?download=2666",
-        "https://www.zvv.ch/de/allgemeine-seiten/tarif/verbundtarif-und-richtlinien/gepaeck-velo.html"
+        "https://www.zvv.ch/de/allgemeine-seiten/tarif/verbundtarif-und-richtlinien/gepaeck-velo.html",
+        "https://flpsa.ch/index/en/regulation/",
+        "https://fartiamo.ch/en/bicycle/",
+        "https://www4.ti.ch/dfe/de/uil/legge-lavoro/giorni-festivi-in-ticino-1",
+        "https://www.sbb.ch/en/travel-information/individual-needs/travelling-with-bikes/carriage-bikes-train.html",
+        "https://www.mbc.ch/transport-velos",
+        "https://www.postauto.ch/de/hilfe-und-kontakt/kundenservice/velo-und-gepaeck",
+        "https://www.tmrsa.ch/bus-entremont/",
+        "https://mont-bus.ch/"
       ]
     },
     {
@@ -281,6 +307,21 @@
       "links": [
         "https://opentransportdata.swiss/en/cookbook/masterdata-cookbook/business-organisations/",
         "https://data.opentransportdata.swiss/dataset/business-organisation-v2/permalink",
+        "https://opentransportdata.swiss/en/terms-of-use/"
+      ]
+    },
+    {
+      "id": "hrdf-bicycle-reservations",
+      "source": "Swiss national timetable HRDF — bicycle reservation attributes",
+      "licence": "ODMCH timetable terms of use; source attribution retained.",
+      "attribution": "opentransportdata.swiss / SKI; edition and official source shown with matched reservation evidence.",
+      "caching": "Derived positive-only index from 30 October 2026; operating dates 14 December 2025 to 12 December 2026. Bundled in 64 shards, at most eight parsed shards retained per Worker.",
+      "redistribution": "Only extracted reservation calendars, stop identities, times and journey IDs are bundled. No credentials, full raw ZIP or web content.",
+      "limits": "Exact SJYID, operating day, scheduled times and boarded section required. Time-scoped service calendars and unmatched/added journeys are excluded. Absence never means no reservation.",
+      "status": "Enabled for positive reservation requirements; manual reproducible importer. Not a complete reservation or space-availability service.",
+      "links": [
+        "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+        "https://data.opentransportdata.swiss/dataset/timetable-54-2026-hrdf/permalink",
         "https://opentransportdata.swiss/en/terms-of-use/"
       ]
     }

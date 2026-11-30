@@ -51,6 +51,7 @@ export default function DetourPanel({
   onClose,
 }: Props) {
   const followSignedRoutes = context?.options.followSignedRoutes;
+  const rainMode = context?.options.rainMode;
   const [stageId, setStageId] = useState(() => nearestDetourStage(stages, facility)?.id);
   const stage = stages.find((s) => s.id === stageId) ?? stages[0];
   const [visit, setVisit] = useState("5");
@@ -86,6 +87,7 @@ export default function DetourPanel({
       false,
       false,
       followSignedRoutes,
+      rainMode,
     );
     setResult(null);
     onRoutes(null);
@@ -116,7 +118,7 @@ export default function DetourPanel({
       abort.abort();
       onRoutes(null);
     };
-  }, [stage, facility, pace, preference, hills, followSignedRoutes, attempt, onRoutes]);
+  }, [stage, facility, pace, preference, hills, followSignedRoutes, rainMode, attempt, onRoutes]);
   const visitMinutes = Number(visit);
   const validVisit =
     visit.trim() !== "" &&

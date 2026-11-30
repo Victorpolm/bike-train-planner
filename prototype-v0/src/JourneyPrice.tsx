@@ -15,12 +15,9 @@ export default function JourneyPrice({
   const summary = fareCardSummary(legs, profile, online.quote, takeBikeOnTransit);
   return (
     <span className="journey-price">
-      <b>{summary.price.startsWith("CHF") ? `Total · ${summary.price}` : summary.price}</b>
-      {summary.price.startsWith("Passenger") ? (
-        <small>{summary.detail}</small>
-      ) : (
-        !summary.price.startsWith("CHF") && online.message && <small>{online.message}</small>
-      )}
+      <b>{online.message === "Checking online fare…" ? "Checking total price…" : summary.price.startsWith("CHF") ? `Total · ${summary.price}` : summary.price}</b>
+      <small>{summary.detail}</small>
+      {!online.quote && online.message && <small role="status">{online.message}</small>}
     </span>
   );
 }

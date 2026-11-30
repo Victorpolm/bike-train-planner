@@ -14,6 +14,8 @@ import { fareQuery } from "./onlineFare.ts";
 import { DEFAULT_FARE_PROFILE } from "./fares.ts";
 import { plan } from "./api.ts";
 import { OjpClient } from "./ojpClient.ts";
+import { carriageForLeg } from "./bicycleCarriage.ts";
+import { domesticSwissLeg, swissStopId } from "./transitScope.ts";
 import type { Place, TransitLeg } from "./routing.ts";
 
 const signal = new AbortController().signal;
@@ -38,6 +40,17 @@ async function graph(...legs: TransitLeg[]) {
   await new StationTransferClient(api).hydrate(network, signal); return network;
 }
 const both = (n: Awaited<ReturnType<typeof graph>>) => [solve(n, a, d, start, options, "baseline"), solveWaypoints(n, [a, d], start, options, "baseline")];
+
+it("resolves published reservation rules after hydrating official SLOID endpoints", async () => {
+  const input: TransitLeg = {mode:"transit",from:"Luzern",to:"Zürich HB",fromId:"ch:1:sloid:5000",toId:"ch:1:sloid:3000",
+    departure:new Date("2026-11-10T11:00:00Z"),arrival:new Date("2026-11-10T11:45:00Z"),operator:"SBB",category:"IR",service:"IR70",
+    serviceName:null,direction:null,departurePlatform:null,arrivalPlatform:null};
+  const network=emptyNetwork();network.edges.set("sloid",{id:"sloid",from:input.fromId!,to:input.toId!,leg:input});
+  assert.equal(domesticSwissLeg(input),false);assert.equal(carriageForLeg(input).bikeReservation,"unknown");
+  const client=new StationTransferClient(api);await client.hydrate(network,signal);
+  assert.equal(swissStopId(input,"departure"),"8505000");assert.equal(swissStopId(input,"arrival"),"8503000");
+  assert.equal(domesticSwissLeg(input),true);assert.equal(carriageForLeg(input).bikeReservation,"not-required");assert.equal(client.warnings.size,0);
+});
 
 it("loads the uploaded ZIP edition, exact Zürich and Bern platform rules and DIDOK mapping", async () => {
   const [z, b, didok, single] = await query({ ref: "ch:1:sloid:3000:502:42" }, { ref: "ch:1:sloid:7000:6:32" }, { ref: "8503000", platform: "41/42" }, { ref: "8503000", platform: "42" });
@@ -120,7 +133,10 @@ it("keeps a later arrival with a faster platform transfer during dominance pruni
   later.arrivalPlatform = "18";
   later.stationArrival = { ...first.stationArrival!, key: transferEndpointKey({ ref: "8503000", stopId: "8503000", platform: "18" }), id: next.stationDeparture!.id, minimums: { [next.stationDeparture!.id!]: 300 } };
   for (const result of both(network)) {
-    assert.equal(result.journeys.length, 1); assert.deepEqual(result.journeys[0].transitLegs.find(l => l.service === later.service), { ...later, bicycleOnBoard: true, bicycleWithTraveller: true });
+    assert.equal(result.journeys.length, 1);
+    assert.deepEqual(result.journeys[0].transitLegs.filter(l => l.mode === "transit"), [
+      { ...later, bicycleOnBoard: true, bicycleWithTraveller: true }, { ...next, bicycleOnBoard: true, bicycleWithTraveller: true },
+    ]);
   }
 });
 it("counts walking already present, preserves exact OJP priority and resets after cycling", async () => {

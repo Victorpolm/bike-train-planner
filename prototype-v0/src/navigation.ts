@@ -1,12 +1,13 @@
+import { cyclingEffort, cyclingTravelPoints } from "./cycling.ts";
+import { bicycleStopAction, hasBicycleStopActions, hasOriginBicycle, userWaypoints } from "./bicycleAvailability.ts";
 import { bicycleContinuityIssue } from "./bicycleContinuity.ts";
-import { cyclingEffort } from "./cycling.ts";
-import { bicycleStopAction, hasBicycleStopActions, hasOriginBicycle } from "./bicycleAvailability.ts";
 import { cyclingSteps, journeySteps } from "./itinerary.ts";
 import { arrivalTime, departureTime, realtimeKey, realtimeStale, realtimeUnavailable, effectivePlatform } from "./realtime.ts";
 import { boardingCheck } from "./transferTimes.ts";
 import { haversineKm, type CyclingComparison, type Journey, type Place, type Point, type TransitLeg } from "./routing.ts";
 import { usableFix, type LocationFix } from "./locationTracking.ts";
 import type { ModelMode, Options } from "./model.ts";
+import { walkingLimit } from "./walking.ts";
 
 export type NavigationInput = {
   key: string; journey: Journey | null; cycling: CyclingComparison | null;
@@ -14,7 +15,8 @@ export type NavigationInput = {
 };
 export type NavigationStage = {
   mode: TransitLeg["mode"]; title: string; from: string; to: string;
-  minutes: number; ridingMinutes?: number; path: Point[]; distances: number[]; lengthM: number;
+  minutes: number; ridingMinutes?: number; approachWalkingMinutes?: number; approximateStationAccessMetres?: number;
+  path: Point[]; distances: number[]; lengthM: number;
   endGapM: number; endPoint?: Point;
   leg?: TransitLeg; completedVisits: number;
 };
@@ -28,13 +30,13 @@ const distance = (a: Point, b: Point) => haversineKm(a, b) * 1000;
 const legKey = (leg: TransitLeg) => realtimeKey(leg) || JSON.stringify([leg.mode, leg.service, leg.fromId, leg.toId, leg.departure, leg.arrival]);
 
 export function navigationTrip(input: NavigationInput): NavigationTrip {
-  let visits = 0;
+  let visits = 0, visitStartStage = 0;
   const steps = input.journey ? journeySteps(input.journey, input.origin, input.destination).filter(s => s.mode !== "wait")
     : input.cycling ? cyclingSteps(input.cycling, input.origin, input.destination, input.start) : [];
   const stages = steps.map((step, index): NavigationStage => {
     const route = step.cyclingRoute ?? step.leg?.walkingRoute;
     // Never use schematic transit/stop geometry for street progress or warnings.
-    const path = route?.points.length ? [...route.points]
+    const path = step.cyclingRoute?.points.length ? cyclingTravelPoints(step.cyclingRoute) : route?.points.length ? [...route.points]
       : step.leg?.geometryKind === "path" && step.mode !== "transit" ? [...step.leg.geometry ?? []] : [];
     const distances = path.map((_, i) => i ? distance(path[i - 1], path[i]) : 0);
     for (let i = 1; i < distances.length; i++) distances[i] += distances[i - 1];
@@ -47,13 +49,18 @@ export function navigationTrip(input: NavigationInput): NavigationTrip {
       const visit = input.journey.waypoints?.[visits];
       if (visit && step.arrival && +step.arrival >= +visit.arrival && end && distance(end, visit.place) < 100
         && (!visit.place.visit || step.leg?.facilityVisit?.id === visit.place.visit.id
-          || bicycleStopAction(visit.place) && steps.slice(0, index).some(s => s.leg?.facilityVisit?.id === visit.place.visit?.id))
-        && (!bicycleStopAction(visit.place) || step.leg?.bicycleAction === bicycleStopAction(visit.place))) visits++;
+          || bicycleStopAction(visit.place) && steps.slice(visitStartStage, index).some(s => s.leg?.facilityVisit?.id === visit.place.visit?.id))
+        && (!bicycleStopAction(visit.place) || step.leg?.bicycleAction === bicycleStopAction(visit.place))) {
+        visits++; visitStartStage = index + 1;
+      }
     }
     return { mode: step.mode as TransitLeg["mode"], title: step.title, from: step.from ?? "Starting point", to: step.to ?? "Destination",
+      approachWalkingMinutes: step.cyclingRoute?.endpointWalking ? Object.values(step.cyclingRoute.endpointWalking).reduce((n, r) => n + r.minutes, 0) : undefined,
+      approximateStationAccessMetres: step.cyclingRoute?.approximateStationAccess
+        ? Object.values(step.cyclingRoute.approximateStationAccess).reduce((n, metres) => n + metres, 0) : undefined,
       ridingMinutes: step.mode === "bike" ? cyclingEffort(step.cyclingRoute ?? step.leg?.cyclingRoute, route?.minutes ?? (step.arrival && step.departure ? (+step.arrival - +step.departure) / minute : 0)).bike : 0,
       minutes: route?.minutes ?? (step.arrival && step.departure ? Math.max(0, (+step.arrival - +step.departure) / minute) : 0),
-      path, distances, lengthM: distances.at(-1) ?? 0, endGapM: route?.endGapM ?? 0, endPoint: route?.to ?? step.leg?.toPoint, leg: step.leg, completedVisits: visits };
+      path, distances, lengthM: distances.at(-1) ?? 0, endGapM: step.cyclingRoute?.endpointWalking?.end?.endGapM ?? route?.endGapM ?? 0, endPoint: route?.to ?? step.leg?.toPoint, leg: step.leg, completedVisits: visits };
   });
   return { ...input, stages };
 }
@@ -214,7 +221,8 @@ function replanFromStage(trip: NavigationTrip,index:number,onboard:boolean,progr
   if (onboard || trip.stages[index]?.mode === "unknown") throw new Error("Confirm that you have alighted before recalculating from here.");
   const previous = trip.stages.slice(0, index);
   const boardings = previous.filter(s => s.mode === "transit").length;
-  let withBicycle = hasOriginBicycle(trip.options), collectedAt = trip.options.bicycleCollectedAt;
+  let withBicycle = hasOriginBicycle(trip.options);
+  let collectedAt = trip.options.bicycleCollectedAt;
   for (const stage of previous) {
     if (stage.leg?.bicycleAction === "park") { withBicycle = false; collectedAt = undefined; }
     if (stage.leg?.bicycleAction === "collect") { withBicycle = true; collectedAt = stage.leg.toPoint as Place | undefined; }
@@ -237,22 +245,27 @@ function replanFromStage(trip: NavigationTrip,index:number,onboard:boolean,progr
     maxEgressMinutes: Math.max(0, Math.floor(trip.options.maxEgressMinutes - usedEgress)),
     maxIntermediateMinutes: Math.max(0, Math.floor(trip.options.maxIntermediateMinutes - usedIntermediate)),
     maxCyclingTransfers: Math.max(0, (trip.options.maxCyclingTransfers ?? 2) - usedTransfers),
-    maxWalkingMinutes: current?.mode === "walk" ? Math.max(0, Math.floor((trip.options.maxWalkingMinutes ?? 30) - current.minutes * fraction))
+    maxWalkingMinutes: trip.options.maxWalkingMinutes === "unlimited" ? "unlimited" as const
+      : current?.mode === "walk" ? Math.max(0, Math.floor(walkingLimit(trip.options) - current.minutes * fraction))
       : trip.options.maxWalkingMinutes,
     maxBoardings: trip.options.maxBoardings - boardings,
     maxAccessMinutes: boardings ? Math.max(0, Math.floor(Math.min(trip.options.maxAccessMinutes,
       trip.options.maxIntermediateMinutes - usedIntermediate, trip.options.maxEgressMinutes - usedEgress)))
       : Math.max(0, Math.floor(trip.options.maxAccessMinutes - usedAccess)) };
   const remaining = remainingNavigationStops(trip, index);
+  // A completed action changes the new starting state. Merely arriving at its
+  // coordinates does not: the action stage must have been confirmed.
   options = { ...options, bicycleAtOrigin: withBicycle, bicycleCollectedAt: collectedAt,
+    bicyclePickup: remaining.some(p => p.bicyclePickup) ? trip.options.bicyclePickup : undefined,
     maxBoardings: Math.max(0, options.maxBoardings),
     cyclingFinished: !!options.cyclingFinished || trip.options.cyclingPosition === "start-only" && boardings > 0 };
   if (trip.options.cyclingPosition === "end-only" && usedBike > 0) options.maxBoardings = 0;
   if (options.cyclingFinished && (options.minBikeMinutes ?? 0) > 0)
     throw new Error("Your remaining cycling minimum conflicts with cycling only before public transport.");
-  return { origin, destination: trip.destination,
-    waypoints: remaining, options, start: new Date(now), mode: trip.mode,
-    bikeOnly: !trip.journey || withBicycle && !options.cyclingFinished && !hasBicycleStopActions(remaining)
+  const ordinaryRemaining = options.bicyclePickup ? remaining : userWaypoints(remaining);
+  return { origin, destination: trip.destination, waypoints: ordinaryRemaining,
+    options, start: new Date(now), mode: trip.mode,
+    bikeOnly: !trip.journey || withBicycle && !options.cyclingFinished && !hasBicycleStopActions(ordinaryRemaining)
       && (options.takeBikeOnTransit === false || options.maxBoardings === 0) };
 
 }

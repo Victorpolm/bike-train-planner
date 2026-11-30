@@ -1,9 +1,10 @@
-import { bicycleOnTransitLeg } from "./bicycleAvailability.ts";
 import { departureTiming, arrivalTiming } from "./realtime.ts";
 import { carriageForLeg } from "./bicycleCarriage.ts";
+import { reservationCoverage, reservationGap } from "./reservationCoverage.ts";
 import { fareSummary, type FareProfile } from "./fares.ts";
 import type { OnlineFare } from "./onlineFare.ts";
 import type { Journey } from "./routing.ts";
+import { bicycleOnTransitLeg } from "./bicycleAvailability.ts";
 
 /** Deliberately allowlisted: no retained XML, full geometry, GPS, or saved places. */
 export function journeyDataReport(journey: Journey, profile: FareProfile, quote?: OnlineFare, takeBikeOnTransit = true,
@@ -11,10 +12,13 @@ export function journeyDataReport(journey: Journey, profile: FareProfile, quote?
   const fare = fareSummary(journey.transitLegs, profile, quote, takeBikeOnTransit);
   const services = journey.transitLegs.filter(l => l.mode === "transit").map(leg => {
     const rule = carriageForLeg(leg, profile);
+    const withBicycle = bicycleOnTransitLeg(leg, takeBikeOnTransit);
     return { service: leg.service, operator: leg.operator, from: leg.from, to: leg.to, fromId: leg.fromId, toId: leg.toId,
       departure: leg.departure?.toISOString(), arrival: leg.arrival?.toISOString(), journeyRef: leg.ojp?.journeyRef,
-      operatingDay: leg.ojp?.operatingDay, bicycleOnBoard: bicycleOnTransitLeg(leg, takeBikeOnTransit), permission: bicycleOnTransitLeg(leg, takeBikeOnTransit) ? rule.permission : "bicycle-off-transit",
-      reservation: bicycleOnTransitLeg(leg, takeBikeOnTransit) ? rule.bikeReservation : "not-applicable", datedEvidence: rule.evidence ? { permission: rule.evidence.permission, basis: rule.evidence.basis,
+      operatingDay: leg.ojp?.operatingDay, bicycleOnBoard: withBicycle, permission: withBicycle ? rule.permission : "bicycle-off-transit",
+      reservation: withBicycle ? rule.bikeReservation : "not-applicable", reservationGap: withBicycle ? reservationGap(leg, profile) : null,
+      detailCheck: rule.evidence?.detailCheck, reservationTimetable: rule.evidence?.reservationTimetable,
+      datedEvidence: rule.evidence ? { permission: rule.evidence.permission, basis: rule.evidence.basis,
         source: rule.evidence.source, conditions: [...rule.evidence.conditions],
         bikeTicket: rule.evidence.prerequisites?.bikeTicket, bikeReservation: rule.evidence.prerequisites?.bikeReservation } : null,
       operatorSource: rule.permissionSource, reservationSource: rule.reservationSource, ticketSource:rule.ticketSource,
@@ -22,7 +26,9 @@ export function journeyDataReport(journey: Journey, profile: FareProfile, quote?
       departureTransfer: leg.stationDeparture ? { status: leg.stationDeparture.status, feed: leg.stationDeparture.feed, reason: leg.stationDeparture.reason } : null,
       realtime: leg.realtime, departureTiming:departureTiming(leg), arrivalTiming:arrivalTiming(leg) };
   });
-  return { format: "re.route-data-report-v3", feasibility:journey.realtimeStatus??null, recovery:journey.recovery??null, created: new Date().toISOString(), profile: { ...profile }, takeBikeOnTransit,
+  const bicycleLegs = journey.transitLegs.filter(leg => bicycleOnTransitLeg(leg, takeBikeOnTransit));
+  return { format: "re.route-data-report-v3", reservationCoverage: bicycleLegs.length ? reservationCoverage(bicycleLegs, profile) : null,
+    feasibility:journey.realtimeStatus??null, recovery:journey.recovery??null, created: new Date().toISOString(), profile: { ...profile }, takeBikeOnTransit,
     fare: { passenger:fare.passengerPrice, bicycle:fare.bicyclePrice, reservation:fare.reservationPrice, total:fare.totalPrice,
       bikeProduct: fare.bikeProduct, estimated: fare.estimated, published: fare.published, localGuidance:fare.localGuidance, online: quote ?? null }, services,
     cycling: journey.transitLegs.filter(l => l.cyclingRoute).map(l => ({ from: l.from, to: l.to, estimatedMinutes: l.cyclingRoute!.minutes,

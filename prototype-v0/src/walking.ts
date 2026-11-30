@@ -2,12 +2,23 @@ import { cyclingKey, parseCyclingRoute, samePlace, type CyclePoint } from "./cyc
 import { streetRoute } from "./streetRouting.ts";
 import { beginTiming } from "./searchTiming.ts";
 import type { Place, Point, TransitLeg } from "./routing.ts";
+import { requireStreetMode, type StreetStepEvidence } from "./streetMovement.ts";
 
 export const WALKING_SPEED_KMH = 4.5;
+// Retain the numeric default for historical requests that omitted this field.
 export const DEFAULT_WALKING_MINUTES = 30;
+export type WalkingAllowance = number | "unlimited";
+type WalkingOptions = { maxWalkingMinutes?: WalkingAllowance; horizonMinutes: number };
+/** Unlimited adds no user walking cap. The finite journey window still bounds
+ * route checks and candidate acquisition, and keeps missing-path Infinity invalid. */
+export const walkingLimit = (options: WalkingOptions): number => options.maxWalkingMinutes === "unlimited"
+  ? options.horizonMinutes : options.maxWalkingMinutes ?? DEFAULT_WALKING_MINUTES;
+/** New UI requests discard legacy hidden caps without modifying saved snapshots. */
+export const withoutWalkingLimit = <T extends WalkingOptions>(options: T): Omit<T, "maxWalkingMinutes"> & { maxWalkingMinutes: "unlimited" } =>
+  ({ ...options, maxWalkingMinutes: "unlimited" });
 type Located = Point & { id?: string; stopId?: string; name?: string; label?: string };
 export type WalkingRoute = { from: Located; to: Located; minutes: number; distanceKm: number; points: CyclePoint[];
-  startGapM: number; endGapM: number; source: "OSRM foot" | "same place"; fetchedAt: number };
+  startGapM: number; endGapM: number; source: "OSRM foot" | "same place"; fetchedAt: number; streetEvidence?: StreetStepEvidence[] };
 export const zeroWalking = (from: Located, to: Located): WalkingRoute => ({ from, to, minutes: 0, distanceKm: 0,
   points: [], startGapM: 0, endGapM: 0, source: "same place", fetchedAt: Date.now() });
 export function cachedWalking(routes: ReadonlyMap<string, WalkingRoute | null> | undefined, from: Located, to: Located) {
@@ -16,17 +27,18 @@ export function cachedWalking(routes: ReadonlyMap<string, WalkingRoute | null> |
 }
 export function parseWalkingRoute(data: unknown, from: Located, to: Located): WalkingRoute {
   const reply = data as { code?: string; routes?: { distance?: number; duration?: number; geometry?: unknown;
-    legs?: { steps?: { mode?: string }[] }[] }[] };
+    legs?: { steps?: { mode?: string; distance?: number; duration?: number }[] }[] }[] };
   const route = reply?.routes?.[0], steps = route?.legs?.flatMap(leg => leg.steps ?? []) ?? [];
-  if (reply?.code !== "Ok" || !steps.length || steps.some(s => s.mode !== "walking"))
+  if (reply?.code !== "Ok")
     throw new Error("No walking-only street path was returned.");
+  const streetEvidence = requireStreetMode(steps, "walking");
   // Reuse strict geometry/distance/snap validation, not the bicycle timing or
   // terrain classification. A walking link never consumes the cycling budget.
   const checked = parseCyclingRoute({ features: [{ geometry: route!.geometry,
     properties: { "track-length": route!.distance, "total-time": route!.duration } }] }, from, to);
   const minutes = Math.ceil(Math.max(route!.duration! / 60, checked.distanceKm / WALKING_SPEED_KMH * 60) + checked.connectorMinutes);
   return { from, to, minutes, distanceKm: checked.distanceKm, points: checked.points,
-    startGapM: checked.startGapM, endGapM: checked.endGapM, source: "OSRM foot", fetchedAt: Date.now() };
+    startGapM: checked.startGapM, endGapM: checked.endGapM, source: "OSRM foot", fetchedAt: Date.now(), streetEvidence };
 }
 export function walkingLeg(route: WalkingRoute, departure: number, from: Located | Place = route.from, to: Located | Place = route.to): TransitLeg {
   return { mode: "walk", from: from.label ?? ("name" in from ? from.name : undefined) ?? "Starting point",

@@ -39,6 +39,17 @@ describe("journey and candidate map stops", () => {
     assert.deepEqual(pins[1].events.map(e => [e.action, e.boarding]), [["Alight", 1], ["Board", 2]]);
     assert.equal(pins[1].events[1].platform, "N");
   });
+  it("does not put bicycle restrictions on passenger-only map events before collection", () => {
+    const { journey } = recordedJourney();
+    const legs = journey.transitLegs.map((leg, index) => index === 0 ? { ...leg, bicycleOnBoard: false } : leg);
+    const pins = journeyStops({ ...journey, transitLegs: legs });
+    const passengerEvents = pins.flatMap(pin => pin.events).filter(event => event.boarding === 1);
+    assert.equal(passengerEvents.length, 2);
+    assert.ok(passengerEvents.every(event => event.bicycle === "Passenger only · no bicycle on this service"));
+    const laterEvents = pins.flatMap(pin => pin.events).filter(event => event.boarding === 2);
+    assert.ok(laterEvents.every(event => !event.bicycle?.includes("Passenger only")),
+      "Legacy unannotated later services retain their bicycle guidance");
+  });
   it("deduplicates explored stops by ID while preserving both endpoint roles", () => {
     const stop = { id: "s", name: "Station", lat: 47, lon: 8, kind: "bus" };
     const result = exploredStops([stop], [{ ...stop, distanceKm: 1, bikeMinutes: 4 }], [{ ...stop, distanceKm: 2, bikeMinutes: 8 }]);

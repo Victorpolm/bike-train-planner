@@ -104,14 +104,16 @@ describe("recorded Swiss OJP bicycle evidence", () => {
   it("preserves independent searches when TripInfo supplies a new prohibition", async () => {
     const input = boatOn.find(l => l.mode === "transit")!;
     const signal = new AbortController().signal;
-    const fetcher: typeof fetch = async () => Response.json({ legs: [input], checked, warnings: [] });
+    const fetcher: typeof fetch = async (url) => String(url).endsWith("tripinfo")
+      ? Response.json({ rule: interpretBicycleAttributes([]), checked }) : Response.json({ legs: [input], checked, warnings: [] });
     const session = await plan({ ...input.from, label: input.from.name, stopId: input.from.id }, { ...input.to, label: input.to.name, stopId: input.to.id }, "baseline",
       { ...DEFAULT_OPTIONS, maxBikeMinutes: 0, maxAccessMinutes: 0, maxEgressMinutes: 0 }, signal, () => {}, () => {}, {
         start: new Date(Date.parse(input.departure) - 10 * 60_000), gapMs: 0, cyclingClient: null,
         fetcher: async () => { throw new Error("Unexpected fallback"); }, ojpClient: new OjpClient(signal, fetcher),
       });
-    assert.ok(session.confirmed!.baseline.journeys.length); assert.equal(session.client.requests, 2);
+    assert.ok(session.confirmed!.baseline.journeys.length); assert.equal(session.client.requests, 3, "Two search calls plus one reservation-only details check");
     const target = [...session.network.edges.values()][0].leg;
+    assert.equal(target.bicycleEvidence?.detailCheck?.status, "checked");
     updateBicycleEvidence(session, target, withTripInfoRule(target.bicycleEvidence!, interpretBicycleAttributes([attr("A__VN")]), checked), () => {});
     assert.equal(session.confirmed!.baseline.journeys.length, 0); assert.equal(session.baseline.journeys.length, 0);
     assert.ok(session.allTransit!.baseline.journeys.length);

@@ -5,8 +5,9 @@ import { DEFAULT_OPTIONS, type CyclingPosition, type EndpointPreference, type Op
 import type { BicycleScope } from "./bicyclePermission.ts";
 import type { BusPreference } from "./busCarriage.ts";
 import { cyclingDurationOptions, type CyclingAmount } from "./cyclingDuration.ts";
+import type { WalkingAllowance } from "./walking.ts";
 export type CyclingPreference = "less" | "commuter" | "balanced" | "more" | "unrestricted";
-export function preferenceOptions(cycling: CyclingPreference, endpointPreference: EndpointPreference, busPreference: BusPreference = "include-unknown", bicycleScope?: BicycleScope, cyclingPace: CyclingPace = DEFAULT_CYCLING_PACE, cyclingRoutePreference: RoutePreference = "fastest", cyclingPosition: CyclingPosition = "anywhere", hills: HillPreferences = DEFAULT_HILLS, climbOptimization = false, takeBikeOnTransit = true, maxWalkingMinutes = 30, amount?: CyclingAmount, bicycleAtOrigin = true): Options {
+export function preferenceOptions(cycling: CyclingPreference, endpointPreference: EndpointPreference, busPreference: BusPreference = "include-unknown", bicycleScope?: BicycleScope, cyclingPace: CyclingPace = DEFAULT_CYCLING_PACE, cyclingRoutePreference: RoutePreference = "fastest", cyclingPosition: CyclingPosition = "anywhere", hills: HillPreferences = DEFAULT_HILLS, climbOptimization = false, takeBikeOnTransit = true, maxWalkingMinutes: WalkingAllowance = "unlimited", amount?: CyclingAmount): Options {
   const budgets = {
     commuter: { maxBikeMinutes: 30, maxAccessMinutes: 30, maxEgressMinutes: 30, maxIntermediateMinutes: 30 },
     // Share the displayed total across sections without hidden, tighter leg caps.
@@ -17,7 +18,7 @@ export function preferenceOptions(cycling: CyclingPreference, endpointPreference
     unrestricted: { maxBikeMinutes: DEFAULT_OPTIONS.horizonMinutes, maxAccessMinutes: DEFAULT_OPTIONS.horizonMinutes,
       maxEgressMinutes: DEFAULT_OPTIONS.horizonMinutes, maxIntermediateMinutes: DEFAULT_OPTIONS.horizonMinutes },
   };
-  return { ...DEFAULT_OPTIONS, hills: { ...hills }, climbOptimization, ...budgets[cycling], ...(amount ? cyclingDurationOptions(amount) : {}), cyclingPosition, takeBikeOnTransit, bicycleAtOrigin, maxWalkingMinutes,
+  return { ...DEFAULT_OPTIONS, hills: { ...hills }, climbOptimization, ...budgets[cycling], ...(amount ? cyclingDurationOptions(amount) : {}), cyclingPosition, takeBikeOnTransit, maxWalkingMinutes,
     cyclingPace: { ...cyclingPace }, cyclingRoutePreference, endpointPreference, busPreference,
     ...(bicycleScope ? { bicycleScope } : {}) };
 }

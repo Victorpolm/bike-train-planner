@@ -29,7 +29,7 @@ it('uses published Zentralbahn rules for the captured services with no bicycle r
   const fare=fareSummary([leg],profile);assert.equal(fare.bikeChf,15);assert.equal(fare.reservationChf,0);
   assert.equal(fare.minimumVerified,false,'A day pass is available but a cheaper single ticket is not verified');
   assert.equal(fare.passengerChf,null);assert.equal(fare.totalChf,null,'Unknown passenger fares must not become invented totals');
-  const card=fareCardSummary([leg],profile);assert.match(card.price,/Bike ticket.*15.00/);assert.match(card.detail,/Passenger fare needs a quote/);assert.match(card.detail,/Complete journey total unavailable/);
+  const card=fareCardSummary([leg],profile);assert.equal(card.price,"Total needs a fare quote");assert.match(card.detail,/Bicycle ticket: CHF 15.00/);assert.match(card.detail,/Passenger fare needs a quote/);assert.match(card.detail,/Complete journey total unavailable/);
   assert.equal(fareSummary([leg],{...profile,passenger:'ga'}).totalChf,15);
   assert.equal(fareSummary([leg],{...profile,passenger:'ga',annualBikePass:true}).totalChf,0);
  }
@@ -48,9 +48,11 @@ it('applies the rule to S44 independently of a coach symbol and retains stronger
 it('does not extend Zentralbahn rail and pass rules to replacement, foreign, unrelated or stale scope',async()=>{
  const base=(await captured())[0];
  for(const patch of [{operator:'ZBB'},{operator:'Example Zentralbahn partner'},{category:'B'},{category:'SEV'}, {serviceName:'Replacement bus'},
-  {toId:'8000001'},{departure:new Date('2026-12-13T08:00:00Z'),arrival:new Date('2026-12-13T08:20:00Z')}]){
+  {toId:'8000001'},{departure:new Date('2027-02-27T08:00:00Z'),arrival:new Date('2027-02-27T08:20:00Z')}]){
   const leg:TransitLeg={...base,...patch,bicycleEvidence:undefined};
-  assert.equal(carriageForLeg(leg).bikeReservation,'unknown');assert.equal(fareSummary([leg],profile).bikeChf,null);
+  const outside=patch.category==='SEV'||patch.serviceName||patch.toId;
+  assert.equal(carriageForLeg(leg).bikeReservation,outside?'unknown':'not-required');assert.equal(fareSummary([leg],profile).bikeChf,null);
+  if(!outside)assert.equal(carriageForLeg(leg).generalReservationRule?.basis,'default');
  }
 });
 it('prices the bike on a continuous SOB–Zentralbahn journey without inventing the passenger fare',async()=>{
