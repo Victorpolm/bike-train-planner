@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "site_project_id": "appgprj_6a9bdfc1819481918c7085729f869ca9",
+  "destination_repository": "Victorpolm/bike-train-planner",
+  "destination_branch": "sync/site-v118",
+  "pr_number": 3,
+  "destination_prefix": "prototype-v0",
+  "baseline": {
+    "site_version": 118,
+    "source_commit": "ba9ea85a651d0ddfbf0983073eba5d27e1dfdeca",
+    "github_commit": "8fa647a6a39ec5407f31fb3f1fc85ab407e76115",
+    "manifest_path": "docs/migrations/site-v118/manifest.json",
+    "ci_run_url": "https://github.com/Victorpolm/bike-train-planner/actions/runs/46472972823"
+  },
+  "target": {
+    "site_version": 121,
+    "source_commit": "610b68d1659ab50aa4c4559a7fe59969dbe8326e",
+    "plan_path": "docs/migrations/site-v121/plan.json"
+  },
+  "mapping": {
+    "directories": ["src", "server", "public", "scripts", "drizzle", "notices"],
+    "files": [
+      ".env.example", ".gitignore", ".openai/hosting.json", ".prettierrc.json",
+      "index.html", "knip.json", "package-lock.json", "package.json",
+      "tsconfig.app.json", "tsconfig.json", "tsconfig.node.json", "vite.config.ts"
+    ],
+    "deferred_directories": ["project-documentation", "benchmarks"],
+    "deferred_files": ["README.md", "SOURCE.md"]
+  }
+}
