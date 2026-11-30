@@ -1,0 +1,135 @@
+# Re.route Site v118 synchronization — Part 1 handoff
+
+## Scope and authoritative references
+
+Part 1 imports the complete frozen application into `prototype-v0/` on one branch and one draft PR. It does not merge into `main`, publish a Site version, or change the deployed Site. Comprehensive validation and documentation reconciliation remain separate parts.
+
+| Reference | Exact value |
+| --- | --- |
+| GitHub repository | `Victorpolm/bike-train-planner` |
+| Destination branch | `sync/site-v118` |
+| PR target | `main` |
+| Draft PR | [#3](https://github.com/Victorpolm/bike-train-planner/pull/3) |
+| Application import commit | `b125e3c79487f84969d34f2f7187622913d6ff5e` |
+| Fresh GitHub base | `07926e5e0f244893545f4aaa144cd4056e309eed` |
+| Site project | `appgprj_6a9bdfc1819481918c7085729f869ca9` |
+| Frozen Site version | `118` |
+| Frozen source commit | `ba9ea85a651d0ddfbf0983073eba5d27e1dfdeca` |
+| Pre-backport GitHub application baseline | `12a74c2f25e7e2908c82cc3c3bd3ad07202fbd0d` |
+
+The Sites API confirmed that version 118 refers to the frozen source commit above. The import uses its Git source tree, not the compiled deployment archive. A newer Site version must not silently replace this source.
+
+GitHub confirmed the application commit on `sync/site-v118` and draft PR #3 targeting `main`. Its application-commit tree is `26ffc9db21676eea913d5b9d2c4c4fa655b04a15`, matching the prepared import tree. The subsequent handoff/manifest commit belongs to the same branch and PR.
+
+No previous v118 migration directory, branch, PR, or synchronization commit was found at intake. The inspected repository contained earlier narrow feature backports, including cycling preferences and explicit bicycle stop actions. Those are not evidence of a previous complete v118 import.
+
+The repository is the durable source of truth. Read root `AGENTS.md`, `README.md`, `docs/PROJECT_STATE.md`, and `docs/DECISIONS.md`; their historical application descriptions have deliberately not been reconciled in Part 1.
+
+## Imported application and mappings
+
+`manifest.json` is the exact per-file inventory: source/base commits, mappings, hashes, import decisions, intentional differences, preservation artifacts, verification results, and deferred work. Use it instead of inferring completeness from directory names or the PR summary.
+
+| Source content | Destination / treatment |
+| --- | --- |
+| Application `src/`, including tests and fixtures | `prototype-v0/src/` |
+| Server code and required runtime indexes | `prototype-v0/server/` |
+| Public assets and runtime source registers | `prototype-v0/public/` |
+| Application scripts | `prototype-v0/scripts/` |
+| Dependency manifest/lockfile and build configuration | Corresponding paths under `prototype-v0/` |
+| Existing GitHub application README | Retained at `prototype-v0/README.md` |
+| Site project prose and benchmark material | Excluded from the application import; inventoried for later review |
+
+The final application contains **511 files**. It includes **508 source application files**: **505 exact copies** and **3 explicitly merged files**. The remaining three files are the retained GitHub README, the retained GitHub-only routing regression file, and one new focused preservation regression file.
+
+Relative to the fresh GitHub base, application changes comprise **123 added files, 153 modified files, and no deletions**. Existing destination-only files were reviewed and retained. Installation directories, caches, credentials, and build output are not application deliverables.
+
+The excluded-source inventory contains **731 files**: 510 under `project-documentation/`, 219 under `benchmarks/`, and two root prose files. Their per-file hashes and decisions are recorded in the manifest. Do not copy `project-documentation/github-update/` wholesale over authoritative GitHub documentation.
+
+## Intentional preservation differences
+
+Three imported runtime files contain narrow merges of GitHub-only bicycle-custody behavior into v118:
+
+- `prototype-v0/src/App.tsx`: retain the saved parked-bicycle starting state, confirmed-stage availability checks, and explicit action callbacks. Confirming a different bicycle location retains the existing parked-bicycle record. The callback requires the preserved `haversineKm` import.
+- `prototype-v0/src/JourneyNavigation.tsx`: record the explicit park/collect action at its chosen point before advancing navigation.
+- `prototype-v0/src/bicycleContinuity.ts`: evaluate resume eligibility after confirmed action stages, retain a separate parked-bicycle record, and avoid inserting a legacy Site pickup again into the remaining journey.
+
+`prototype-v0/src/bicycleActionRouting.test.ts` is retained unchanged from GitHub. `prototype-v0/src/bicycleNavigationContinuity.test.ts` adds three focused checks for the preservation merge: a passenger prefix toward another bicycle, resumption after collection while retaining the other parked record, and Site legacy-pickup resumption without duplicate collection.
+
+Root data, workflows, instructions, tools, scripts, and existing documentation remain unchanged. In particular, retain `data/transfers/2026-20261125.json`, `2027-20261125.json`, and `index.json`; these are the latest GitHub refresh at the imported base and serve the application's remote transfer lookup.
+
+## Preserved GitHub work for review
+
+`github-preserved/` contains a README, **17 conservative test/script snapshots**, and `application-backports.patch` (**351,636 bytes**). These preserve the baseline versions for review without changing the active v118 test expectations to older product wording.
+
+The patch is the complete application delta from `12a74c2f25e7e2908c82cc3c3bd3ad07202fbd0d` to `07926e5e0f244893545f4aaa144cd4056e309eed`. It covers 63 paths: 55 shared but different from v118, seven already identical, and one GitHub-only. It is an archival comparison, not a patch to apply blindly on top of the import.
+
+Among the snapshots, 31 GitHub test titles are absent from the corresponding v118 files. Different titles do not establish missing semantic coverage. Some older assertions encode superseded UI or model choices; other assertions, especially navigation callbacks and custody confirmation, remain useful. Part 2 must classify and selectively carry forward the relevant coverage.
+
+The conservative snapshot of `check-quality-presentation.mjs` includes a signed-route toggle block already present verbatim in v118. Its inclusion is preservation evidence, not a claim of missing behavior.
+
+## Verification performed in Part 1
+
+| Check | Result and scope |
+| --- | --- |
+| Source provenance | Sites API version/commit match confirmed; frozen Git source inspected |
+| Dependency installation | `npm ci --no-audit --no-fund` passed; 104 packages installed |
+| Runtime versions | Node `24.22.3`; npm `11.19.1` |
+| Initial exact-import build | Passed |
+| Preservation-merge build | Initially failed on the omitted `haversineKm` import; that import was restored |
+| Final `npm run build` | Passed TypeScript, frontend, Worker, and existing prebuild checks |
+| Focused preservation regression | All three new navigation-continuity tests passed |
+| Initial credential-literal pattern scan | 293 files scanned before the preservation merge; no credential literals found |
+| Final inventory / pre-push checks | Recorded in `manifest.json`; verify the committed inventory as below |
+| Automatic PR CI on the application commit | Failed at `npm run format:check`; `src/JourneyPrice.tsx` and `src/PrivacyNotice.tsx` need formatting |
+| Complete test and presentation suites | Deferred to Part 2; no complete green-suite claim |
+| Live-provider, browser, or phone acceptance | Not performed in Part 1 |
+
+Build output reported frontend JavaScript of **1,292.87 kB** and Worker output of **16,133.79 kB**. Vite warned about chunks over 500 kB. Installation also emitted npm proxy/esbuild install-policy notices. These were non-blocking observations, not resolved performance or deployment claims. Generated output is excluded from Git.
+
+Existing GitHub CI configuration is unchanged and runs automatically for application pushes/PRs. [PR CI run 46443939358](https://github.com/Victorpolm/bike-train-planner/actions/runs/46443939358), for application commit `b125e3c79487f84969d34f2f7187622913d6ff5e`, passed `npm ci` and failed at `npm run format:check`. Its logs identify exactly `src/JourneyPrice.tsx` and `src/PrivacyNotice.tsx`, both imported byte-for-byte from frozen v118. Knip, JavaScript/Python tests, presentation scripts, and the CI build were skipped after that failure. Formatting is intentionally left for Part 2; no broad validation was run locally, and the passing local build does not establish a passing CI pipeline.
+
+## Resume from GitHub
+
+Start from the existing authorized branch and draft PR. Do not create another branch or PR, merge, force-push, or change the deployed Site as part of resuming this handoff.
+
+```bash
+git clone https://github.com/Victorpolm/bike-train-planner.git
+cd bike-train-planner
+git fetch origin main sync/site-v118
+git switch sync/site-v118
+git pull --ff-only origin sync/site-v118
+git status --short
+git rev-parse HEAD origin/main
+python3 docs/migrations/site-v118/verify_manifest.py
+```
+
+For an existing checkout, omit cloning and first preserve unrelated local changes. Compare current `origin/main` with the recorded base before deciding whether branch reconciliation is needed. Preserve later work on `sync/site-v118`; do not reset it to the application import commit.
+
+To repeat installation and the Part 1 checks:
+
+```bash
+cd prototype-v0
+npm ci --no-audit --no-fund
+node --test src/bicycleNavigationContinuity.test.ts
+npm run build
+```
+
+Use Node 24, matching the repository CI. Repeating these commands does not complete the deferred validation.
+
+If source reacquisition is needed, request source repository access for the exact Site project above, fetch its Git source without pushing, and check out `ba9ea85a651d0ddfbf0983073eba5d27e1dfdeca` detached. Verify `HEAD` and manifest hashes. Keep credentials in memory; do not retrieve or substitute a compiled deployment archive. No scratch checkout, local session handle, or chat history is required to understand or continue this migration.
+
+## Part 2 — comprehensive validation and preservation review
+
+1. Refresh GitHub branch/PR and CI state, verify the committed manifest, and inspect any changes to `main` since the recorded base. Resolve the confirmed formatting failures in `prototype-v0/src/JourneyPrice.tsx` and `prototype-v0/src/PrivacyNotice.tsx` first, recording these intentional departures from exact v118 source in the manifest; rerun the formatting gate before proceeding to the previously skipped checks.
+2. Run `npm test`, `npm run format:check`, `npm run check:unused`, Python importer tests, every relevant presentation check, and the production build. Record exact failures and their causes; preserve source/runtime data and fixture provenance.
+3. Review all three runtime preservation merges and the retained GitHub-only test. Adapt the archived action/navigation callback checks to v118 and confirm that physical custody changes only after explicit confirmation, including resume and legacy-pickup cases.
+4. Review the remaining archived tests and the backport patch. Distinguish useful independent regressions from coverage already present and assertions superseded by later explicit Site decisions. Do not restore removed product controls solely to satisfy old wording.
+5. Exercise the frozen Zürich HB–Laax regressions and the routing, cycling acquisition, reservation/carriage, budgets, and cancellation paths affected in v118. Separate offline correctness from live-provider timing and permissions evidence.
+6. Review required runtime-index completeness and source validity, credential/output exclusions, application README link drift, and CI coverage, including the previously absent empty-results presentation gate. Any CI changes must preserve existing trigger decisions unless explicitly authorized otherwise.
+7. Commit validated corrections and update this handoff and manifest on the same branch/PR. Leave unresolved questions explicit; do not mark the PR ready or merge merely because the build passes.
+
+## Part 3 — documentation reconciliation and final review
+
+Reconcile root README, `docs/PROJECT_STATE.md`, `docs/DECISIONS.md`, the application README, relevant reports, experiments, CI descriptions, and source links against the frozen Site documentation and validated application. Preserve historical decisions and GitHub-only knowledge; record superseded choices explicitly. Review the excluded benchmark material selectively, without activating an OTP trial or treating archived evidence as a fresh run.
+
+Finish with a reviewable account of imported behavior, validation evidence, intentional differences, and unresolved limits. Merging or changing the deployed Site requires the applicable later instruction; neither occurred in Part 1.
