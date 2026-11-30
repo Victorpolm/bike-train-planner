@@ -39,7 +39,7 @@ The repository is the durable source of truth. Read root `AGENTS.md`, `README.md
 | Existing GitHub application README | Retained at `prototype-v0/README.md` |
 | Site project prose and benchmark material | Excluded from the application import; inventoried for later review |
 
-The final application contains **511 files**. It includes **508 source application files**: **505 exact copies** and **3 explicitly merged files**. The remaining three files are the retained GitHub README, the retained GitHub-only routing regression file, and one new focused preservation regression file.
+The final application contains **511 files**. It includes **508 source application files**: **503 exact copies**, **3 explicitly merged files**, and **2 formatting-only differences** after the bounded follow-up below. The remaining three files are the retained GitHub README, the retained GitHub-only routing regression file, and one new focused preservation regression file.
 
 Relative to the fresh GitHub base, application changes comprise **123 added files, 153 modified files, and no deletions**. Existing destination-only files were reviewed and retained. Installation directories, caches, credentials, and build output are not application deliverables.
 
@@ -86,7 +86,19 @@ The conservative snapshot of `check-quality-presentation.mjs` includes a signed-
 
 Build output reported frontend JavaScript of **1,292.87 kB** and Worker output of **16,133.79 kB**. Vite warned about chunks over 500 kB. Installation also emitted npm proxy/esbuild install-policy notices. These were non-blocking observations, not resolved performance or deployment claims. Generated output is excluded from Git.
 
-Existing GitHub CI configuration is unchanged and runs automatically for application pushes/PRs. [PR CI run 46443939358](https://github.com/Victorpolm/bike-train-planner/actions/runs/46443939358), for application commit `b125e3c79487f84969d34f2f7187622913d6ff5e`, passed `npm ci` and failed at `npm run format:check`. Its logs identify exactly `src/JourneyPrice.tsx` and `src/PrivacyNotice.tsx`, both imported byte-for-byte from frozen v118. Knip, JavaScript/Python tests, presentation scripts, and the CI build were skipped after that failure. Formatting is intentionally left for Part 2; no broad validation was run locally, and the passing local build does not establish a passing CI pipeline.
+Existing GitHub CI configuration is unchanged and runs automatically for application pushes/PRs. [PR CI run 46443939358](https://github.com/Victorpolm/bike-train-planner/actions/runs/46443939358), for application commit `b125e3c79487f84969d34f2f7187622913d6ff5e`, passed `npm ci` and failed at `npm run format:check`. Its logs identify exactly `src/JourneyPrice.tsx` and `src/PrivacyNotice.tsx`, both imported byte-for-byte from frozen v118. Knip, JavaScript/Python tests, presentation scripts, and the CI build were skipped after that failure. At the end of Part 1, formatting was intentionally left for Part 2; the bounded follow-up below now resolves that gate. No broad validation was run locally in Part 1, and the passing local build does not establish a passing CI pipeline.
+
+## 30 November 2026 — bounded formatting follow-up
+
+**Scope:** Resolve only the two recorded formatting failures, update destination hashes and provenance records, and observe one new automatic PR CI run. Comprehensive validation and fixes to other failure categories remain separate work.
+
+**Refreshed intake:** PR #3 remains a draft on `sync/site-v118`, with starting head `0a19988e5c461e2252b389c9f1478bd654fb3798`. Fresh `main` remains the recorded base `07926e5e0f244893545f4aaa144cd4056e309eed`. [Head CI run 46444611315](https://github.com/Victorpolm/bike-train-planner/actions/runs/46444611315) failed at `npm run format:check` for exactly these two files; later gates were skipped. The pre-edit manifest verified all 703 inventoried files and 511 application files.
+
+**Intentional differences:** Locked Prettier `3.9.9`, using the existing configuration, wraps the price-label conditional in `prototype-v0/src/JourneyPrice.tsx` and reflows the quota-storage paragraph in `prototype-v0/src/PrivacyNotice.tsx`. Expressions and rendered wording are unchanged. Their manifest dispositions are now `formatted-source`; destination SHA-256, Git blob SHA-1 and byte sizes are updated programmatically. All frozen-source hashes, source sizes/modes, base hashes, original import references, and the three existing preservation merges remain unchanged. The current source relationship is 503 exact copies + 3 preservation merges + 2 formatting-only differences.
+
+**Local verification:** `npm ci --ignore-scripts --no-audit --no-fund` installed 104 packages into the checkout using a scratch cache; lifecycle scripts were not run. `npm run format:check` passes for all application TSX files. TypeScript `5.9.3` transpilation followed by structural comparison of the emitted JavaScript ASTs matches the starting head for both changed files, including JSX-derived text. The updated manifest verifier passes all 703 inventoried files / 511 application files, and `git diff --check` passes. No additional local full-suite, Knip, presentation, production-build, live-provider or browser acceptance result is claimed by this follow-up.
+
+**CI handoff:** The enclosing commit will be pushed once to this existing branch/PR. Its automatic `Test and build` PR run is pending at commit time. Observe that one new run, report its URL, conclusion and next failing gate, and stop before fixing another failure category. Do not rerun CI or make a second documentation push solely to record its result. The original Part 1 CI/build evidence above remains historical; it is not a result for the follow-up commit.
 
 ## Resume from GitHub
 
@@ -120,7 +132,7 @@ If source reacquisition is needed, request source repository access for the exac
 
 ## Part 2 — comprehensive validation and preservation review
 
-1. Refresh GitHub branch/PR and CI state, verify the committed manifest, and inspect any changes to `main` since the recorded base. Resolve the confirmed formatting failures in `prototype-v0/src/JourneyPrice.tsx` and `prototype-v0/src/PrivacyNotice.tsx` first, recording these intentional departures from exact v118 source in the manifest; rerun the formatting gate before proceeding to the previously skipped checks.
+1. Refresh GitHub branch/PR and CI state, verify the committed manifest, and inspect any changes to `main` since the recorded base. The bounded follow-up above resolves the two formatting failures and records their intentional source differences. Inspect the new automatic PR run for that commit and bound the next task to its first demonstrated failing category before proceeding to other checks.
 2. Run `npm test`, `npm run format:check`, `npm run check:unused`, Python importer tests, every relevant presentation check, and the production build. Record exact failures and their causes; preserve source/runtime data and fixture provenance.
 3. Review all three runtime preservation merges and the retained GitHub-only test. Adapt the archived action/navigation callback checks to v118 and confirm that physical custody changes only after explicit confirmation, including resume and legacy-pickup cases.
 4. Review the remaining archived tests and the backport patch. Distinguish useful independent regressions from coverage already present and assertions superseded by later explicit Site decisions. Do not restore removed product controls solely to satisfy old wording.

@@ -109,9 +109,9 @@ export default function PrivacyNotice() {
           (30 minutes for official parking) and shown as older data for at most seven days.
           Background cleanup removes recognized obsolete or unusable public map records in small
           batches while the app is open. Unknown future formats are preserved; clearing site data
-          removes the browser's stored copies. Quota storage contains
-          provider-key hashes and hourly counters, not journey endpoints; old counters are cleaned
-          when the key is next used and key-clock rows currently have no automatic expiry.
+          removes the browser's stored copies. Quota storage contains provider-key hashes and hourly
+          counters, not journey endpoints; old counters are cleaned when the key is next used and
+          key-clock rows currently have no automatic expiry.
         </p>
         <p>
           <strong>Unconfirmed before external access:</strong> the hosting providers’ log/backup

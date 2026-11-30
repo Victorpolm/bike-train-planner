@@ -4,7 +4,7 @@
   "part": 1,
   "recorded_date": "2026-11-30",
   "status": "application-import-complete-draft-validation-pending",
-  "scope": "Frozen application import, limited install/build checks, GitHub-only preservation, and durable handoff. No merge or Site deployment.",
+  "scope": "Frozen application import, limited install/build checks, GitHub-only preservation, and durable handoff. No merge or Site deployment. Includes the bounded formatting-only follow-up; comprehensive validation remains pending.",
   "source": {
     "project_id": "appgprj_6a9bdfc1819481918c7085729f869ca9",
     "site_version": 118,
@@ -31,7 +31,7 @@
   },
   "summary": {
     "source_application_files": 508,
-    "byte_identical_to_source": 505,
+    "byte_identical_to_source": 503,
     "intentional_source_merges": 3,
     "additional_preservation_regressions": 1,
     "total_application_files": 511,
@@ -40,7 +40,8 @@
     "application_deleted_from_base": 0,
     "source_files_deferred": 731,
     "preserved_repository_files": 175,
-    "preservation_artifacts": 19
+    "preservation_artifacts": 19,
+    "intentional_source_formatting": 2
   },
   "file_mappings": [
     {
@@ -1642,13 +1643,14 @@
       "source_mode": "100644",
       "source_size_bytes": 840,
       "destination_path": "prototype-v0/src/JourneyPrice.tsx",
-      "destination_sha256": "4ac92f6dafe6ef533035bbdd71a50971aaa15b5c08c175219a12c81568f03616",
-      "destination_blob_sha1": "a3c04e634ab555b907df281b00769bf6c82cffc6",
+      "destination_sha256": "26b34060704d80acaae903df8a6d8da6a6004de4847018790c73bd8923b45a16",
+      "destination_blob_sha1": "b14a306c68590a672452b5f7ad9defc3e49c60a6",
       "destination_mode": "100644",
-      "size_bytes": 840,
+      "size_bytes": 900,
       "base_blob_sha1": "620b70b584fc9d6ad903cd08598710e9355008fe",
       "change_from_base": "modified",
-      "disposition": "exact-source"
+      "disposition": "formatted-source",
+      "reason": "Prettier 3.9.9 wraps the existing nested price-label conditional; expressions and emitted JavaScript AST are unchanged."
     },
     {
       "source_path": "src/MapView.tsx",
@@ -1747,13 +1749,14 @@
       "source_mode": "100644",
       "source_size_bytes": 9967,
       "destination_path": "prototype-v0/src/PrivacyNotice.tsx",
-      "destination_sha256": "4a4312fa2570e579a1709df10a5762a5b95e9cf81d6fe3e815770a8225d24b15",
-      "destination_blob_sha1": "77ee576b56150641fc2643b8843e2cd9fe70b2a5",
+      "destination_sha256": "13ab35bee483a94eb46a95015dfc6622739fee1f3b74d73c8c801f1f4c932ed6",
+      "destination_blob_sha1": "b55eb366c116acfabe71b9faf3e01016839ccbb4",
       "destination_mode": "100644",
       "size_bytes": 9967,
       "base_blob_sha1": "589fa82ecd628ddb7ceb4f6aabfd12030a59213b",
       "change_from_base": "modified",
-      "disposition": "exact-source"
+      "disposition": "formatted-source",
+      "reason": "Prettier 3.9.9 reflows the existing quota-storage paragraph; rendered text and emitted JavaScript AST are unchanged."
     },
     {
       "source_path": "src/RefillCoverage.tsx",
@@ -16296,7 +16299,7 @@
       "failed": 0,
       "exit_code": 0
     },
-    "formatting": "Only the two preservation-merge TSX files were formatted; they were already formatted. Full formatting gate deferred and its automatic CI result recorded below.",
+    "formatting": "Part 1 formatted only the preservation-merge TSX files and deferred the full gate. The 2026-11-30 bounded follow-up formats only JourneyPrice.tsx and PrivacyNotice.tsx with locked Prettier 3.9.9; npm run format:check passes for all src/**/*.tsx.",
     "warnings": [
       "Vite frontend chunks exceed 500 kB after minification",
       "npm warned about http-proxy environment configuration",
@@ -16304,13 +16307,15 @@
     ],
     "integrity": {
       "frozen_source_files_accounted_for": 1239,
-      "source_application_exact": 505,
+      "source_application_exact": 503,
       "source_application_merged": 3,
       "all_base_root_files_preserved": true,
       "unintended_deletions": 0,
       "github_application_tree_matches_staged_tree": true,
       "tree_sha": "26ffc9db21676eea913d5b9d2c4c4fa655b04a15",
-      "whitespace": "Active import and preservation snapshots pass git diff --check; the exact archived .patch retains standard blank context-line spaces."
+      "whitespace": "Active import and preservation snapshots pass git diff --check; the exact archived .patch retains standard blank context-line spaces.",
+      "source_application_formatted": 2,
+      "tree_check_scope": "tree_sha and github_application_tree_matches_staged_tree retain the historical Part 1 import verification; source-relationship counts include the formatting-only follow-up."
     },
     "credential_literal_scan": {
       "status": "passed",
@@ -16332,7 +16337,6 @@
       "full Python suite",
       "all presentation checks",
       "Knip",
-      "full format check",
       "live provider validation",
       "browser or phone acceptance",
       "dependency vulnerability audit"
@@ -16349,15 +16353,15 @@
       "prototype-v0/src/JourneyPrice.tsx",
       "prototype-v0/src/PrivacyNotice.tsx"
     ],
-    "source_relation": "Both formatting failures are byte-identical frozen v118 files. Intentionally left for Part 2.",
+    "source_relation": "At the end of Part 1, both formatting failures were byte-identical frozen v118 files and were left for Part 2. The bounded formatting follow-up below resolves those differences without changing frozen-source hashes.",
     "installation": "passed",
     "later_checks": "Knip, JS/Python tests, presentation checks, and CI build were skipped after the format failure. Local final build passed.",
     "workflow_configuration": "unchanged"
   },
   "remaining_tasks": {
     "part2": [
-      "Read HANDOFF, verify this manifest, refresh the existing branch/PR and main",
-      "Fix the two confirmed formatting failures; rerun the existing CI gates",
+      "Read HANDOFF, verify this manifest, and refresh the existing branch/PR and main; the bounded follow-up refreshed head 0a19988 and the unchanged base.",
+      "The two formatting failures are corrected and the full formatting gate passes locally; inspect the new PR CI run for the enclosing commit and scope only its next demonstrated failure before further changes.",
       "Run full JS/Python tests, Knip, presentation checks (including empty-results), and build; diagnose demonstrated failures",
       "Review the three preservation merges and archived GitHub regression coverage without restoring superseded controls",
       "Verify frozen Zurich-Laax cases and affected bicycle-custody, routing, acquisition, reservation, time-budget and cancellation behavior",
@@ -16375,5 +16379,71 @@
     "hash_algorithm": "SHA-256 of raw file bytes; Git blob SHA-1 and executable mode also recorded",
     "does_not_require": "A source checkout, dependency installation, scratch files or chat history",
     "metadata_scope": "The manifest and HANDOFF are protected by their enclosing Git commit rather than self-referential file hashes. Application import commit/tree refer to the preceding completed import commit."
+  },
+  "formatting_follow_up": {
+    "recorded_date": "2026-11-30",
+    "scope": "Only two formatting failures, their destination inventory/records, and observation of one new automatic PR CI run.",
+    "starting_head_sha": "0a19988e5c461e2252b389c9f1478bd654fb3798",
+    "observed_main_sha": "07926e5e0f244893545f4aaa144cd4056e309eed",
+    "refreshed_head_ci": {
+      "commit_sha": "0a19988e5c461e2252b389c9f1478bd654fb3798",
+      "run_id": 46444611315,
+      "run_url": "https://github.com/Victorpolm/bike-train-planner/actions/runs/46444611315",
+      "job_id": 141938541221,
+      "conclusion": "failure",
+      "failed_step": "npm run format:check",
+      "formatting_files": [
+        "prototype-v0/src/JourneyPrice.tsx",
+        "prototype-v0/src/PrivacyNotice.tsx"
+      ],
+      "later_checks": "skipped"
+    },
+    "changed_application_files": [
+      "prototype-v0/src/JourneyPrice.tsx",
+      "prototype-v0/src/PrivacyNotice.tsx"
+    ],
+    "formatter": {
+      "name": "prettier",
+      "version": "3.9.9",
+      "configuration": "prototype-v0/.prettierrc.json"
+    },
+    "format_command": "./node_modules/.bin/prettier --write src/JourneyPrice.tsx src/PrivacyNotice.tsx",
+    "source_provenance": "All original source_* fields, base blob hashes, and frozen source/base/import commit and tree references are unchanged.",
+    "installation": {
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "directory": "prototype-v0",
+      "cache": "explicit scratch cache; not committed",
+      "exit_code": 0,
+      "packages_added": 104,
+      "scope": "Formatter and TypeScript verification dependencies only; lifecycle scripts were not run."
+    },
+    "verification": {
+      "format_check": {
+        "command": "npm run format:check",
+        "directory": "prototype-v0",
+        "exit_code": 0
+      },
+      "manifest": {
+        "command": "python3 docs/migrations/site-v118/verify_manifest.py",
+        "exit_code": 0,
+        "files": 703,
+        "application_files": 511
+      },
+      "behavior_preservation": {
+        "method": "TypeScript 5.9.3 transpileModule with ReactJSX/ES2022/ESNext, then structural comparison of emitted JavaScript ASTs against the starting head, excluding source positions and trivia.",
+        "result": "Both ASTs identical, including JSX-derived text; no application behavior or notice wording changed."
+      },
+      "inventory_metadata": "Recomputed both destination SHA-256 and Git blob SHA-1 values and byte sizes; source fields remain immutable.",
+      "diff_check": {
+        "command": "git diff --check",
+        "exit_code": 0
+      },
+      "limits": "No additional failure category fixed; no new local full-suite, Knip, presentation, build, live-provider or browser acceptance claim."
+    },
+    "post_push_ci": {
+      "workflow": "Test and build",
+      "status": "Pending the automatic PR run for the enclosing commit; observe its result after the single push.",
+      "stop_condition": "Report the run result and next failure, then stop before fixing another failure category. Do not rerun the workflow."
+    }
   }
 }
