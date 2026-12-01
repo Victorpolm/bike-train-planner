@@ -1,5 +1,13 @@
 # Re.route — project state
 
+## 1 December 2026 — transit recovery and bike-first display
+
+**Published:** owner-private Site **v126**, source `6770ca9b7c2216f478f5043fe8c1c047574d5126`, at 21:16:25 Europe/Zurich.
+
+**Fixed:** Commuter no longer hides every feasible transit card when cycling wins its time/effort comparison. A neutral transit option retains the known in-window effort minimum, or the transit time reference when effort evidence is incomplete. The full checked cycling card appears first in every preset, with constraints and explicit map selection preserved. Later departures retain actual labels without inventing effort savings.
+
+**Verified:** 1,433 source tests; 56 rendered App panels, 21 handler and 8 map checks; unchanged 142/889 recorded Bikepacking IDs; TypeScript/frontend/Worker builds. Fresh Witikon–Zürich Leimbach checks retain cycling and transit in both presets; the named Commuter case returns 25-minute cycling plus a 38-minute S24/B70 mixed journey. One stop-directory timeout recovered. Browser/phone interaction remains unverified. Main already displays cycling first; the new selector exists in the newer Site source. Main receives the exact v125→v126 patch and durable evidence, preserving separate draft PR #3. [Full record](TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md).
+
 ## 1 December 2026 — cycling visibility and B441 fallback follow-up
 
 **Published:** owner-private Site **v123**, source `7feca29d3f59f72edb6ea1c9f1de3a38d91a4c50`, at 15:03:40 Europe/Zurich. All 1,402 Site tests, 810 main tests and production builds pass. Post-publication live proof confirms course 844127 and the published-ban override for 844137.

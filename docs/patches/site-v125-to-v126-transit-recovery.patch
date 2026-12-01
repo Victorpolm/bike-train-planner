@@ -1,0 +1,1471 @@
+diff --git a/README.md b/README.md
+index 0feee66..2b2c94a 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,7 @@
+ # Re.route — bike + public transport
+ 
++**1 December — restore transit choices and show cycling first.** Checked cycling is now the first full card across all presets. Commuter retains a neutral transit option when cycling wins and no verified effort-saving alternative survives, including after progressive updates. Explicit selection, bicycle restrictions, hard limits and the existing time allowance remain. **1,433 tests**, 56 rendered panels, 21 handler and 8 map checks pass; production builds pass. [Cause, regressions, live checks and limits](project-documentation/TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md).
++
+ **1 December — Bikepacking compares cycling with transit.** The existing boarding/time and relaxed-cycling goals now include the checked direct ride, with the boarding/time winner selected first. Unclassified rail encounters retain explicit uncertainty and receive the existing conservative crossing cost instead of disabling the comfort comparison. The exact Witikon replay selects a 27-minute ride; two short bus hops remain a distinct, later, lower-discomfort alternative. The stop-index contract now accepts the existing unrestricted search radius. [Reproduction, model, golden journeys and limits](project-documentation/BIKEPACKING_ROUTE_FIX_2026-12-01.md).
+ 
+ <!-- BEGIN BOARDING AUDIT 2026-12-01 -->
+diff --git a/project-documentation/DECISIONS.md b/project-documentation/DECISIONS.md
+index 0aa0a8f..0ef9874 100644
+--- a/project-documentation/DECISIONS.md
++++ b/project-documentation/DECISIONS.md
+@@ -1,5 +1,13 @@
+ # Site-side decisions
+ 
++## 1 December 2026 — transit remains inspectable and cycling is always first
++
++**Latest owner instruction:** a simple search must keep bike + public transport available, and the bike proposal must appear first.
++
++**Decision:** a nonempty feasible Commuter transit pool must produce a selectable transit option even when direct cycling dominates its known effort/time comparison. Preserve the existing transit-relative allowance and choose the known effort-plus-handling minimum, falling back to the transit time reference when effort evidence is incomplete. Use a neutral label unless the benefit is established. Bicycle permission scope and all hard feasibility constraints remain binding.
++
++**Presentation:** show one complete checked cycling card before transit for every preset, including when it is only a qualified comparison. Preserve recommendation eligibility and explicit selection. Later-result paging accepts actual labels for a neutral transit request but does not turn it into an unverified effort benefit. This explicitly supersedes the earlier absence-of-improvement hiding rule and ranking-dependent cycling order; it does not change scoring coefficients, acquisition budgets or the routing engine. [Evidence and verification](TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md).
++
+ ## 1 December 2026 — include direct cycling in both Bikepacking goals
+ 
+ **Decision:** preserve the existing Bikepacking goals and their separate attributes. Apply the existing boarding compromise `extra time + 30 × boardings` to eligible direct and mixed journeys; use that winner as the initial selection. Independently retain the minimum finite additive mapped-discomfort winner, merging coincident winners. A distinct comfort result states its estimated score improvement and boarding/time cost. If cycling wins both goals, a neutrally labelled checked transit option can remain inspectable. Explicit user selection takes precedence over the initial default.
+diff --git a/project-documentation/EXPERIMENTS.md b/project-documentation/EXPERIMENTS.md
+index 3e777da..a986340 100644
+--- a/project-documentation/EXPERIMENTS.md
++++ b/project-documentation/EXPERIMENTS.md
+@@ -1,5 +1,13 @@
+ # Site experiments and golden journeys
+ 
++## 2026-12-01 — transit retention and bike-first presentation
++
++Regression cases preserve transit when cycling is faster and easier, when burdens tie, when cycling/transit elevation is incomplete, and when a later faster transit reference tightens the existing window. Arrive-by, excluded bicycle scopes, riding/boarding/horizon limits and absent transit remain negative cases. Eight assertions fail before the selector repair; the full repaired suite passes 1,433 tests.
++
++The actual-App harness checks one full cycling card first across all three presets and desktop/phone layout states, including progressive loading, later batches and retained explicit transit/cycling selection. It verifies neutral transit paging and strict benefit labels: 56 panels, 21 handlers and 8 map checks. Existing Witikon captured-graph replay preserves all 142/889 journey IDs and Bikepacking choices. A fresh ETH Hönggerberg–Stadelhofen search for 2 December at 07:30 returns 21-minute cycling and 32-minute B80+S3 transit, with 22 requests and zero errors; no browser-latency claim is made. [Inputs, release evidence and limits](TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md).
++
++Fresh clarified-corridor checks also retain both modes: named Witikon→Zürich Leimbach gives 25-minute cycling plus 38-minute S24/B70 transit under Commuter; the earlier map-point Bikepacking query retains 27-minute cycling plus a 38-minute B91/B31 mixed alternative. The latter's diagnostic serialization failure was recovered from the saved graph with exact 513-ID parity; request-error/timing claims are withheld. See the new report for inputs, one recovered stop-index timeout, and browser limitations.
++
+ ## 2026-12-01 — Witikon Bikepacking, direct cycling and short bus hops
+ 
+ Exact input: `(47.36055, 8.58821)` → `(47.33104, 8.51371)`, 1 December 2026 16:23 Europe/Zurich, Bikepacking, 30 km/h, no electric assist (assumption), confirmed bicycle permission. Two v124 captures used the existing 90-second action limits: 48 requests initially, 44 on continuation. The reported B701 identity was not reproduced; the same failure pattern was a one-minute B91 hop from Buchholz to Zentrum Witikon.
+diff --git a/project-documentation/PROJECT_STATE.md b/project-documentation/PROJECT_STATE.md
+index afe6dab..5e1d14f 100644
+--- a/project-documentation/PROJECT_STATE.md
++++ b/project-documentation/PROJECT_STATE.md
+@@ -1,5 +1,13 @@
+ # Site project state
+ 
++## 1 December 2026 — restore transit and put checked cycling first
++
++**Observed:** the v125 Commuter selector could retain feasible transit internally but hide every transit card when cycling won its time/burden comparison. Ranking-dependent UI placement also put nonwinning cycling after transit.
++
++**Changed:** retain a neutral in-window transit option if no demonstrated benefit alternative remains; use the known effort-plus-handling transit minimum or the fastest feasible transit when effort is incomplete. Show the full checked cycling card first for every preset, preserving explicit map selection, truthful labels and constraints. Later departures retain neutral transit under their actual labels. This supersedes earlier rules that could hide dominated transit or place cycling after a preset winner.
++
++**Verified:** 1,433 source tests, 56 rendered App panels, 21 handlers, 8 map checks, exact 142/889 Bikepacking replay IDs and production builds pass. Fresh ETH Hönggerberg–Stadelhofen API acquisition returns cycling and transit with zero request errors. Browser/phone interaction remains unverified; the preview relay is unavailable and the live browser requires sign-in. Main's older app already displays cycling first; its durable record receives an exact Site patch without altering the separate migration. [Full record](TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md).
++
+ ## 1 December 2026 — complete the Bikepacking route fix
+ 
+ **Observed:** the reported coordinates/time reproduced a one-minute B91 hop, not the originally reported B701 identity. The v124 preferred direct route took 25 minutes; an already acquired 27-minute path was excluded from comfort comparison because both had unclassified rail details. Both bounded captures retained direct cycling and reproduced all recorded solver IDs (142 initial; 889 after continuation).
+diff --git a/project-documentation/TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md b/project-documentation/TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md
+new file mode 100644
+index 0000000..a0dd55c
+--- /dev/null
++++ b/project-documentation/TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md
+@@ -0,0 +1,49 @@
++# Restore transit choices and show cycling first — 1 December 2026
++
++## Request and source boundary
++
++The owner reports that a simple search no longer returns bike + public transport and explicitly requires the bicycle proposal to appear first. The repair starts from deployed Site v125, source `625eb680ed8311d0882be39eb8e042bb997e17fc`. GitHub main was checked at `9c5beb4005049ed2d40cb555a262aaf9b6743587`; it contains an older application with selective backports. Main already renders cycling before transit and does not contain the newer Commuter selector. This is a narrow Site repair, with an exact incremental patch and durable record on main; the separate application migration is not replaced.
++
++## Confirmed defects
++
++1. **Feasible transit was hidden by recommendation selection.** Commuter returned a second card only if its known cycling effort plus boarding handling strictly improved on the fastest journey. When direct cycling won, equal or greater transit burden—or incomplete effort evidence—could leave no transit card despite a nonempty feasible transit pool. A newly found faster transit reference could also tighten the existing allowance, remove the previous effort-saving recommendation, and leave cycling alone. The preceding broad journey audit documented this sequence for ETH Hönggerberg–Stadelhofen.
++2. **Cycling order depended on the recommendation winner.** `App.tsx` placed full cycling before or after transit according to the preset's primary winner. Nonwinning cycling could become a compact reference below all transit cards. This contradicted the owner's explicit order and obscured the checked route.
++
++Independent review found no equivalent Bikepacking selection path that removes every transit card from a nonempty feasible selected-scope pool: Bikepacking already has a neutral transit fallback. No speculative acquisition or bicycle-permission change is included.
++
++## Decision and resulting behavior
++
++**Availability rule:** if cycling is Commuter's fastest result and no benefit-labelled transit alternative survives, retain a neutral **Transit option**. Choose the minimum known effort-plus-handling transit journey within the existing transit-relative time allowance. If none has complete effort evidence, retain the fastest feasible transit reference and state the uncertainty. Calling this a transit option does not claim that it saves effort.
++
++The existing one-unit boarding coefficient, physical uphill effort, `min(25% of transit reference duration, 120 minutes)` allowance, acquisition bounds, bicycle-permission scope, riding constraints and arrival deadlines remain binding. No transit is invented when acquisition yields no feasible service. The selection still has at most two Commuter recommendation entries; a checked cycling reference can be displayed separately when transit itself supplies both recommendations.
++
++**Presentation rule:** display the complete checked cycling card exactly once, above all transit cards, for Commuter, Bikepacking and Personalized. This applies during progressive loading and after later departures are added. Preserve riding-limit, minimum, bicycle-availability and time-window notices. Display order does not create a Fastest claim or replace an explicit map/journey selection.
++
++**Later departures:** a neutral transit request may return a later checked transit recommendation under its actual new label. An explicit effort-benefit request still requires the established benefit or a known merged Fastest/Leave latest effort winner; a neutral fallback cannot satisfy it merely by being transit.
++
++This supersedes the earlier rules that could hide non-improving Commuter transit and put the primary preset winner before cycling. No route-engine or stress-model redesign is included.
++
++## Regression coverage and verification
++
++- Eight selection/acquisition assertions failed on the old implementation before the fix; all 76 focused tests passed afterward.
++- The complete source suite passes **1,433 tests, zero failures**.
++- Actual-App checks pass **56 rendered panels, 21 handler checks and 8 map drawing/selection checks**. They include all three presets, desktop/phone layout states, progressive loading, later departures, retained explicit selection, one full cycling card first, and correct fastest/constraint labels.
++- The recorded Witikon Bikepacking replay retains exact **142 initial / 889 continuation journey IDs** and its established cycling/transit choices. This is acquired-graph replay, not fresh discovery or exhaustive routing.
++- TypeScript, frontend and Worker production builds pass. Changed `App.tsx` formatting and `git diff --check` pass. The whole TSX format check reports only the unchanged baseline files `JourneyPrice.tsx` and `PrivacyNotice.tsx`; those unrelated files are not reformatted.
++- Separate agents reviewed core selection and UI/paging integration and found no blocking issue.
++
++Reproduce the main gates with `npm test`, `node scripts/check-commuter-presentation.mjs`, `node benchmarks/bikepacking/2026-12-01/replay.mjs` and `npm run build`.
++
++## Live verification and limits
++
++The [compact evidence](evidence/transit-recovery-2026-12-01/summary.json) records exact inputs, changed-source hashes, selected services and verification limits.
++
++The changed planner was exercised headlessly against the existing deployed APIs using the published page's actual capabilities. The ETH Hönggerberg → Zürich Stadelhofen query for **2 December at 07:30 Europe/Zurich** returned a **7.121 km / 21-minute cycling route** and a **32-minute B80 + S3 transit alternative**, departing 07:35 and arriving 08:07. The bicycle accompanies the traveller on transit; this selected station-to-station alternative has no riding section. The bounded initial search retained 38 transit journeys, completed in 38.046 seconds, and made 22 requests with zero request errors. That uncontrolled observation is not a latency improvement claim.
++
++The Zürich HB → Laax GR, posta query for **2 December at 12:30 Europe/Zurich** also retained the full **144.590 km / 422-minute cycling comparison** plus a **132-minute IC3 + B81 + cycling finish** and a 133-minute lower-effort transit option. It completed in 45.576 seconds with 20 requests, zero request errors and no warnings. Compact source/input evidence is retained with this repair. Live API checks do not prove browser painting. The managed preview relay was unavailable, and the cloud browser reached the Site's normal sign-in gate without an existing user session; interactive browser and physical-phone acceptance remain unverified. The owner subsequently identified **Witikon → Leimbach**. The earlier exact map points, 1 December 16:23 time and 30 km/h Bikepacking settings provide a reproducible corridor test; the latest time and preset were not respecified. Bare place names are ambiguous, so the named-place check uses the actually returned **Witikon, Zurich** and **Leimbach, Zürich** suggestions explicitly. The separate name-ranking ambiguity is not silently treated as the cause of the missing-card regression.
++
++A fresh acquisition of the earlier exact **Witikon–Leimbach map points**, **1 December at 16:23**, **Bikepacking, 30 km/h**, retained **10.490 km / 27-minute cycling** and a **38-minute cycling + B91 + B31 + cycling** alternative, arriving 17:10 Swiss time. It retained 513 native transit journeys, three inside the unchanged time allowance; the bounded search remained incomplete. The legacy diagnostic runner exceeded its JSON string-size limit while serializing redundant route geometry, after saving the full acquired graph. A zero-network replay recovered the result and verified all 513 native journey IDs exactly. Accordingly, no full timing or request-error count is claimed for this case; the failure was in evidence serialization, not an observed application exception.
++
++The selected named **Witikon, Zurich → Leimbach, Zürich** suggestions were also checked in **Commuter**, using the earlier **1 December 16:23 / 30 km/h** settings. The result retained **10.514 km / 25-minute cycling** and a **38-minute cycling + S24 + B70 + cycling** alternative, departing 16:37 and arriving 17:15 Swiss time. Transit includes approximately 9.94 riding minutes and 7.06 walking/pushing minutes. Acquisition completed in 34.354 seconds with 51 retained transit journeys. One stop-directory request timed out; the fallback recovered, and the final planner had no warnings. This is not a claim that provider timeouts have been eliminated.
++
++The most useful next check is the owner's Witikon–Leimbach search in the published app with their latest selected time and preset, verifying that cycling is first and a feasible transit choice remains after computation finishes. Missing provider responses and genuinely infeasible journeys remain distinct from recommendation suppression.
+diff --git a/project-documentation/evidence/transit-recovery-2026-12-01/summary.json b/project-documentation/evidence/transit-recovery-2026-12-01/summary.json
+new file mode 100644
+index 0000000..62fabfd
+--- /dev/null
++++ b/project-documentation/evidence/transit-recovery-2026-12-01/summary.json
+@@ -0,0 +1,787 @@
++{
++  "schema": "reroute-transit-recovery-evidence-v1",
++  "date": "2026-12-01",
++  "timeZone": "Europe/Zurich",
++  "siteBaselineVersion": 125,
++  "siteBaselineCommit": "625eb680ed8311d0882be39eb8e042bb997e17fc",
++  "githubBaselineCommit": "9c5beb4005049ed2d40cb555a262aaf9b6743587",
++  "sourceSha256": {
++    "src/App.tsx": "2a5fdd008a85dff806d9faf04596a37fd29cd4a7a192f9b8f578a7c346424d40",
++    "src/commuterRecommendations.ts": "43eaa9dafe924fe5cba6da2237ca2080c6ace736f99cdf7b878ce0d8334ee061",
++    "src/commuterRecommendations.test.ts": "d277bfb61f316d4b82bda166341c0a619ba7574e82b4a20d16c8db0109c025bb",
++    "src/commuterAcquisition.test.ts": "b0a1f9263e93a70e73d0afa2a0dd55e2231be915ede90c6ffa521ce96fc86956",
++    "scripts/check-commuter-presentation.mjs": "65a1cfc39d97369b3c47dd6dbd71d461c5cdb50080cd51e12b61a31056144ab9"
++  },
++  "verification": {
++    "fullTests": 1433,
++    "failures": 0,
++    "focusedTests": 76,
++    "regressionsFailingBefore": 8,
++    "renderedPanels": 56,
++    "handlerChecks": 21,
++    "mapChecks": 8,
++    "recordedBikepackingExactJourneyIdCounts": [
++      142,
++      889
++    ],
++    "productionBuild": "passed: TypeScript, frontend, Worker",
++    "changedFormatting": "passed",
++    "fullTsxFormatting": "pre-existing failures in unchanged JourneyPrice.tsx and PrivacyNotice.tsx",
++    "browserInteraction": "not verified: managed preview relay unavailable; cloud browser has no signed-in Site session",
++    "independentReviews": "core selection and UI/paging: no blocking issue"
++  },
++  "liveCases": [
++    {
++      "jobId": "commuter-transit-recovery-urban",
++      "capturedAt": "2026-12-01T20:08:10.760Z",
++      "completedAt": "2026-12-01T20:08:48.970Z",
++      "input": {
++        "queryId": "JA-URB-01",
++        "context": "urban",
++        "timeStratum": "weekday_peak",
++        "timeZone": "Europe/Zurich",
++        "start": "2026-12-02T07:30:00+01:00",
++        "from": {
++          "stopId": "8591122",
++          "sloid": "ch:1:sloid:91122",
++          "label": "Zürich, ETH Hönggerberg",
++          "lat": 47.408678577063284,
++          "lon": 8.507709920258362,
++          "kind": "bus",
++          "coordinate_source": "official_didok_service_point",
++          "stop_modes": [
++            "BUS"
++          ],
++          "entrance_review": "public_stop_coordinate_not_surveyed_entrance"
++        },
++        "to": {
++          "stopId": "8503003",
++          "sloid": "ch:1:sloid:3003",
++          "label": "Zürich Stadelhofen",
++          "lat": 47.36660976671019,
++          "lon": 8.548489088449456,
++          "kind": "station",
++          "coordinate_source": "official_didok_service_point",
++          "stop_modes": [
++            "TRAIN"
++          ],
++          "entrance_review": "public_stop_coordinate_not_surveyed_entrance"
++        },
++        "waypoints": [],
++        "mode": "baseline",
++        "options": {
++          "cyclingPosition": "anywhere",
++          "takeBikeOnTransit": true,
++          "maxWalkingMinutes": "unlimited",
++          "maxCyclingTransfers": 2,
++          "minBikeMinutes": 0,
++          "maxBikeMinutes": 30,
++          "maxAccessMinutes": 30,
++          "maxEgressMinutes": 30,
++          "maxIntermediateMinutes": 30,
++          "maxBoardings": 4,
++          "horizonMinutes": 1440,
++          "boardingMinutes": 3,
++          "extraTimeMinutes": 60,
++          "endpointPreference": "none",
++          "busPreference": "include-unknown",
++          "hills": {
++            "mode": "none",
++            "maxUphillPercent": 6,
++            "extraMinutes": 15
++          },
++          "climbOptimization": false,
++          "cyclingPace": {
++            "flatSpeedKmh": 20,
++            "electricAssist": false
++          },
++          "cyclingRoutePreference": "simplest",
++          "bicycleScope": "allow-uncertain",
++          "objectives": [
++            "fastest",
++            "less-effort"
++          ],
++          "recommendationStyle": "commuter",
++          "followSignedRoutes": false,
++          "rainMode": false,
++          "bicycleAtOrigin": true,
++          "walkingOnly": false,
++          "fareProfile": {
++            "passenger": "full",
++            "annualBikePass": false,
++            "age": 30,
++            "travelClass": "second"
++          }
++        },
++        "selection": {
++          "kind": "purposive_public_stop",
++          "criterion": "Predeclared public Swiss operational corridor; no routing outcome used."
++        },
++        "pairedFull": true,
++        "privacy": "Public named Swiss transport stops only; no user address or private location.",
++        "id": "commuter-transit-recovery-urban",
++        "acquisitionDepth": "initial"
++      },
++      "status": "routes_returned",
++      "measured": {
++        "planWallMs": 38045.92624,
++        "firstResultMs": 6806.097851999999,
++        "firstTransitMs": 6804.783576999998,
++        "firstBikeOnlyMs": 10036.831932000001,
++        "firstRetainedMixedMs": 7633.707889999998,
++        "firstDisplayedMixedMs": null,
++        "requests": 22,
++        "requestErrors": 0,
++        "cumulativeBatchRequests": 22,
++        "stillPendingAfterAbort": 0
++      },
++      "bikeOnly": {
++        "status": "ready",
++        "result": {
++          "distanceKm": 7.121,
++          "minutes": 21,
++          "departure": "2026-12-02T06:30:00.000Z",
++          "arrival": "2026-12-02T06:51:00.000Z",
++          "outsideTimeWindow": false,
++          "routeCount": 1
++        }
++      },
++      "retainedTransit": 38,
++      "proposals": [
++        {
++          "categories": [
++            "Less effort with transit"
++          ],
++          "idSha256": "ee5cf187d31825d3992777695cd82bfb9529349e08e96b3982e239c31966bff8",
++          "minutes": 32,
++          "departure": "2026-12-02T06:35:00.000Z",
++          "arrival": "2026-12-02T07:07:00.000Z",
++          "metrics": {
++            "ascent": 0,
++            "steepM": 0,
++            "excessM": 0,
++            "time": 32,
++            "leave": -1796193300000,
++            "bike": 0,
++            "walk": 4,
++            "active": 4,
++            "start": 0,
++            "end": 0,
++            "middle": 0,
++            "boardings": 2,
++            "activeStart": 0,
++            "activeEnd": 0
++          },
++          "legs": [
++            {
++              "mode": "transit",
++              "service": "B 80",
++              "from": "Zürich, ETH Hönggerberg",
++              "to": "Zürich Oerlikon, Bahnhof Nord"
++            },
++            {
++              "mode": "walk",
++              "service": "Transfer on foot",
++              "from": "Zürich Oerlikon, Bahnhof Nord",
++              "to": "Zürich Oerlikon"
++            },
++            {
++              "mode": "transit",
++              "service": "S3",
++              "from": "Zürich Oerlikon",
++              "to": "Zürich Stadelhofen"
++            }
++          ]
++        }
++      ],
++      "warnings": [],
++      "requestErrors": [],
++      "captureSha256": "0090378f723ef70eb85a8e5adefaa3f76e0433e3207655f319baf3787c88e566",
++      "graphCapture": {
++        "file": "graphs/commuter-transit-recovery-urban.json.gz",
++        "sha256": "04278ae789fdb9318f7a84a4bf670e9be9f0f0a780a6d637931e323eb1433f75",
++        "uncompressedBytes": 3342439,
++        "version": "reroute-acquired-graph-v1",
++        "status": "captured"
++      }
++    },
++    {
++      "jobId": "commuter-zurich-laax",
++      "capturedAt": "2026-12-01T20:10:20.047Z",
++      "completedAt": "2026-12-01T20:11:05.983Z",
++      "input": {
++        "queryId": "live-regression-zurich-laax",
++        "context": "urban",
++        "timeStratum": "weekday_peak",
++        "timeZone": "Europe/Zurich",
++        "start": "2026-12-02T12:30:00+01:00",
++        "from": {
++          "lat": 47.3781762,
++          "lon": 8.54021154,
++          "label": "Zürich HB",
++          "stopId": "8503000",
++          "kind": "train"
++        },
++        "to": {
++          "label": "Laax GR, posta",
++          "stopId": "8509786",
++          "lat": 46.806492,
++          "lon": 9.258086,
++          "kind": "bus"
++        },
++        "waypoints": [],
++        "mode": "baseline",
++        "options": {
++          "cyclingPosition": "anywhere",
++          "takeBikeOnTransit": true,
++          "maxWalkingMinutes": "unlimited",
++          "maxCyclingTransfers": 2,
++          "minBikeMinutes": 0,
++          "maxBikeMinutes": 30,
++          "maxAccessMinutes": 30,
++          "maxEgressMinutes": 30,
++          "maxIntermediateMinutes": 30,
++          "maxBoardings": 4,
++          "horizonMinutes": 1440,
++          "boardingMinutes": 3,
++          "extraTimeMinutes": 60,
++          "endpointPreference": "none",
++          "busPreference": "include-unknown",
++          "hills": {
++            "mode": "none",
++            "maxUphillPercent": 6,
++            "extraMinutes": 15
++          },
++          "climbOptimization": false,
++          "cyclingPace": {
++            "flatSpeedKmh": 25,
++            "electricAssist": false
++          },
++          "cyclingRoutePreference": "simplest",
++          "bicycleScope": "allow-uncertain",
++          "objectives": [
++            "fastest",
++            "less-effort"
++          ],
++          "recommendationStyle": "commuter",
++          "followSignedRoutes": false,
++          "rainMode": false,
++          "bicycleAtOrigin": true,
++          "walkingOnly": false,
++          "fareProfile": {
++            "passenger": "full",
++            "annualBikePass": false,
++            "age": 30,
++            "travelClass": "second"
++          }
++        },
++        "selection": {
++          "kind": "purposive_public_stop",
++          "criterion": "Predeclared public Swiss operational corridor; no routing outcome used."
++        },
++        "pairedFull": true,
++        "privacy": "Public named Swiss transport stops only; no user address or private location.",
++        "id": "commuter-zurich-laax",
++        "acquisitionDepth": "initial"
++      },
++      "status": "routes_returned",
++      "measured": {
++        "planWallMs": 45576.260626999996,
++        "firstResultMs": 3676.6214709999986,
++        "firstTransitMs": 3675.3069049999976,
++        "firstBikeOnlyMs": 8979.212898999998,
++        "firstRetainedMixedMs": 13825.777193000002,
++        "firstDisplayedMixedMs": 18794.715675,
++        "requests": 20,
++        "requestErrors": 0,
++        "cumulativeBatchRequests": 20,
++        "stillPendingAfterAbort": 0
++      },
++      "bikeOnly": {
++        "status": "ready",
++        "result": {
++          "distanceKm": 144.59,
++          "minutes": 422,
++          "departure": "2026-12-02T11:30:00.000Z",
++          "arrival": "2026-12-02T18:32:00.000Z",
++          "outsideTimeWindow": false,
++          "routeCount": 1
++        }
++      },
++      "retainedTransit": 12,
++      "proposals": [
++        {
++          "categories": [
++            "Fastest"
++          ],
++          "idSha256": "e740f531a6e8e32dcdd20f9e90d95fede510c85dd001dd9182399852e56c457b",
++          "minutes": 132,
++          "departure": "2026-12-02T11:35:00.000Z",
++          "arrival": "2026-12-02T13:47:00.000Z",
++          "metrics": {
++            "ascent": 9,
++            "steepM": 0,
++            "excessM": 0,
++            "time": 132,
++            "leave": -1796211300000,
++            "bike": 2.1120436760923007,
++            "walk": 3.8879563239076993,
++            "active": 6,
++            "start": 0,
++            "end": 0,
++            "middle": 0,
++            "boardings": 2,
++            "activeStart": 0,
++            "activeEnd": 3
++          },
++          "legs": [
++            {
++              "mode": "transit",
++              "service": "IC3",
++              "from": "Zürich HB",
++              "to": "Chur"
++            },
++            {
++              "mode": "walk",
++              "service": "Transfer on foot",
++              "from": "Chur",
++              "to": "Chur, Postautostation"
++            },
++            {
++              "mode": "transit",
++              "service": "B 81",
++              "from": "Chur, Postautostation",
++              "to": "Laax GR, Marcau"
++            },
++            {
++              "mode": "bike",
++              "service": "Cycle",
++              "from": "Laax GR, Marcau",
++              "to": "Laax GR, posta"
++            }
++          ]
++        },
++        {
++          "categories": [
++            "Less effort with transit"
++          ],
++          "idSha256": "d0136b9ebaf4a02c7591ffcf44ccbd3673f1587915dde8dc8a0046ecb204da23",
++          "minutes": 133,
++          "departure": "2026-12-02T11:35:00.000Z",
++          "arrival": "2026-12-02T13:48:00.000Z",
++          "metrics": {
++            "ascent": 0,
++            "steepM": 0,
++            "excessM": 0,
++            "time": 133,
++            "leave": -1796211300000,
++            "bike": 0,
++            "walk": 3,
++            "active": 3,
++            "start": 0,
++            "end": 0,
++            "middle": 0,
++            "boardings": 2,
++            "activeStart": 0,
++            "activeEnd": 0
++          },
++          "legs": [
++            {
++              "mode": "transit",
++              "service": "IC3",
++              "from": "Zürich HB",
++              "to": "Chur"
++            },
++            {
++              "mode": "walk",
++              "service": "Transfer on foot",
++              "from": "Chur",
++              "to": "Chur, Postautostation"
++            },
++            {
++              "mode": "transit",
++              "service": "B 81",
++              "from": "Chur, Postautostation",
++              "to": "Laax GR, posta"
++            }
++          ]
++        }
++      ],
++      "warnings": [],
++      "requestErrors": [],
++      "captureSha256": "a73980bd23542d150c157c59b789b97182e96bab0b5a565310cc4b1fcd856aca",
++      "graphCapture": {
++        "file": "graphs/commuter-zurich-laax.json.gz",
++        "sha256": "97c52f749b9362a24d4921afe7bfd155f116206f4f5402fe80dfb2ee387577cf",
++        "uncompressedBytes": 6134943,
++        "version": "reroute-acquired-graph-v1",
++        "status": "captured"
++      }
++    },
++    {
++      "jobId": "witikon-leimbach-commuter-named",
++      "capturedAt": "2026-12-01T20:13:36.136Z",
++      "completedAt": "2026-12-01T20:14:10.705Z",
++      "input": {
++        "queryId": "witikon-leimbach-named",
++        "context": "urban",
++        "timeStratum": "weekday_peak",
++        "timeZone": "Europe/Zurich",
++        "start": "2026-12-01T16:23:00+01:00",
++        "from": {
++          "label": "Witikon, Zurich",
++          "lat": 47.35831,
++          "lon": 8.590628,
++          "kind": "poi",
++          "detail": "Place · 8053 Zurich",
++          "source": "photon"
++        },
++        "to": {
++          "label": "Leimbach, Zürich",
++          "lat": 47.330511,
++          "lon": 8.512539
++        },
++        "waypoints": [],
++        "mode": "baseline",
++        "options": {
++          "cyclingPosition": "anywhere",
++          "takeBikeOnTransit": true,
++          "maxWalkingMinutes": "unlimited",
++          "maxCyclingTransfers": 2,
++          "minBikeMinutes": 0,
++          "maxBikeMinutes": 30,
++          "maxAccessMinutes": 30,
++          "maxEgressMinutes": 30,
++          "maxIntermediateMinutes": 30,
++          "maxBoardings": 4,
++          "horizonMinutes": 1440,
++          "boardingMinutes": 3,
++          "extraTimeMinutes": 60,
++          "endpointPreference": "none",
++          "busPreference": "include-unknown",
++          "hills": {
++            "mode": "none",
++            "maxUphillPercent": 6,
++            "extraMinutes": 15
++          },
++          "climbOptimization": false,
++          "cyclingPace": {
++            "flatSpeedKmh": 30,
++            "electricAssist": false
++          },
++          "cyclingRoutePreference": "simplest",
++          "bicycleScope": "allow-uncertain",
++          "objectives": [
++            "fastest",
++            "less-effort"
++          ],
++          "recommendationStyle": "commuter",
++          "followSignedRoutes": false,
++          "rainMode": false,
++          "bicycleAtOrigin": true,
++          "walkingOnly": false,
++          "fareProfile": {
++            "passenger": "full",
++            "annualBikePass": false,
++            "age": 30,
++            "travelClass": "second"
++          }
++        },
++        "selection": {
++          "kind": "purposive_public_stop",
++          "criterion": "Predeclared public Swiss operational corridor; no routing outcome used."
++        },
++        "pairedFull": true,
++        "privacy": "Public named Swiss transport stops only; no user address or private location.",
++        "id": "witikon-leimbach-commuter-named",
++        "acquisitionDepth": "initial"
++      },
++      "status": "routes_returned",
++      "measured": {
++        "planWallMs": 34353.894637000005,
++        "firstResultMs": 4809.734765000001,
++        "firstTransitMs": 13012.548038000008,
++        "firstBikeOnlyMs": 4809.734353000007,
++        "firstRetainedMixedMs": 13012.655360000004,
++        "firstDisplayedMixedMs": 13012.870758000005,
++        "requests": 30,
++        "requestErrors": 1,
++        "cumulativeBatchRequests": 30,
++        "stillPendingAfterAbort": 0
++      },
++      "bikeOnly": {
++        "status": "ready",
++        "result": {
++          "distanceKm": 10.514,
++          "minutes": 25,
++          "departure": "2026-12-01T15:23:00.000Z",
++          "arrival": "2026-12-01T15:48:00.000Z",
++          "outsideTimeWindow": false,
++          "routeCount": 1
++        }
++      },
++      "retainedTransit": 51,
++      "proposals": [
++        {
++          "categories": [
++            "Less effort with transit"
++          ],
++          "idSha256": "fee5a670438b3b0cc745c15af01395c846506cefe75d5ca31b9f8f9173df3985",
++          "minutes": 38,
++          "departure": "2026-12-01T15:37:00.000Z",
++          "arrival": "2026-12-01T16:15:00.000Z",
++          "metrics": {
++            "ascent": 27,
++            "steepM": 200,
++            "excessM": 7.509096338880738,
++            "time": 38,
++            "leave": -1796139420000,
++            "bike": 9.940682532246086,
++            "walk": 7.059317467753914,
++            "active": 17,
++            "start": 0,
++            "end": 0,
++            "middle": 0,
++            "boardings": 2,
++            "activeStart": 11,
++            "activeEnd": 3
++          },
++          "legs": [
++            {
++              "mode": "bike",
++              "service": "Cycle",
++              "from": "Witikon, Zurich",
++              "to": "Zürich HB"
++            },
++            {
++              "mode": "transit",
++              "service": "S24",
++              "from": "Zürich HB",
++              "to": "Zürich Wollishofen"
++            },
++            {
++              "mode": "walk",
++              "service": "Transfer on foot",
++              "from": "Zürich Wollishofen",
++              "to": "Zürich Wollishofen,Bhf/Staubst"
++            },
++            {
++              "mode": "transit",
++              "service": "B 70",
++              "from": "Zürich Wollishofen,Bhf/Staubst",
++              "to": "Zürich, Marbachweg"
++            },
++            {
++              "mode": "bike",
++              "service": "Cycle",
++              "from": "Zürich, Marbachweg",
++              "to": "Leimbach, Zürich"
++            }
++          ]
++        }
++      ],
++      "warnings": [],
++      "requestErrors": [
++        {
++          "url": "https://bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site/api/stops/v1?lat=47.330511&lon=8.512539&minutes=522&from=2026-12-01&through=2026-12-02",
++          "status": null,
++          "error": {
++            "name": "TimeoutError",
++            "message": "Request timed out",
++            "code": 23
++          },
++          "requestSignalAborted": true
++        }
++      ],
++      "captureSha256": "4395c8dd67e3b0952d565c79eb08cec2e610fff26f5892a89ab459f8ea2d1ede",
++      "graphCapture": {
++        "file": "graphs/witikon-leimbach-commuter-named.json.gz",
++        "sha256": "8b81fb004c47aa3d9a11cc5e8b4dc7457bf76cca36d585cd391528563c4bd844",
++        "uncompressedBytes": 5429548,
++        "version": "reroute-acquired-graph-v1",
++        "status": "captured"
++      }
++    }
++  ],
++  "freshBikepackingGraphRecovery": {
++    "sourceBase": "625eb680ed8311d0882be39eb8e042bb997e17fc",
++    "capturedAsOf": "2026-12-01T20:13:09.309Z",
++    "input": {
++      "from": {
++        "lat": 47.36055,
++        "lon": 8.58821,
++        "label": "Map point · 47.36055, 8.58821"
++      },
++      "to": {
++        "lat": 47.33104,
++        "lon": 8.51371,
++        "label": "Map point · 47.33104, 8.51371"
++      },
++      "start": "2026-12-01T15:23:00.000Z",
++      "options": {
++        "cyclingPosition": "anywhere",
++        "takeBikeOnTransit": true,
++        "maxWalkingMinutes": "unlimited",
++        "maxCyclingTransfers": 2,
++        "maxBikeMinutes": 1440,
++        "maxAccessMinutes": 1440,
++        "maxEgressMinutes": 1440,
++        "maxIntermediateMinutes": 1440,
++        "maxBoardings": 4,
++        "horizonMinutes": 1440,
++        "boardingMinutes": 3,
++        "extraTimeMinutes": 60,
++        "endpointPreference": "none",
++        "busPreference": "include-unknown",
++        "cyclingPace": {
++          "flatSpeedKmh": 30,
++          "electricAssist": false
++        },
++        "fareProfile": {
++          "passenger": "full",
++          "annualBikePass": false,
++          "age": 30,
++          "travelClass": "second"
++        },
++        "objectives": [
++          "fewer-boardings",
++          "less-traffic"
++        ],
++        "bicycleScope": "confirmed",
++        "bicycleAtOrigin": true,
++        "minBikeMinutes": 0,
++        "hills": {
++          "mode": "none",
++          "maxUphillPercent": 6,
++          "extraMinutes": 15
++        },
++        "climbOptimization": false,
++        "cyclingRoutePreference": "lower-stress",
++        "recommendationStyle": "bikepacking",
++        "followSignedRoutes": false,
++        "rainMode": false,
++        "walkingOnly": false
++      }
++    },
++    "graphSha256": "9996d1360a5f114f4e3f1bcc4a30ca012df6059a93bbc9fa8817a2aff9e284bf",
++    "graphBytes": 1297179,
++    "exactNativeJourneyIdParity": true,
++    "retainedTransit": 513,
++    "inTimeWindow": 3,
++    "acquisitionIncomplete": true,
++    "cycling": {
++      "distanceKm": 10.49,
++      "minutes": 27,
++      "arrival": "2026-12-01T15:50:00.000Z",
++      "routeCount": 1
++    },
++    "cyclingProposal": {
++      "categories": [
++        "Cycling only",
++        "Fewer boardings"
++      ],
++      "services": [
++        "Cycle"
++      ],
++      "minutes": 27,
++      "departure": "2026-12-01T15:23:00.000Z",
++      "arrival": "2026-12-01T15:50:00.000Z",
++      "metrics": {
++        "ascent": 98,
++        "steepM": 500,
++        "excessM": 20.1450668527807,
++        "time": 27,
++        "leave": -1796138580000,
++        "bike": 22.910596072448513,
++        "walk": 4.089403927551487,
++        "active": 27,
++        "start": 0,
++        "end": 0,
++        "middle": 0,
++        "boardings": 0,
++        "activeStart": 0,
++        "activeEnd": 27
++      },
++      "legs": [
++        {
++          "mode": "bike",
++          "service": "Cycle",
++          "from": "Map point · 47.36055, 8.58821",
++          "to": "Map point · 47.33104, 8.51371"
++        }
++      ],
++      "extraMinutes": 2
++    },
++    "transitProposals": [
++      {
++        "categories": [
++          "Relaxed cycling"
++        ],
++        "services": [
++          "B 91",
++          "B 31"
++        ],
++        "minutes": 38,
++        "departure": "2026-12-01T15:32:00.000Z",
++        "arrival": "2026-12-01T16:10:00.000Z",
++        "metrics": {
++          "ascent": 98,
++          "steepM": 600,
++          "excessM": 19.78177526354534,
++          "time": 47,
++          "leave": -1796138580000,
++          "bike": 22.114294438597945,
++          "walk": 5.885705561402055,
++          "active": 28,
++          "start": 0,
++          "end": 0,
++          "middle": 0,
++          "boardings": 2,
++          "activeStart": 2,
++          "activeEnd": 25
++        },
++        "legs": [
++          {
++            "mode": "bike",
++            "service": "Cycle",
++            "from": "Map point · 47.36055, 8.58821",
++            "to": "Zürich, Buchholz"
++          },
++          {
++            "mode": "transit",
++            "service": "B 91",
++            "from": "Zürich, Buchholz",
++            "to": "Zürich, Zentrum Witikon"
++          },
++          {
++            "mode": "walk",
++            "service": "Station transfer",
++            "from": "Zürich, Zentrum Witikon",
++            "to": "Zürich, Zentrum Witikon"
++          },
++          {
++            "mode": "transit",
++            "service": "B 31",
++            "from": "Zürich, Zentrum Witikon",
++            "to": "Zürich, Waserstrasse"
++          },
++          {
++            "mode": "bike",
++            "service": "Cycle",
++            "from": "Zürich, Waserstrasse",
++            "to": "Map point · 47.33104, 8.51371"
++          }
++        ],
++        "extraMinutes": 22
++      }
++    ],
++    "captureLimitation": "Legacy capture runner exceeded JSON string limit serializing redundant normalized geometry after saving the complete acquired graph. This summary re-solves that exact graph with zero network and checks exact native journey ID parity. End-to-end timing and full request-error count were not retained."
++  },
++  "qualifications": [
++    "Fresh live checks used modified current-source client against deployed v125 APIs; no server code changes in this repair.",
++    "Earlier 1 December 16:23 and 30 km/h settings were reused for Witikon–Leimbach; latest user preset/time were not respecified.",
++    "Selected named points explicitly use Witikon, Zurich and Leimbach, Zürich; bare names can be ambiguous.",
++    "Live provider caches and local workload were uncontrolled; timings are observations, not performance-improvement estimates.",
++    "Recorded raw captures and graph hashes identify evidence observed during the task; only this compact evidence and existing deterministic regressions are added to source."
++  ]
++}
+diff --git a/scripts/check-commuter-presentation.mjs b/scripts/check-commuter-presentation.mjs
+index e4a8921..980f266 100644
+--- a/scripts/check-commuter-presentation.mjs
++++ b/scripts/check-commuter-presentation.mjs
+@@ -26,7 +26,7 @@ registerHooks({
+       let source = readFileSync(new URL(url), 'utf8');
+       if (url.endsWith('/App.tsx')) {
+         // Inject initial state at import time without adding product test hooks.
+-        const states = new Set(['session', 'selectedId', 'customCycling', 'laterBatches', 'tripPreset', 'restoredOptions', 'mobileView', 'detailView']);
++        const states = new Set(['session', 'selectedId', 'customCycling', 'laterBatches', 'tripPreset', 'restoredOptions', 'mobileView', 'detailView', 'loading']);
+         const seen = new Set(), file = ts.createSourceFile(url, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+         let capturedSelectedTrip = false;
+         const transformed = ts.transform(file, [context => node => {
+@@ -110,7 +110,15 @@ function render(session, extra = {}) {
+   assert.ok(results, 'Actual results panel rendered');
+   assert.doesNotMatch(results, /Best balance/);
+   assert.doesNotMatch(results, /<details[^>]*><summary>Cycling comparison/, 'The checked cycling path must not be hidden inside a closed disclosure');
+-  if (session.cyclingComparison) assert.match(results, />View cycling map<\/button>/, 'Every checked cycling reference has an immediately available map action');
++  if ((extra.customCycling ?? session.cyclingComparison) && !session.options.cyclingFinished) {
++    const cards = [...results.matchAll(/class="journey-card([^\"]*)"/g)];
++    assert.equal(cards.filter(card => card[1].includes('cycling-only-card')).length, 1,
++      'Every checked cycling route appears exactly once as a full card');
++    assert.ok(cards[0]?.[1].includes('cycling-only-card'),
++      'Cycling is the first card regardless of ranking, selected journey or later departures');
++    assert.match(results, />View cycling map<\/button>/, 'Every checked cycling reference has an immediately available map action');
++    assert.doesNotMatch(results, /class="cycling-reference"/, 'A nonwinning bike route is not reduced to a later compact reference');
++  }
+   if (session.options.recommendationStyle === 'commuter' && results.includes('class="result-explanation"')) {
+     assert.match(results, /including cycling.*transit alternative allows up to 25% extra time, capped at 2 hours/);
+     assert.match(results, /transit journey’s actual duration; waiting before leaving does not enlarge it/);
+@@ -121,13 +129,13 @@ function render(session, extra = {}) {
+   }
+   return { html, results, map: globalThis.commuterMapProps, trip: globalThis.commuterSelectedTrip };
+ }
+-const visibleReference = /<div class="cycling-reference" aria-label="Cycling comparison">/;
++const fullCyclingCard = /class="journey-card cycling-only-card(?: selected)?"/;
+ const mainCards = html => (html.match(/class="journey-card(?:[ "])/g) ?? []).length;
+ const choice = render(session([transit('Useful transit', 24, 8), transit('Long detour', 68, 0)]));
+ assert.equal(mainCards(choice.results), 2, 'Fastest bike and one useful transit alternative');
+ assert.match(choice.results, />Fastest<\/span>/); assert.match(choice.results, />Less effort with transit<\/span>/);
+ assert.match(choice.results, /60% less estimated effort/); assert.doesNotMatch(choice.results, /Long detour/);
+-assert.ok(choice.results.indexOf('Cycling only · routed') < choice.results.indexOf('Less effort'), 'Fastest appears first');
++assert.ok(choice.results.indexOf('Cycling only · routed') < choice.results.indexOf('>Less effort with transit</span>'), 'Cycling appears before the transit alternative');
+ assert.match(choice.results, /2 recommendations from the checked journeys/);
+ assert.match(choice.results, /<strong>Arrives 4 min later<\/strong> than the fastest journey overall/);
+ 
+@@ -138,8 +146,8 @@ assert.match(slowTransit.results, /<strong>Arrives 46 min later<\/strong> than t
+ const emptyTransit = render(session([]));
+ assert.equal(mainCards(emptyTransit.results), 1); assert.doesNotMatch(emptyTransit.results, /No public-transport journey found|class="empty-results"/);
+ const mergedWinner = render(session([transit('Fast and easy train', 18, 2)], direct(22)));
+-assert.equal(mainCards(mergedWinner.results), 1, 'One transit journey winning both comparisons is not duplicated');
+-assert.match(mergedWinner.results, /Fast and easy train/); assert.match(mergedWinner.results, visibleReference);
++assert.equal(mainCards(mergedWinner.results), 2, 'Cycling is visible before one transit journey winning both comparisons');
++assert.match(mergedWinner.results, /Fast and easy train/); assert.match(mergedWinner.results, fullCyclingCard);
+ assert.doesNotMatch(mergedWinner.results, />Less effort with transit<\/span>/);
+ 
+ // Reported elapsed/actual clocks with simplified known-effort geometry. The
+@@ -157,12 +165,16 @@ const unknownEffort = transit('Unknown ridden elevation', 32, 8);
+ unknownEffort.originStation.cyclingRoute = { ...unknownEffort.originStation.cyclingRoute,
+   elevation: unknownEffort.originStation.cyclingRoute.elevation.map((point, i) => i ? { ...point, elevationM: null } : point) };
+ const unknownPanel = render(session([unknownEffort]));
+-assert.equal(mainCards(unknownPanel.results), 1, 'Unknown physical effort cannot create a less-effort card');
+-assert.doesNotMatch(unknownPanel.results, />Less effort with transit<\/span>|Unknown ridden elevation/);
++assert.equal(mainCards(unknownPanel.results), 2, 'Unknown physical effort retains a neutral transit option beside cycling');
++assert.match(unknownPanel.results, /Unknown ridden elevation/);
++assert.match(unknownPanel.results, />Transit option<\/span>/);
++assert.doesNotMatch(unknownPanel.results, />Less effort with transit<\/span>/);
+ 
+ const noReduction = render(session([transit('More effort with transit', 35, 25)]));
+-assert.equal(mainCards(noReduction.results), 1, 'A fastest PT reference does not imply an effort improvement over cycling');
+-assert.doesNotMatch(noReduction.results, />Less effort with transit<\/span>|More effort with transit/);
++assert.equal(mainCards(noReduction.results), 2, 'A feasible transit reference remains visible without implying an effort improvement over cycling');
++assert.match(noReduction.results, /More effort with transit/);
++assert.match(noReduction.results, />Transit option<\/span>/);
++assert.doesNotMatch(noReduction.results, />Less effort with transit<\/span>/);
+ 
+ const confirmedOnly = render(session([capturedS15], direct(22), {
+   options: { ...options, bicycleScope: 'confirmed' },
+@@ -173,15 +185,15 @@ assert.doesNotMatch(confirmedOnly.results, /S15-0|>Less effort with transit<\/sp
+ 
+ const waitingS15 = { ...transit('Waiting S15', 20, 10, 1, 40), startTime: start, totalMinutes: 60, waitMinutes: 43 };
+ const originWait = render(session([waitingS15, transit('Within S15 allowance', 24, 8, 1, 40), transit('Wait-inflated alternative', 66, 0)], direct(80)));
+-assert.equal(mainCards(originWait.results), 2);
++assert.equal(mainCards(originWait.results), 3, 'The full cycling reference precedes both transit recommendations');
+ assert.match(originWait.results, /20 min journey/); assert.match(originWait.results, /40 min before leaving/);
+ assert.match(originWait.results, /Within S15 allowance/); assert.doesNotMatch(originWait.results, /Wait-inflated alternative/);
+ assert.match(originWait.results, /Arrives 4 min later/);
+ 
+ const boarding = render(session([transit('Fast train', 35, 15, 3), transit('Single train', 39, 16)], direct(80)));
+-assert.equal(mainCards(boarding.results), 2, 'A visible compact cycling comparison does not add a third recommendation card');
++assert.equal(mainCards(boarding.results), 3, 'The checked cycling comparison precedes both transit recommendations');
+ assert.match(boarding.results, />Fewer boardings<\/span>/); assert.match(boarding.results, /1 min more riding.*2 fewer boardings/);
+-assert.match(boarding.results, visibleReference); assert.doesNotMatch(boarding.results, />Less effort with transit<\/span>/);
++assert.match(boarding.results, fullCyclingCard); assert.doesNotMatch(boarding.results, />Less effort with transit<\/span>/);
+ 
+ const deadlineCycle = { ...direct(), departure: at(80), arrival: at(100) };
+ const arriveBy = render(session([transit('Latest transit', 30, 9, 1, 70), transit('Easier transit', 35, 3, 1, 65)], deadlineCycle,
+@@ -194,17 +206,17 @@ assert.match(arriveBy.results, /Alternatives may leave earlier; your arrival dea
+ 
+ const explicitlyOpened = render(session([transit('Fast train', 35, 15, 3), transit('Single train', 39, 16)], direct(80)), { selectedId: 'cycling-only-reference' });
+ assert.equal(mainCards(explicitlyOpened.results), 3, 'An explicitly opened reference remains visible beside recommendations');
+-assert.doesNotMatch(explicitlyOpened.results, visibleReference);
++assert.match(explicitlyOpened.results, fullCyclingCard);
+ assert.match(explicitlyOpened.results, /class="journey-card cycling-only-card selected"/);
+ 
+ const ineligible = render(session([], direct(), { options: { ...options, maxBikeMinutes: 10 } }));
+-assert.equal(mainCards(ineligible.results), 0); assert.match(ineligible.results, visibleReference);
++assert.equal(mainCards(ineligible.results), 1); assert.match(ineligible.results, fullCyclingCard);
+ assert.doesNotMatch(ineligible.results, /class="journey-card cycling-only-card selected"|>Fastest<\/span>/);
+ assert.match(ineligible.results, /Reference only: exceeds your 10-minute cycling budget/);
+ 
+ const legacy = render(session([transit('Legacy transit', 32, 8)], direct(), { options: { ...options, recommendationStyle: undefined } }));
+ assert.match(legacy.results, /up to 25% extra time/); assert.match(legacy.results, /Earliest arrival with transit/);
+-assert.doesNotMatch(legacy.results, /Commuter shows/);
++assert.doesNotMatch(legacy.results, /Commuter compares/);
+ 
+ // Exercise actual App event-handler bodies with isolated state setters, then
+ // render their state. This catches restoration and paging regressions without
+@@ -231,7 +243,7 @@ assert.equal(restored.tripPreset, 'commuter'); assert.equal(restored.restoredOpt
+ const reopened = render(session([], direct(), { savedAt: start }), restored);
+ assert.match(reopened.html, /aria-pressed="true"><strong>Commuter<\/strong>/);
+ assert.doesNotMatch(reopened.html, /class="journey-objectives"/);
+-assert.match(reopened.results, /Commuter shows/);
++assert.match(reopened.results, /Commuter compares/);
+ restore({ ...options, recommendationStyle: undefined });
+ assert.equal(restored.tripPreset, 'personalized', 'Legacy saved options do not infer a Commuter policy');
+ 
+@@ -248,6 +260,31 @@ const selectSession = appFunction('sessionRecommendations', { recommend });
+ const firstProposal = selectSession(firstSource, 'baseline').proposals.find(p => p.categories.includes('Fewer boardings'));
+ const laterProposal = selectSession(laterSource, 'baseline').proposals[0];
+ let handlerChecks = 0;
++// A neutral transit request survives a later label change without allowing an
++// explicit effort-saving request to accept a route with no verified benefit.
++const neutralSource = session([unknownEffort]);
++const neutralProposal = selectSession(neutralSource, 'baseline').proposals[0];
++assert.deepEqual(neutralProposal.categories, ['Transit option']);
++assert.deepEqual(matchCategories(['Transit option'], ['Less effort with transit'], options), []);
++for (const missingEffort of [false, true]) {
++  const nextTransit = transit(`Later neutral reference ${missingEffort}`, 18, 2, 1, 120);
++  if (missingEffort) nextTransit.originStation.cyclingRoute = { ...nextTransit.originStation.cyclingRoute,
++    elevation: nextTransit.originStation.cyclingRoute.elevation.map((point, i) => i ? { ...point, elevationM: null } : point) };
++  const nextSource = session([nextTransit],
++    { ...direct(), departure: at(120), arrival: at(140) }, { start: at(120) });
++  let neutralBatches = [];
++  const showNeutral = appFunction('showLater', { loading: false, mode: 'baseline', runId: { current: 0 }, controller: {},
++    proposalEntries: [{ proposal: neutralProposal, source: neutralSource, batch: '' }], laterBatches: [],
++    matchingRecommendationCategories: matchCategories, sessionRecommendations: selectSession, originDeparture, objectiveFares: { context: undefined },
++    setLaterBatches: update => { neutralBatches = update(neutralBatches); }, setLaterNotices: () => {},
++    setLoading: () => {}, setError: () => {}, setProgress: () => {}, laterDepartures: async () => nextSource,
++  });
++  await showNeutral(neutralSource, neutralProposal); handlerChecks++;
++  assert.equal(neutralBatches.length, 1, 'Neutral transit paging keeps the later fastest result regardless of effort completeness');
++  assert.deepEqual(neutralBatches[0].categories, ['Transit option'], 'The neutral original request persists through the Fastest label');
++  const laterNeutral = render(neutralSource, { laterBatches: neutralBatches });
++  assert.ok(laterNeutral.results.includes(nextTransit.id));
++}
+ const unknownFastest = transit('Next fastest with unknown effort', 18, 2, 1, 180);
+ unknownFastest.originStation.cyclingRoute = { ...unknownFastest.originStation.cyclingRoute,
+   elevation: unknownFastest.originStation.cyclingRoute.elevation.map((point, i) => i ? { ...point, elevationM: null } : point) };
+@@ -356,10 +393,11 @@ const longSession = session([transit('Main transit', 132, 2), transit('All trans
+ let mapChecks = 0;
+ for (const compactLayout of [false, true]) {
+   const before = render(longSession, { compactLayout });
+-  assert.match(before.results, visibleReference);
+-  assert.match(before.results, /144\.6 km · approximately 7 h 2 min/);
++  assert.match(before.results, fullCyclingCard);
++  assert.match(before.results, /144\.6 km along roads and paths/);
++  assert.match(before.results, /7 h 2 min journey/);
+   assert.match(before.results, /Reference only: exceeds your 30-minute cycling budget/);
+-  assert.equal(mainCards(before.results), 2, 'The reference does not change the two recommendations');
++  assert.equal(mainCards(before.results), 3, 'The full cycling reference stays before the two transit recommendations');
+   assert.equal(before.map.bikeOnlySelected, false);
+   assert.equal(before.map.visible, !compactLayout);
+   const selection = { mobileView: 'planning', detailView: 'map' };
+@@ -518,8 +556,8 @@ mapChecks++;
+ 
+ const outsideWindowSource = bikepackingSession([busyTransit('Long-distance train', 120, 5)], direct(420));
+ const outsideWindow = bikepackingRender(outsideWindowSource);
+-assert.equal(mainCards(outsideWindow.results), 1, 'A seven-hour direct ride cannot win by having zero boardings against a two-hour train');
+-assert.match(outsideWindow.results, visibleReference);
++assert.equal(mainCards(outsideWindow.results), 2, 'The full seven-hour direct reference stays visible without winning against the two-hour train');
++assert.match(outsideWindow.results, fullCyclingCard);
+ assert.doesNotMatch(outsideWindow.results, /class="journey-card cycling-only-card selected"|>Fastest<\/span>/);
+ assert.equal(outsideWindow.map.bikeOnlySelected, false);
+ assert.equal(outsideWindow.trip.journey.id, 'Long-distance train');
+@@ -531,5 +569,38 @@ assert.match(restoredBikepacking.html, /aria-pressed="true"><strong>Bikepacking<
+ assert.doesNotMatch(restoredBikepacking.html, /class="journey-objectives"/);
+ assert.match(restoredBikepacking.results, /Bikepacking compares/);
+ 
+-console.log(JSON.stringify({ panels, handlerChecks, mapChecks, bikepackingPanels, bikepackingHandlerChecks,
++// Bike-first is a presentation invariant across presets and progressive updates,
++// independent of which route is selected or actually wins the timing comparison.
++let bikeFirstPanels = 0;
++for (const preset of ['commuter', 'bikepacking', 'personalized']) {
++  const styleOptions = preset === 'bikepacking' ? bikepackingOptions
++    : preset === 'commuter' ? options : { ...options, recommendationStyle: undefined };
++  for (const compactLayout of [false, true]) {
++    const selectedTransit = transit(`${preset} selected transit`, 18, 2);
++    const initial = session([selectedTransit], null, { options: styleOptions });
++    initial.confirmed = { baseline: initial.baseline, extended: null };
++    const selection = { tripPreset: preset, compactLayout, selectedId: selectedTransit.id };
++    const waiting = render(initial, { ...selection, loading: true }); bikeFirstPanels++;
++    assert.match(waiting.results, /class="cycling-unavailable"/);
++    const checked = { ...initial, cyclingComparison: direct(80), cyclingStatus: 'ready' };
++    const arriving = render(checked, { ...selection, loading: true }); bikeFirstPanels++;
++    assert.equal(arriving.map.selectedJourney.id, selectedTransit.id,
++      'A checked cycling card appearing first does not replace an explicit transit selection');
++    assert.equal(arriving.map.bikeOnlySelected, false);
++    assert.doesNotMatch(arriving.results.split('class="journey-card cycling-only-card')[1].split('</button>')[0],
++      />Fastest<\/span>|>Leave latest<\/span>|Earliest arrival in this search/,
++      'Listing cycling first does not make a slower ride the timing winner');
++    const later = session([transit(`${preset} later transit`, 18, 2, 1, 120)],
++      { ...direct(80), departure: at(120), arrival: at(200) }, { options: styleOptions, start: at(120) });
++    later.confirmed = { baseline: later.baseline, extended: null };
++    const categories = selectSession(later, 'baseline').proposals[0].categories;
++    const completed = render(checked, { ...selection, loading: false,
++      laterBatches: [{ key: 'bike-first-later', session: later, categories }] }); bikeFirstPanels++;
++    assert.match(completed.results, /Later departure<\/p>/);
++    assert.equal(completed.map.selectedJourney.id, selectedTransit.id,
++      'Later departures preserve selection and keep the full cycling card first');
++  }
++}
++
++console.log(JSON.stringify({ panels, handlerChecks, mapChecks, bikepackingPanels, bikepackingHandlerChecks, bikeFirstPanels,
+   status: 'passed', map: 'actual-draw-function-with-recording-adapter', browserInteraction: 'not-tested' }));
+diff --git a/src/App.tsx b/src/App.tsx
+index 238d82f..dae7717 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -146,6 +146,11 @@ function matchingRecommendationCategories(
+   options: Options,
+   commuterEffortWinner = false,
+ ) {
++  // A neutral transit comparison does not promise an effort improvement. All
++  // callers pass transit proposals, so retain their actual new labels when
++  // paging this broad choice. Requests for an effort benefit remain strict.
++  if (options.recommendationStyle === "commuter" && requested.includes("Transit option"))
++    return [...categories];
+   const role = (category: string) =>
+     options.recommendationStyle === "bikepacking" &&
+     ["Relaxed cycling", "Transit option"].includes(category)
+@@ -162,7 +167,9 @@ function matchingRecommendationCategories(
+   // actual label when paging that goal; a Fastest label alone is insufficient.
+   return matching.length || options.recommendationStyle !== "commuter"
+     ? matching
+-    : commuterEffortWinner && roles.has("commuter-alternative")
++    : commuterEffortWinner &&
++        roles.has("commuter-alternative") &&
++        categories.some((category) => category === "Fastest" || category === "Leave latest")
+       ? [...categories]
+       : [];
+ }
+@@ -844,18 +851,7 @@ export default function App() {
+     !!cyclingReference &&
+     rawSelected === null &&
+     cyclingIsChoice;
+-  const cyclingFirst = bikepackingResults
+-    ? recommendation.primaryJourneyId === COMMUTER_BIKE_ID || proposals.length === 0
+-    : !commuterResults || cyclingFastest || proposals.length === 0;
+   const hasRecommendations = proposals.length > 0 || !!recommendation.cyclingProposal;
+-  const cyclingLimitNotice =
+-    session && cyclingReference
+-      ? cyclingBudgetNotice(
+-          cyclingReference,
+-          session.options.maxBikeMinutes,
+-          session.options.minBikeMinutes ?? 0,
+-        )
+-      : null;
+   const cyclingCard =
+     session && cyclingReference ? (
+       <div className="journey-option">
+@@ -2247,11 +2243,11 @@ export default function App() {
+                   <p className="result-explanation">
+                     {commuterResults ? (
+                       <>
+-                        Commuter shows the{" "}
++                        Cycling only is listed first. Commuter compares the{" "}
+                         {session.options.arriveBy ? "latest departure" : "fastest journey"},
+-                        including cycling, and at most one transit alternative with less effort or
+-                        fewer boardings. The transit alternative allows up to 25% extra time, capped
+-                        at 2 hours, relative to the{" "}
++                        including cycling, with a checked transit option. Less effort or fewer
++                        boardings is labelled only when established. The transit alternative allows
++                        up to 25% extra time, capped at 2 hours, relative to the{" "}
+                         {session.options.arriveBy
+                           ? "latest found transit departure"
+                           : "fastest found transit journey"}
+@@ -2264,11 +2260,11 @@ export default function App() {
+                       </>
+                     ) : bikepackingResults ? (
+                       <>
+-                        Bikepacking compares cycling only with bike + public transport. Fewer
+-                        boardings is shown first; Relaxed cycling shows the lowest estimated mapped
+-                        cycling discomfort, with its boarding and time trade-offs. Alternatives
+-                        share the existing allowance of 25% of the reference transit journey’s
+-                        actual duration, capped at 2 hours; waiting before leaving is excluded. The
++                        Bikepacking compares cycling only with bike + public transport. Cycling only
++                        is listed first. Relaxed cycling shows the lowest estimated mapped cycling
++                        discomfort, with its boarding and time trade-offs. Alternatives share the
++                        existing allowance of 25% of the reference transit journey’s actual
++                        duration, capped at 2 hours; waiting before leaving is excluded. The
+                         reference is the
+                         {session.options.arriveBy
+                           ? " latest checked transit departure"
+@@ -2297,9 +2293,7 @@ export default function App() {
+               <div className="journey-list">
+                 {!loading && missingClimbing && <p className="notice">{missingClimbing}</p>}
+                 {cyclingReference ? (
+-                  cyclingIsChoice && cyclingFirst ? (
+-                    cyclingCard
+-                  ) : null
++                  cyclingCard
+                 ) : (
+                   <div className="cycling-unavailable" role="status">
+                     <strong>Cycling only</strong>
+@@ -2391,37 +2385,6 @@ export default function App() {
+                     </div>
+                   );
+                 })}
+-                {cyclingReference &&
+-                  (cyclingIsChoice ? (
+-                    !cyclingFirst && cyclingCard
+-                  ) : (
+-                    <div className="cycling-reference" aria-label="Cycling comparison">
+-                      <p>
+-                        <strong>Cycling only · routed</strong>
+-                        <span>
+-                          {cyclingReference.distanceKm.toFixed(1)} km · approximately{" "}
+-                          {formatMinutes(cyclingReference.minutes)}
+-                        </span>
+-                      </p>
+-                      <p className="comparison-note">
+-                        {cyclingLimitNotice ??
+-                          "Comparison route outside the recommendations above."}
+-                      </p>
+-                      {cyclingReference.outsideTimeWindow && (
+-                        <p className="comparison-note">
+-                          This ride falls outside the search time window.
+-                        </p>
+-                      )}
+-                      <div className="journey-card-actions">
+-                        <button type="button" onClick={() => viewJourneyMap(BIKE_ONLY_ID)}>
+-                          View cycling map
+-                        </button>
+-                        <button type="button" onClick={() => openJourney(BIKE_ONLY_ID)}>
+-                          Cycling details
+-                        </button>
+-                      </div>
+-                    </div>
+-                  ))}
+               </div>
+               <details className="search-coverage">
+                 <summary>Stops explored ({stops.length})</summary>
+diff --git a/src/commuterAcquisition.test.ts b/src/commuterAcquisition.test.ts
+index 954c24e..26b12c3 100644
+--- a/src/commuterAcquisition.test.ts
++++ b/src/commuterAcquisition.test.ts
+@@ -113,7 +113,7 @@ it("allows a checked bicycle-only initial answer after bounded transit compariso
+   assert.equal(result.moreAlternativesAvailable, true);
+   assert.notEqual(result.searchIncomplete, true);
+   assert.ok(cards.cyclingProposal);
+-  assert.equal(cards.proposals.length, 0, "An unhelpful transit card is not required to stop initial acquisition");
++  assert.equal(cards.proposals.length, 0, "No transit card is invented when the bounded acquisition finds no service");
+   assert.deepEqual(f.queries.map(query => `${query.from}:${query.to}`), [`${bus.id}:${end.id}`, `${rail.id}:${end.id}`]);
+   assert.ok(f.events.filter(event => event.startsWith("cycle:home:")).length <= 3, "Original access plus at most two alternatives");
+ });
+@@ -136,13 +136,14 @@ it("finds a slower, easier train after the faster bike result using bounded dire
+     "The short cycling finish is checked against transit arrival, not the faster bicycle window");
+ });
+ 
+-it("finishes the bounded comparison without a second card when all transit requires more effort", async () => {
++it("finishes the bounded comparison with a neutral transit card when all transit requires more effort", async () => {
+   const f = fixture(); f.state.accessMinutes = 24; f.state.trainDeparture = 40; f.state.trainArrival = 58;
+   f.state.feederArrival = 50; // The feeder bus cannot catch the earlier train.
+   const result = await f.run(), cards = selected(result);
+   assert.equal(result.moreAlternativesAvailable, true);
+   assert.ok(cards.cyclingProposal?.categories.includes("Fastest"));
+-  assert.equal(cards.proposals.length, 0, "A transit reference does not certify effort savings over cycling");
++  assert.equal(cards.proposals.length, 1, "A checked transit alternative remains selectable beside cycling");
++  assert.deepEqual(cards.proposals[0].categories, ["Transit option"], "A transit reference does not certify effort savings over cycling");
+   assert.equal(f.queries.length, 2, "Failure to improve effort does not launch an unbounded transit search");
+ });
+ 
+diff --git a/src/commuterRecommendations.test.ts b/src/commuterRecommendations.test.ts
+index 7786174..2801e49 100644
+--- a/src/commuterRecommendations.test.ts
++++ b/src/commuterRecommendations.test.ts
+@@ -54,7 +54,7 @@ it("keeps the overall fastest separate from effort inside the fastest transit jo
+   assert.equal(selected.groups[0].proposals.length, 1, "Cycling has one separate UI slot, not a duplicate transit card");
+ });
+ 
+-it("prefers fewer boardings at equal burden and keeps non-improving transit hidden", () => {
++it("prefers fewer boardings at equal burden and keeps a neutral transit comparison when cycling dominates", () => {
+   const context = direct(), rail = transit("rail", 24, 8), extraBus = transit("extra-bus", 24.5, 7, 2);
+   const o = { ...options, cyclingRoutePreference: "simplest" as const };
+   for (const journeys of [[rail, extraBus], [extraBus, rail]]) {
+@@ -63,7 +63,10 @@ it("prefers fewer boardings at equal burden and keeps non-improving transit hidd
+     assert.equal(selected[0].commuterEffortWinner, true);
+   }
+   const result = recommend([], [transit("dominated", 49.3, 25, 2)], [], o, undefined, context);
+-  assert.equal(result.proposals.length, 0);
++  assert.deepEqual(result.proposals.map(p => p.journey.id), ["dominated"]);
++  assert.deepEqual(result.proposals[0].categories, ["Transit option"]);
++  assert.equal(result.proposals[0].commuterEffortWinner, true);
++  assert.ok(Math.abs(result.proposals[0].extraMinutes - 29.3) < 1e-7);
+   assert.equal(result.cyclingProposal?.categories[0], "Fastest");
+   assert.deepEqual(result.unavailable, []);
+ });
+@@ -139,13 +142,20 @@ it("does not mark every Fastest card as a transit effort winner", () => {
+   assert.equal(uncertain[0].commuterEffortWinner, undefined, "Unknown effort cannot certify the paging goal");
+ });
+ 
+-it("merges equal effort-plus-handling outcomes and never lets missing ridden elevation certify a reduction", () => {
++it("retains neutral equal-burden and unknown-effort transit without certifying a reduction", () => {
+   const equalEffort = transit("equal", 24, 19);
+-  assert.equal(recommend([], [equalEffort], [], options, undefined, direct()).proposals.length, 0);
++  const equal = recommend([], [equalEffort], [], options, undefined, direct()).proposals;
++  assert.deepEqual(equal.map(p => p.journey.id), [equalEffort.id]);
++  assert.deepEqual(equal[0].categories, ["Transit option"]);
++  assert.equal(equal[0].commuterEffortWinner, true);
+   const uncertain = transit("unknown-uphill", 24, 8);
+   uncertain.originStation.cyclingRoute = { ...uncertain.originStation.cyclingRoute!,
+     elevation: uncertain.originStation.cyclingRoute!.elevation.map((point, i) => i ? { ...point, elevationM: null } : point) };
+-  assert.equal(recommend([], [uncertain], [], options, undefined, direct()).proposals.length, 0);
++  const unknown = recommend([], [uncertain], [], options, undefined, direct()).proposals;
++  assert.deepEqual(unknown.map(p => p.journey.id), [uncertain.id]);
++  assert.deepEqual(unknown[0].categories, ["Transit option"]);
++  assert.equal(unknown[0].commuterEffortWinner, undefined);
++  assert.match(unknown[0].explanations!.join(" "), /incomplete.*no effort improvement/i);
+   assert.equal(selectCommuter([uncertain], options).proposals[0].journey.id, uncertain.id, "Unknown effort does not erase arrival facts");
+   const unknownFastest = transit("unknown-fastest", 20, 2);
+   unknownFastest.originStation.cyclingRoute = { ...unknownFastest.originStation.cyclingRoute!,
+@@ -153,6 +163,33 @@ it("merges equal effort-plus-handling outcomes and never lets missing ridden ele
+   assert.equal(selectCommuter([unknownFastest, transit("known", 24, 0)], options).proposals.length, 1);
+ });
+ 
++it("keeps the known transit effort winner visible when cycling effort is unknown", () => {
++  const context = direct();
++  context.cyclingComparison!.routes![0].elevation[1].elevationM = null;
++  const early = transit("early", 30, 8), easier = transit("easier", 35, 4);
++  const selected = selectCommuter([early, easier], options, context).proposals;
++  assert.deepEqual(selected.map(p => p.journey.id), [COMMUTER_BIKE_ID, easier.id]);
++  assert.deepEqual(selected[1].categories, ["Transit option"]);
++  assert.equal(selected[1].commuterEffortWinner, true);
++  assert.match(selected[1].explanations!.join(" "), /Cycling effort is incomplete.*no effort improvement/i);
++});
++
++it("never manufactures a neutral transit card from an excluded scope or infeasible candidate", () => {
++  const uncertain = transit("uncertain-only", 25, 21);
++  assert.deepEqual(recommend([], [uncertain], [uncertain], { ...options, bicycleScope: "confirmed" }, undefined, direct()).proposals, []);
++  const prohibited = transit("prohibited-only", 25, 21);
++  assert.deepEqual(recommend([], [], [prohibited], options, undefined, direct()).proposals, []);
++  for (const [journey, changed] of [
++    [transit("over-riding", 40, 31), options],
++    [transit("over-boardings", 60, 25, 5), options],
++    [transit("over-horizon", 61, 25), { ...options, horizonMinutes: 60 }],
++    [transit("misses-arrival", 41, 25), { ...options, arriveBy: at(40).toISOString() }],
++  ] as const) {
++    const selected = selectCommuter([journey], changed, direct()).proposals;
++    assert.deepEqual(selected.map(p => p.journey.id), [COMMUTER_BIKE_ID], journey.id);
++  }
++});
++
+ it("keeps the chosen permission scope and does not infer Commuter from a Personalized objective combination", () => {
+   const confirmed = transit("confirmed", 24, 8), uncertain = transit("uncertain", 23, 8);
+   const result = recommend([confirmed], [uncertain], [uncertain], { ...options, bicycleScope: "confirmed" }, undefined, direct());
+@@ -287,8 +324,10 @@ it("retains a bike-dominated fastest transit journey as the transit time referen
+   const context = direct(22), fastestTransit = transit("bike-dominated-transit", 28, 23);
+   const easier = transit("later-easier-transit", 36, 2);
+   const selected = selectCommuter([fastestTransit, easier], options, context).proposals;
+-  assert.deepEqual(selected.map(p => p.journey.id), [COMMUTER_BIKE_ID],
+-    "The feasible 28-minute transit reference sets a 35-minute cutoff even though cycling beats its time and effort");
++  assert.deepEqual(selected.map(p => p.journey.id), [COMMUTER_BIKE_ID, fastestTransit.id],
++    "The 35-minute cutoff still excludes the later easier route, but the checked transit reference remains visible");
++  assert.deepEqual(selected[1].categories, ["Transit option"]);
++  assert.equal(selected[1].extraMinutes, 6);
+ });
+ 
+ it("makes no bicycle-relative time promise when the only effort-saving transit journey is slow", () => {
+@@ -305,12 +344,38 @@ it("retains an unknown-effort transit reference's known clock without inventing
+   reference.originStation.cyclingRoute!.elevation[1].elevationM = null;
+   const outside = transit("known-outside-window", 38, 0);
+   const selected = selectCommuter([reference, outside], options, direct(22)).proposals;
+-  assert.deepEqual(selected.map(p => p.journey.id), [COMMUTER_BIKE_ID],
+-    "Missing effort must not erase the 30-minute reference and create a more generous 38-minute reference");
++  assert.deepEqual(selected.map(p => p.journey.id), [COMMUTER_BIKE_ID, reference.id],
++    "Missing effort keeps the 30-minute reference and a neutral transit card without admitting the 38-minute route");
++  assert.deepEqual(selected[1].categories, ["Transit option"]);
+   const inside = transit("known-inside-window", 37.5, 1);
+   assert.equal(selectCommuter([reference, inside], options, direct(22)).proposals[1].journey.id, inside.id);
+ });
+ 
++it("retains transit through progressive acquisition when a faster reference excludes the effort-saving card", () => {
++  const context = direct(22), initial = transit("initial-easier", 36, 2);
++  const faster = transit("later-found-reference", 28, 23);
++  const before = selectCommuter([initial], options, context).proposals;
++  const after = selectCommuter([initial, faster], options, context).proposals;
++  assert.deepEqual(before.map(p => p.journey.id), [COMMUTER_BIKE_ID, initial.id]);
++  assert.deepEqual(before[1].categories, ["Less effort with transit"]);
++  assert.deepEqual(after.map(p => p.journey.id), [COMMUTER_BIKE_ID, faster.id]);
++  assert.deepEqual(after[1].categories, ["Transit option"]);
++  assert.ok(after[1].extraMinutes < before[1].extraMinutes);
++});
++
++it("keeps a neutral arrive-by transit option without weakening the departure window or deadline", () => {
++  const context = direct(20);
++  context.cyclingComparison = { ...context.cyclingComparison!, departure: at(100), arrival: at(120) };
++  const arrival = { ...options, arriveBy: at(120).toISOString() };
++  const latest = transit("latest-transit", 30, 24, 1, 85);
++  const earlier = transit("inside-known-minimum", 36, 23, 1, 78);
++  const outside = transit("outside-window", 36, 1, 1, 77.4);
++  const selected = selectCommuter([latest, earlier, outside], arrival, context).proposals;
++  assert.deepEqual(selected.map(p => p.journey.id), [COMMUTER_BIKE_ID, earlier.id]);
++  assert.deepEqual(selected[1].categories, ["Transit option"]);
++  assert.equal(selected[1].extraMinutes, 22);
++});
++
+ it("anchors arrive-by effort alternatives to the latest transit departure while showing loss against cycling", () => {
+   const context = direct(20);
+   context.cyclingComparison = { ...context.cyclingComparison!, departure: at(100), arrival: at(120) };
+diff --git a/src/commuterRecommendations.ts b/src/commuterRecommendations.ts
+index ae500b5..efabe2c 100644
+--- a/src/commuterRecommendations.ts
++++ b/src/commuterRecommendations.ts
+@@ -108,7 +108,8 @@ function measuredCandidates(journeys: Journey[], options: Options, context?: Com
+ 
+ /** Fastest compares every feasible mode, including cycling-only. The transit
+  * effort comparison uses the fastest feasible transit journey's time window.
+- * Origin waiting is never subtracted from either arrival comparison. */
++ * Keep a neutral transit comparison if cycling wins without a verified effort
++ * saving. Origin waiting stays part of both arrival comparisons. */
+ export function selectCommuter(journeys: Journey[], options: Options, context?: CommuterContext): {
+   proposals: Proposal[]; cyclingEligible: boolean;
+ } {
+@@ -157,6 +158,22 @@ export function selectCommuter(journeys: Journey[], options: Options, context?:
+     // distinguishable; using transit alone does not establish an improvement.
+     proposals.push(make(easiest, [effortSaved > epsilon ? "Less effort with transit" : "Fewer boardings"], [notes.join(" · ") + "."]));
+   }
++  if (fastest.boards === 0 && proposals.length === 1 && fastestTransit) {
++    // A known improvement earns its benefit label above. Its absence must not
++    // hide every feasible transit route: retain the same in-window effort
++    // winner, or the transit time reference when no effort score is known.
++    // This does not relax the time window or manufacture missing evidence.
++    const transit = easiest ?? fastestTransit;
++    const ranking = easiest
++      ? "Lowest known effort plus boarding handling among checked public-transport journeys within the transit time allowance."
++      : `${options.arriveBy ? "Latest-departing" : "Fastest"} checked public-transport alternative.`;
++    const uncertainty = !easiest
++      ? " Cycling effort is incomplete for the transit alternatives, so no effort improvement is claimed."
++      : !fastest.known
++        ? " Cycling effort is incomplete, so no effort improvement over cycling only is claimed."
++        : " This option does not reduce combined estimated effort and boarding handling compared with cycling only.";
++    proposals.push(make(transit, ["Transit option"], [ranking + uncertainty]));
++  }
+   return { proposals, cyclingEligible: !!direct };
+ }
+ 

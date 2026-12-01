@@ -1,5 +1,13 @@
 # Decisions
 
+## 1 December 2026 — always show checked cycling first and keep feasible transit selectable
+
+**Latest owner instruction:** restore bike + public transport results and put the bicycle proposal first; the clarified failing corridor is Witikon → Leimbach in Zürich.
+
+**Decision implemented on the Site:** a feasible Commuter transit pool remains inspectable even when direct cycling wins and no verified benefit alternative survives. Retain the known minimum effort-plus-handling transit journey within the existing transit-relative allowance; otherwise retain the fastest feasible transit with explicit effort uncertainty. Label it Transit option. Preserve bicycle restrictions, all hard limits, the one-unit boarding coefficient and the existing 25% / two-hour window.
+
+**Presentation:** one complete checked cycling card precedes every transit card for all presets and progressive/later results. Ordering does not change the actual Fastest label, eligibility or explicit selection. Neutral transit paging can retain later actual labels, while effort-benefit requests remain evidence-based. This supersedes earlier improvement-only transit hiding and ranking-dependent cycling order. Main's older application is not replaced; exact source and publication provenance are retained in the [release record](TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md).
+
 ## 1 December 2026 — visible cycling and strict fallback service evidence
 
 **Correction:** successful headless route acquisition did not prove that the user could see and select the path. Checked cycling must remain visibly selectable even above the riding limit, with an explicit full-route map action. Recommendation constraints and Commuter's two-card limit stay intact.

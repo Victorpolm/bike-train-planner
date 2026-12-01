@@ -1,5 +1,11 @@
 # Experiments and golden journeys
 
+## 2026-12-01 — transit retention and cycling-first regression
+
+Eight selection/acquisition assertions fail before the repair; the complete fixed Site suite passes 1,433 tests. Cases cover direct-cycling domination, equal burden, missing effort, a faster newly acquired transit reference removing the previous benefit winner, arrive-by, excluded bicycle scopes and hard constraints. Actual-App checks verify cycling exactly once and first, visible map action, retained explicit selection, truthful labels and later paging across three presets and desktop/phone layout states: 56 panels, 21 handlers, 8 map checks.
+
+Fresh named Witikon→Zürich Leimbach at the earlier 1 December 16:23 / 30 km/h settings returns 25-minute cycling and 38-minute S24/B70 mixed travel in Commuter. Earlier exact map points in Bikepacking retain 27-minute cycling and a 38-minute B91/B31 mixed alternative. Its recording-output failure is qualified: the complete saved graph replays all 513 native IDs, but full request/error timings were not retained. ETH Hönggerberg–Stadelhofen and Zürich–Laax checks also retain cycling and transit with no request errors. The existing 142/889-ID Bikepacking golden replay remains unchanged. [Inputs, evidence and publication](TRANSIT_RECOVERY_AND_BIKE_FIRST_2026-12-01.md).
+
 ## 2026-12-01 — checked cycling visibility and B441 exact-course recovery
 
 The frozen v122 client retained 151.098 km / 463 modelled minutes of cycling in two Zürich HB–Laax 13:45 searches, ready in 9.766/9.203 seconds despite optional-profile failures. These headless observations isolate the display defect; they do not measure browser painting.

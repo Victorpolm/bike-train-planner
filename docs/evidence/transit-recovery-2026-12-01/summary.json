@@ -1,0 +1,798 @@
+{
+  "schema": "reroute-transit-recovery-evidence-v1",
+  "date": "2026-12-01",
+  "timeZone": "Europe/Zurich",
+  "siteBaselineVersion": 125,
+  "siteBaselineCommit": "625eb680ed8311d0882be39eb8e042bb997e17fc",
+  "githubBaselineCommit": "9c5beb4005049ed2d40cb555a262aaf9b6743587",
+  "sourceSha256": {
+    "src/App.tsx": "2a5fdd008a85dff806d9faf04596a37fd29cd4a7a192f9b8f578a7c346424d40",
+    "src/commuterRecommendations.ts": "43eaa9dafe924fe5cba6da2237ca2080c6ace736f99cdf7b878ce0d8334ee061",
+    "src/commuterRecommendations.test.ts": "d277bfb61f316d4b82bda166341c0a619ba7574e82b4a20d16c8db0109c025bb",
+    "src/commuterAcquisition.test.ts": "b0a1f9263e93a70e73d0afa2a0dd55e2231be915ede90c6ffa521ce96fc86956",
+    "scripts/check-commuter-presentation.mjs": "65a1cfc39d97369b3c47dd6dbd71d461c5cdb50080cd51e12b61a31056144ab9"
+  },
+  "verification": {
+    "fullTests": 1433,
+    "failures": 0,
+    "focusedTests": 76,
+    "regressionsFailingBefore": 8,
+    "renderedPanels": 56,
+    "handlerChecks": 21,
+    "mapChecks": 8,
+    "recordedBikepackingExactJourneyIdCounts": [
+      142,
+      889
+    ],
+    "productionBuild": "passed: TypeScript, frontend, Worker",
+    "changedFormatting": "passed",
+    "fullTsxFormatting": "pre-existing failures in unchanged JourneyPrice.tsx and PrivacyNotice.tsx",
+    "browserInteraction": "not verified: managed preview relay unavailable; cloud browser has no signed-in Site session",
+    "independentReviews": "core selection and UI/paging: no blocking issue"
+  },
+  "liveCases": [
+    {
+      "jobId": "commuter-transit-recovery-urban",
+      "capturedAt": "2026-12-01T20:08:10.760Z",
+      "completedAt": "2026-12-01T20:08:48.970Z",
+      "input": {
+        "queryId": "JA-URB-01",
+        "context": "urban",
+        "timeStratum": "weekday_peak",
+        "timeZone": "Europe/Zurich",
+        "start": "2026-12-02T07:30:00+01:00",
+        "from": {
+          "stopId": "8591122",
+          "sloid": "ch:1:sloid:91122",
+          "label": "Zürich, ETH Hönggerberg",
+          "lat": 47.408678577063284,
+          "lon": 8.507709920258362,
+          "kind": "bus",
+          "coordinate_source": "official_didok_service_point",
+          "stop_modes": [
+            "BUS"
+          ],
+          "entrance_review": "public_stop_coordinate_not_surveyed_entrance"
+        },
+        "to": {
+          "stopId": "8503003",
+          "sloid": "ch:1:sloid:3003",
+          "label": "Zürich Stadelhofen",
+          "lat": 47.36660976671019,
+          "lon": 8.548489088449456,
+          "kind": "station",
+          "coordinate_source": "official_didok_service_point",
+          "stop_modes": [
+            "TRAIN"
+          ],
+          "entrance_review": "public_stop_coordinate_not_surveyed_entrance"
+        },
+        "waypoints": [],
+        "mode": "baseline",
+        "options": {
+          "cyclingPosition": "anywhere",
+          "takeBikeOnTransit": true,
+          "maxWalkingMinutes": "unlimited",
+          "maxCyclingTransfers": 2,
+          "minBikeMinutes": 0,
+          "maxBikeMinutes": 30,
+          "maxAccessMinutes": 30,
+          "maxEgressMinutes": 30,
+          "maxIntermediateMinutes": 30,
+          "maxBoardings": 4,
+          "horizonMinutes": 1440,
+          "boardingMinutes": 3,
+          "extraTimeMinutes": 60,
+          "endpointPreference": "none",
+          "busPreference": "include-unknown",
+          "hills": {
+            "mode": "none",
+            "maxUphillPercent": 6,
+            "extraMinutes": 15
+          },
+          "climbOptimization": false,
+          "cyclingPace": {
+            "flatSpeedKmh": 20,
+            "electricAssist": false
+          },
+          "cyclingRoutePreference": "simplest",
+          "bicycleScope": "allow-uncertain",
+          "objectives": [
+            "fastest",
+            "less-effort"
+          ],
+          "recommendationStyle": "commuter",
+          "followSignedRoutes": false,
+          "rainMode": false,
+          "bicycleAtOrigin": true,
+          "walkingOnly": false,
+          "fareProfile": {
+            "passenger": "full",
+            "annualBikePass": false,
+            "age": 30,
+            "travelClass": "second"
+          }
+        },
+        "selection": {
+          "kind": "purposive_public_stop",
+          "criterion": "Predeclared public Swiss operational corridor; no routing outcome used."
+        },
+        "pairedFull": true,
+        "privacy": "Public named Swiss transport stops only; no user address or private location.",
+        "id": "commuter-transit-recovery-urban",
+        "acquisitionDepth": "initial"
+      },
+      "status": "routes_returned",
+      "measured": {
+        "planWallMs": 38045.92624,
+        "firstResultMs": 6806.097851999999,
+        "firstTransitMs": 6804.783576999998,
+        "firstBikeOnlyMs": 10036.831932000001,
+        "firstRetainedMixedMs": 7633.707889999998,
+        "firstDisplayedMixedMs": null,
+        "requests": 22,
+        "requestErrors": 0,
+        "cumulativeBatchRequests": 22,
+        "stillPendingAfterAbort": 0
+      },
+      "bikeOnly": {
+        "status": "ready",
+        "result": {
+          "distanceKm": 7.121,
+          "minutes": 21,
+          "departure": "2026-12-02T06:30:00.000Z",
+          "arrival": "2026-12-02T06:51:00.000Z",
+          "outsideTimeWindow": false,
+          "routeCount": 1
+        }
+      },
+      "retainedTransit": 38,
+      "proposals": [
+        {
+          "categories": [
+            "Less effort with transit"
+          ],
+          "idSha256": "ee5cf187d31825d3992777695cd82bfb9529349e08e96b3982e239c31966bff8",
+          "minutes": 32,
+          "departure": "2026-12-02T06:35:00.000Z",
+          "arrival": "2026-12-02T07:07:00.000Z",
+          "metrics": {
+            "ascent": 0,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 32,
+            "leave": -1796193300000,
+            "bike": 0,
+            "walk": 4,
+            "active": 4,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 0
+          },
+          "legs": [
+            {
+              "mode": "transit",
+              "service": "B 80",
+              "from": "Zürich, ETH Hönggerberg",
+              "to": "Zürich Oerlikon, Bahnhof Nord"
+            },
+            {
+              "mode": "walk",
+              "service": "Transfer on foot",
+              "from": "Zürich Oerlikon, Bahnhof Nord",
+              "to": "Zürich Oerlikon"
+            },
+            {
+              "mode": "transit",
+              "service": "S3",
+              "from": "Zürich Oerlikon",
+              "to": "Zürich Stadelhofen"
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "requestErrors": [],
+      "captureSha256": "0090378f723ef70eb85a8e5adefaa3f76e0433e3207655f319baf3787c88e566",
+      "graphCapture": {
+        "file": "graphs/commuter-transit-recovery-urban.json.gz",
+        "sha256": "04278ae789fdb9318f7a84a4bf670e9be9f0f0a780a6d637931e323eb1433f75",
+        "uncompressedBytes": 3342439,
+        "version": "reroute-acquired-graph-v1",
+        "status": "captured"
+      }
+    },
+    {
+      "jobId": "commuter-zurich-laax",
+      "capturedAt": "2026-12-01T20:10:20.047Z",
+      "completedAt": "2026-12-01T20:11:05.983Z",
+      "input": {
+        "queryId": "live-regression-zurich-laax",
+        "context": "urban",
+        "timeStratum": "weekday_peak",
+        "timeZone": "Europe/Zurich",
+        "start": "2026-12-02T12:30:00+01:00",
+        "from": {
+          "lat": 47.3781762,
+          "lon": 8.54021154,
+          "label": "Zürich HB",
+          "stopId": "8503000",
+          "kind": "train"
+        },
+        "to": {
+          "label": "Laax GR, posta",
+          "stopId": "8509786",
+          "lat": 46.806492,
+          "lon": 9.258086,
+          "kind": "bus"
+        },
+        "waypoints": [],
+        "mode": "baseline",
+        "options": {
+          "cyclingPosition": "anywhere",
+          "takeBikeOnTransit": true,
+          "maxWalkingMinutes": "unlimited",
+          "maxCyclingTransfers": 2,
+          "minBikeMinutes": 0,
+          "maxBikeMinutes": 30,
+          "maxAccessMinutes": 30,
+          "maxEgressMinutes": 30,
+          "maxIntermediateMinutes": 30,
+          "maxBoardings": 4,
+          "horizonMinutes": 1440,
+          "boardingMinutes": 3,
+          "extraTimeMinutes": 60,
+          "endpointPreference": "none",
+          "busPreference": "include-unknown",
+          "hills": {
+            "mode": "none",
+            "maxUphillPercent": 6,
+            "extraMinutes": 15
+          },
+          "climbOptimization": false,
+          "cyclingPace": {
+            "flatSpeedKmh": 25,
+            "electricAssist": false
+          },
+          "cyclingRoutePreference": "simplest",
+          "bicycleScope": "allow-uncertain",
+          "objectives": [
+            "fastest",
+            "less-effort"
+          ],
+          "recommendationStyle": "commuter",
+          "followSignedRoutes": false,
+          "rainMode": false,
+          "bicycleAtOrigin": true,
+          "walkingOnly": false,
+          "fareProfile": {
+            "passenger": "full",
+            "annualBikePass": false,
+            "age": 30,
+            "travelClass": "second"
+          }
+        },
+        "selection": {
+          "kind": "purposive_public_stop",
+          "criterion": "Predeclared public Swiss operational corridor; no routing outcome used."
+        },
+        "pairedFull": true,
+        "privacy": "Public named Swiss transport stops only; no user address or private location.",
+        "id": "commuter-zurich-laax",
+        "acquisitionDepth": "initial"
+      },
+      "status": "routes_returned",
+      "measured": {
+        "planWallMs": 45576.260626999996,
+        "firstResultMs": 3676.6214709999986,
+        "firstTransitMs": 3675.3069049999976,
+        "firstBikeOnlyMs": 8979.212898999998,
+        "firstRetainedMixedMs": 13825.777193000002,
+        "firstDisplayedMixedMs": 18794.715675,
+        "requests": 20,
+        "requestErrors": 0,
+        "cumulativeBatchRequests": 20,
+        "stillPendingAfterAbort": 0
+      },
+      "bikeOnly": {
+        "status": "ready",
+        "result": {
+          "distanceKm": 144.59,
+          "minutes": 422,
+          "departure": "2026-12-02T11:30:00.000Z",
+          "arrival": "2026-12-02T18:32:00.000Z",
+          "outsideTimeWindow": false,
+          "routeCount": 1
+        }
+      },
+      "retainedTransit": 12,
+      "proposals": [
+        {
+          "categories": [
+            "Fastest"
+          ],
+          "idSha256": "e740f531a6e8e32dcdd20f9e90d95fede510c85dd001dd9182399852e56c457b",
+          "minutes": 132,
+          "departure": "2026-12-02T11:35:00.000Z",
+          "arrival": "2026-12-02T13:47:00.000Z",
+          "metrics": {
+            "ascent": 9,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 132,
+            "leave": -1796211300000,
+            "bike": 2.1120436760923007,
+            "walk": 3.8879563239076993,
+            "active": 6,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 3
+          },
+          "legs": [
+            {
+              "mode": "transit",
+              "service": "IC3",
+              "from": "Zürich HB",
+              "to": "Chur"
+            },
+            {
+              "mode": "walk",
+              "service": "Transfer on foot",
+              "from": "Chur",
+              "to": "Chur, Postautostation"
+            },
+            {
+              "mode": "transit",
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, Marcau"
+            },
+            {
+              "mode": "bike",
+              "service": "Cycle",
+              "from": "Laax GR, Marcau",
+              "to": "Laax GR, posta"
+            }
+          ]
+        },
+        {
+          "categories": [
+            "Less effort with transit"
+          ],
+          "idSha256": "d0136b9ebaf4a02c7591ffcf44ccbd3673f1587915dde8dc8a0046ecb204da23",
+          "minutes": 133,
+          "departure": "2026-12-02T11:35:00.000Z",
+          "arrival": "2026-12-02T13:48:00.000Z",
+          "metrics": {
+            "ascent": 0,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 133,
+            "leave": -1796211300000,
+            "bike": 0,
+            "walk": 3,
+            "active": 3,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 0
+          },
+          "legs": [
+            {
+              "mode": "transit",
+              "service": "IC3",
+              "from": "Zürich HB",
+              "to": "Chur"
+            },
+            {
+              "mode": "walk",
+              "service": "Transfer on foot",
+              "from": "Chur",
+              "to": "Chur, Postautostation"
+            },
+            {
+              "mode": "transit",
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, posta"
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "requestErrors": [],
+      "captureSha256": "a73980bd23542d150c157c59b789b97182e96bab0b5a565310cc4b1fcd856aca",
+      "graphCapture": {
+        "file": "graphs/commuter-zurich-laax.json.gz",
+        "sha256": "97c52f749b9362a24d4921afe7bfd155f116206f4f5402fe80dfb2ee387577cf",
+        "uncompressedBytes": 6134943,
+        "version": "reroute-acquired-graph-v1",
+        "status": "captured"
+      }
+    },
+    {
+      "jobId": "witikon-leimbach-commuter-named",
+      "capturedAt": "2026-12-01T20:13:36.136Z",
+      "completedAt": "2026-12-01T20:14:10.705Z",
+      "input": {
+        "queryId": "witikon-leimbach-named",
+        "context": "urban",
+        "timeStratum": "weekday_peak",
+        "timeZone": "Europe/Zurich",
+        "start": "2026-12-01T16:23:00+01:00",
+        "from": {
+          "label": "Witikon, Zurich",
+          "lat": 47.35831,
+          "lon": 8.590628,
+          "kind": "poi",
+          "detail": "Place · 8053 Zurich",
+          "source": "photon"
+        },
+        "to": {
+          "label": "Leimbach, Zürich",
+          "lat": 47.330511,
+          "lon": 8.512539
+        },
+        "waypoints": [],
+        "mode": "baseline",
+        "options": {
+          "cyclingPosition": "anywhere",
+          "takeBikeOnTransit": true,
+          "maxWalkingMinutes": "unlimited",
+          "maxCyclingTransfers": 2,
+          "minBikeMinutes": 0,
+          "maxBikeMinutes": 30,
+          "maxAccessMinutes": 30,
+          "maxEgressMinutes": 30,
+          "maxIntermediateMinutes": 30,
+          "maxBoardings": 4,
+          "horizonMinutes": 1440,
+          "boardingMinutes": 3,
+          "extraTimeMinutes": 60,
+          "endpointPreference": "none",
+          "busPreference": "include-unknown",
+          "hills": {
+            "mode": "none",
+            "maxUphillPercent": 6,
+            "extraMinutes": 15
+          },
+          "climbOptimization": false,
+          "cyclingPace": {
+            "flatSpeedKmh": 30,
+            "electricAssist": false
+          },
+          "cyclingRoutePreference": "simplest",
+          "bicycleScope": "allow-uncertain",
+          "objectives": [
+            "fastest",
+            "less-effort"
+          ],
+          "recommendationStyle": "commuter",
+          "followSignedRoutes": false,
+          "rainMode": false,
+          "bicycleAtOrigin": true,
+          "walkingOnly": false,
+          "fareProfile": {
+            "passenger": "full",
+            "annualBikePass": false,
+            "age": 30,
+            "travelClass": "second"
+          }
+        },
+        "selection": {
+          "kind": "purposive_public_stop",
+          "criterion": "Predeclared public Swiss operational corridor; no routing outcome used."
+        },
+        "pairedFull": true,
+        "privacy": "Public named Swiss transport stops only; no user address or private location.",
+        "id": "witikon-leimbach-commuter-named",
+        "acquisitionDepth": "initial"
+      },
+      "status": "routes_returned",
+      "measured": {
+        "planWallMs": 34353.894637000005,
+        "firstResultMs": 4809.734765000001,
+        "firstTransitMs": 13012.548038000008,
+        "firstBikeOnlyMs": 4809.734353000007,
+        "firstRetainedMixedMs": 13012.655360000004,
+        "firstDisplayedMixedMs": 13012.870758000005,
+        "requests": 30,
+        "requestErrors": 1,
+        "cumulativeBatchRequests": 30,
+        "stillPendingAfterAbort": 0
+      },
+      "bikeOnly": {
+        "status": "ready",
+        "result": {
+          "distanceKm": 10.514,
+          "minutes": 25,
+          "departure": "2026-12-01T15:23:00.000Z",
+          "arrival": "2026-12-01T15:48:00.000Z",
+          "outsideTimeWindow": false,
+          "routeCount": 1
+        }
+      },
+      "retainedTransit": 51,
+      "proposals": [
+        {
+          "categories": [
+            "Less effort with transit"
+          ],
+          "idSha256": "fee5a670438b3b0cc745c15af01395c846506cefe75d5ca31b9f8f9173df3985",
+          "minutes": 38,
+          "departure": "2026-12-01T15:37:00.000Z",
+          "arrival": "2026-12-01T16:15:00.000Z",
+          "metrics": {
+            "ascent": 27,
+            "steepM": 200,
+            "excessM": 7.509096338880738,
+            "time": 38,
+            "leave": -1796139420000,
+            "bike": 9.940682532246086,
+            "walk": 7.059317467753914,
+            "active": 17,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 11,
+            "activeEnd": 3
+          },
+          "legs": [
+            {
+              "mode": "bike",
+              "service": "Cycle",
+              "from": "Witikon, Zurich",
+              "to": "Zürich HB"
+            },
+            {
+              "mode": "transit",
+              "service": "S24",
+              "from": "Zürich HB",
+              "to": "Zürich Wollishofen"
+            },
+            {
+              "mode": "walk",
+              "service": "Transfer on foot",
+              "from": "Zürich Wollishofen",
+              "to": "Zürich Wollishofen,Bhf/Staubst"
+            },
+            {
+              "mode": "transit",
+              "service": "B 70",
+              "from": "Zürich Wollishofen,Bhf/Staubst",
+              "to": "Zürich, Marbachweg"
+            },
+            {
+              "mode": "bike",
+              "service": "Cycle",
+              "from": "Zürich, Marbachweg",
+              "to": "Leimbach, Zürich"
+            }
+          ]
+        }
+      ],
+      "warnings": [],
+      "requestErrors": [
+        {
+          "url": "https://bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site/api/stops/v1?lat=47.330511&lon=8.512539&minutes=522&from=2026-12-01&through=2026-12-02",
+          "status": null,
+          "error": {
+            "name": "TimeoutError",
+            "message": "Request timed out",
+            "code": 23
+          },
+          "requestSignalAborted": true
+        }
+      ],
+      "captureSha256": "4395c8dd67e3b0952d565c79eb08cec2e610fff26f5892a89ab459f8ea2d1ede",
+      "graphCapture": {
+        "file": "graphs/witikon-leimbach-commuter-named.json.gz",
+        "sha256": "8b81fb004c47aa3d9a11cc5e8b4dc7457bf76cca36d585cd391528563c4bd844",
+        "uncompressedBytes": 5429548,
+        "version": "reroute-acquired-graph-v1",
+        "status": "captured"
+      }
+    }
+  ],
+  "freshBikepackingGraphRecovery": {
+    "sourceBase": "625eb680ed8311d0882be39eb8e042bb997e17fc",
+    "capturedAsOf": "2026-12-01T20:13:09.309Z",
+    "input": {
+      "from": {
+        "lat": 47.36055,
+        "lon": 8.58821,
+        "label": "Map point · 47.36055, 8.58821"
+      },
+      "to": {
+        "lat": 47.33104,
+        "lon": 8.51371,
+        "label": "Map point · 47.33104, 8.51371"
+      },
+      "start": "2026-12-01T15:23:00.000Z",
+      "options": {
+        "cyclingPosition": "anywhere",
+        "takeBikeOnTransit": true,
+        "maxWalkingMinutes": "unlimited",
+        "maxCyclingTransfers": 2,
+        "maxBikeMinutes": 1440,
+        "maxAccessMinutes": 1440,
+        "maxEgressMinutes": 1440,
+        "maxIntermediateMinutes": 1440,
+        "maxBoardings": 4,
+        "horizonMinutes": 1440,
+        "boardingMinutes": 3,
+        "extraTimeMinutes": 60,
+        "endpointPreference": "none",
+        "busPreference": "include-unknown",
+        "cyclingPace": {
+          "flatSpeedKmh": 30,
+          "electricAssist": false
+        },
+        "fareProfile": {
+          "passenger": "full",
+          "annualBikePass": false,
+          "age": 30,
+          "travelClass": "second"
+        },
+        "objectives": [
+          "fewer-boardings",
+          "less-traffic"
+        ],
+        "bicycleScope": "confirmed",
+        "bicycleAtOrigin": true,
+        "minBikeMinutes": 0,
+        "hills": {
+          "mode": "none",
+          "maxUphillPercent": 6,
+          "extraMinutes": 15
+        },
+        "climbOptimization": false,
+        "cyclingRoutePreference": "lower-stress",
+        "recommendationStyle": "bikepacking",
+        "followSignedRoutes": false,
+        "rainMode": false,
+        "walkingOnly": false
+      }
+    },
+    "graphSha256": "9996d1360a5f114f4e3f1bcc4a30ca012df6059a93bbc9fa8817a2aff9e284bf",
+    "graphBytes": 1297179,
+    "exactNativeJourneyIdParity": true,
+    "retainedTransit": 513,
+    "inTimeWindow": 3,
+    "acquisitionIncomplete": true,
+    "cycling": {
+      "distanceKm": 10.49,
+      "minutes": 27,
+      "arrival": "2026-12-01T15:50:00.000Z",
+      "routeCount": 1
+    },
+    "cyclingProposal": {
+      "categories": [
+        "Cycling only",
+        "Fewer boardings"
+      ],
+      "services": [
+        "Cycle"
+      ],
+      "minutes": 27,
+      "departure": "2026-12-01T15:23:00.000Z",
+      "arrival": "2026-12-01T15:50:00.000Z",
+      "metrics": {
+        "ascent": 98,
+        "steepM": 500,
+        "excessM": 20.1450668527807,
+        "time": 27,
+        "leave": -1796138580000,
+        "bike": 22.910596072448513,
+        "walk": 4.089403927551487,
+        "active": 27,
+        "start": 0,
+        "end": 0,
+        "middle": 0,
+        "boardings": 0,
+        "activeStart": 0,
+        "activeEnd": 27
+      },
+      "legs": [
+        {
+          "mode": "bike",
+          "service": "Cycle",
+          "from": "Map point · 47.36055, 8.58821",
+          "to": "Map point · 47.33104, 8.51371"
+        }
+      ],
+      "extraMinutes": 2
+    },
+    "transitProposals": [
+      {
+        "categories": [
+          "Relaxed cycling"
+        ],
+        "services": [
+          "B 91",
+          "B 31"
+        ],
+        "minutes": 38,
+        "departure": "2026-12-01T15:32:00.000Z",
+        "arrival": "2026-12-01T16:10:00.000Z",
+        "metrics": {
+          "ascent": 98,
+          "steepM": 600,
+          "excessM": 19.78177526354534,
+          "time": 47,
+          "leave": -1796138580000,
+          "bike": 22.114294438597945,
+          "walk": 5.885705561402055,
+          "active": 28,
+          "start": 0,
+          "end": 0,
+          "middle": 0,
+          "boardings": 2,
+          "activeStart": 2,
+          "activeEnd": 25
+        },
+        "legs": [
+          {
+            "mode": "bike",
+            "service": "Cycle",
+            "from": "Map point · 47.36055, 8.58821",
+            "to": "Zürich, Buchholz"
+          },
+          {
+            "mode": "transit",
+            "service": "B 91",
+            "from": "Zürich, Buchholz",
+            "to": "Zürich, Zentrum Witikon"
+          },
+          {
+            "mode": "walk",
+            "service": "Station transfer",
+            "from": "Zürich, Zentrum Witikon",
+            "to": "Zürich, Zentrum Witikon"
+          },
+          {
+            "mode": "transit",
+            "service": "B 31",
+            "from": "Zürich, Zentrum Witikon",
+            "to": "Zürich, Waserstrasse"
+          },
+          {
+            "mode": "bike",
+            "service": "Cycle",
+            "from": "Zürich, Waserstrasse",
+            "to": "Map point · 47.33104, 8.51371"
+          }
+        ],
+        "extraMinutes": 22
+      }
+    ],
+    "captureLimitation": "Legacy capture runner exceeded JSON string limit serializing redundant normalized geometry after saving the complete acquired graph. This summary re-solves that exact graph with zero network and checks exact native journey ID parity. End-to-end timing and full request-error count were not retained."
+  },
+  "qualifications": [
+    "Fresh live checks used modified current-source client against deployed v125 APIs; no server code changes in this repair.",
+    "Earlier 1 December 16:23 and 30 km/h settings were reused for Witikon–Leimbach; latest user preset/time were not respecified.",
+    "Selected named points explicitly use Witikon, Zurich and Leimbach, Zürich; bare names can be ambiguous.",
+    "Live provider caches and local workload were uncontrolled; timings are observations, not performance-improvement estimates.",
+    "Recorded raw captures and graph hashes identify evidence observed during the task; only this compact evidence and existing deterministic regressions are added to source."
+  ],
+  "publication": {
+    "version": 126,
+    "sourceCommit": "6770ca9b7c2216f478f5043fe8c1c047574d5126",
+    "deploymentId": "appgdep_6b0f2b063a98819197400894331a74c4",
+    "publishedAt": "2026-12-01T20:16:25.834957+00:00",
+    "audience": "owner-only",
+    "archiveSha256": "sha256:f4f3c89098657f21bb0d4742769f740fd4332bacf93c9d3d7478cbd4a29f0eea",
+    "patchPath": "docs/patches/site-v125-to-v126-transit-recovery.patch",
+    "patchSha256": "45cac85282695c5793dbac3eb405d72d6b45b1f8f1b68c3f6fd6f6d73af03097",
+    "exactAppliedTree": "ee544cb7f99f9c3790192f4b9235bdecafa4f882"
+  }
+}
