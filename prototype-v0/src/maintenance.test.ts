@@ -68,7 +68,7 @@ it("keeps stale provider estimates out of successful live-observation counts",as
  sql.close();
 });
 it("warns before rule/zone renewal and escalates 30, 14 and 7 days without extending coverage",()=>{
- const state=(day:string)=>monitoredHealth(new Date(day+"T12:00:00Z")).find(s=>s.source.id==="operator-bernmobil")!;
+ const state=(day:string)=>monitoredHealth(new Date(day+"T12:00:00Z")).find(s=>s.source.id==="tpg-line-12")!;
  assert.equal(state("2026-10-13").state,"review-due");assert.equal(state("2026-11-12").urgency,"soon");
  assert.equal(state("2026-11-28").urgency,"urgent");assert.equal(state("2026-12-05").urgency,"critical");
  assert.equal(state("2026-12-13").urgency,"expired");assert.equal(state("2026-12-13").source.validThrough,"2026-12-12");
@@ -80,4 +80,15 @@ it("alerts only on five consecutive weekday observations and distinguishes error
  assert.notEqual(canaryAlert(history.slice(1),new Date("2026-10-16T12:00:00Z")).state,"attention");
  assert.notEqual(canaryAlert(history.map((r,i)=>i===2?{...r,status:"error"}:r),new Date("2026-10-16T12:00:00Z")).state,"attention");
  assert.equal(canaryAlert(history,new Date("2026-10-22T12:00:00Z")).state,"stale");
+});
+it("recognizes a manual weekend check without erasing the separate five-weekday trend",()=>{
+ const row=(day:string,status:CanaryResult['status']):CanaryResult=>({day,checkedAt:day+"T14:39:00Z",status,
+  services:16,estimatedTimes:42,parsedEstimates:16,fixtureSaved:true,
+  tripInfo:{status,freshEstimates:2,fixtureSaved:true}});
+ const weekend=row("2026-11-28","estimates-observed"),now=new Date("2026-11-28T14:40:00Z");
+ const result=canaryAlert([row("2026-10-26","estimates-observed"),weekend],now);
+ assert.equal(result.state,"observing");assert.equal(result.tripRequest.state,"observing");assert.equal(result.tripInfo.state,"observing");
+ assert.equal(canaryAlert([row("2026-11-28","error")],now).state,"error");
+ const noEstimates=["2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"].map(day=>row(day,"no-estimates"));
+ assert.equal(canaryAlert([...noEstimates,weekend],now).state,"attention");
 });

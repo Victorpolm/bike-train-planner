@@ -131,7 +131,12 @@ export default function ProfilePanel({
             onEdit={focusSettings}
           />
           <h3>Rider &amp; tickets</h3>
-          <PersonalSettingsFields value={settings} disabled={disabled} onChange={onChange} />
+          <PersonalSettingsFields
+            key={library.activeId ?? "guest"}
+            value={settings}
+            disabled={disabled}
+            onChange={onChange}
+          />
           <button type="submit" className="profile-done">
             Done
           </button>

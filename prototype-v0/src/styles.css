@@ -106,6 +106,13 @@ h1 { margin: 0; max-width: 560px; font-family: Georgia, "Times New Roman", serif
 .journey-plan-toggle { display: block; margin-top: 16px; color: var(--green); font-size: .875rem; font-weight: 700; }
 .journey-plan { margin-top: 3px; padding: 20px 18px; border: 1px solid var(--green); border-radius: 12px; background: white; overflow-wrap: anywhere; }
 .plan-heading h3 { margin: 0; font-size: 1.125rem; }
+.sbb-journey-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.sbb-journey-links a { display: inline-flex; padding: 9px 13px; border: 1px solid var(--green); border-radius: 8px; color: var(--green); font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.sbb-journey-links a:hover { text-decoration: underline; }
+.sbb-purchase-section { display: grid; gap: 5px; }
+.sbb-purchase-section small, .sbb-purchase-hint { color: var(--muted); font-size: 12px; }
+.sbb-purchase-hint { flex-basis: 100%; }
+.sbb-journey-links .plan-note { flex-basis: 100%; margin: 4px 0 14px; }
 .plan-heading p, .plan-service, .plan-note, .plan-caution { font-size: .875rem; line-height: 1.5; }
 .plan-heading p { margin: 6px 0 20px; color: #53645b; }
 .plan-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
@@ -565,6 +572,3 @@ button:disabled { cursor: default; opacity: .65; }
 .broken-journey { color:#943616; background:#fff4ec; padding:.6rem; border-radius:.4rem; }
 .profile-transport { margin-block:.8rem; padding:.75rem; border:1px solid var(--line,#ccd6dd); border-radius:.5rem; }
 .profile-transport label { margin-block:.65rem; }
-
-.waypoint-bicycle-action { grid-column: 1 / -1; display: grid; gap: 5px; font-size: .85rem; }
-.waypoint-bicycle-action select { width: 100%; min-height: 40px; }

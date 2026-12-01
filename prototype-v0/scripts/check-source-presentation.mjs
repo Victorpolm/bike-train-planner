@@ -60,5 +60,6 @@ html=render(CyclingDetails,{routes:[{label:'Official section',route:{...route,of
 assert.match(html,/Re.route itinerary using/);assert.match(html,/recheck before travel/);assert.match(html,/&lt;img&gt;/);assert.doesNotMatch(html,/<img>/);
 const transit={mode:'transit',from:'Zürich',to:'Laax',fromId:'8503000',toId:'8509368',departure:start,arrival:new Date(+start+3600000),service:'Unknown service',category:'IR',operator:'Unknown'};
 html=render(FareDetails,{journey:{transitLegs:[transit]},profile:DEFAULT_FARE_PROFILE});panels++;
-assert.match(html,/Integration-system fare estimates are hidden/);assert.doesNotMatch(html,/Checking online fare|Estimated additional cost/);
+assert.match(html,/Online fares are available for future departures only; historical fares cannot be quoted/);
+assert.doesNotMatch(html,/Checking online fare|Estimated additional cost/);
 console.log(JSON.stringify({panels,status:'passed',browserInteraction:'not-tested'}));

@@ -1,11 +1,14 @@
 import type { CycleSection, CyclingRoute, CyclePoint } from "./cycling.ts";
 import { slopeSpeedKmh } from "./cyclingPace.ts";
+import { mappedVehicle } from "./streetMovement.ts";
 
 export type TravelMode = "cycle" | "push" | "carry" | "blocked";
 export type TerrainSection = { mode: TravelMode; reasons: string[]; pathType: string; seconds: number };
 const yes = (value?: string) => ["yes", "designated", "permissive", "official"].includes(value ?? "");
 const forbidden = (value?: string) => ["no", "private"].includes(value ?? "");
 function pathType(tags: Record<string, string>) {
+  const vehicle = mappedVehicle(tags);
+  if (vehicle) return vehicle === "ferry" ? "Ferry segment" : "Vehicle segment";
   if (yes(tags.route_mtb) || tags.route === "mtb") return "Mapped MTB route";
   if (tags.highway === "steps") return "Stairs";
   if (tags.highway === "cycleway") return "Cycleway";
@@ -26,6 +29,7 @@ export function terrainRule(tags: Record<string, string>): Omit<TerrainSection, 
     reasons.push(reason);
   };
   const bike = tags.bicycle, foot = tags.foot;
+  if (mappedVehicle(tags)) set("blocked", "A vehicle segment needs a timetable and a separate bicycle-carriage check; it cannot be timed as cycling or pushing.");
   if ((forbidden(tags.access) && !yes(bike) && !yes(foot)) || (forbidden(bike) && forbidden(foot)))
     set("blocked", "Mapped access restriction excludes passage with the bicycle.");
   if (forbidden(tags.access) && yes(foot) && !yes(bike)) set("push", "Access is restricted to pedestrians: dismount.");

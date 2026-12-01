@@ -18,7 +18,7 @@ it("applies child passenger and bicycle entitlements separately and keeps age6+ 
  const ic=train({category:"IC",service:"IC3",to:"Chur",toId:"8509000"});
  assert.equal(carriageForLeg(ic,profile).bikeReservation,"required");assert.equal(fareSummary([ic],profile).reservationChf,2);
  assert.equal(fareSummary([train()],{...profile,accompaniedBy16Plus:false}).bikeChf,7.1);
- assert.equal(fareSummary([train()],{...profile,organizedGroup:true}).passengerChf,null);
+ assert.equal(fareSummary([train()],{...profile,organizedGroup:true}).passengerChf,7.1,"Keep the standard per-child fare while group discounts remain uncomputed");
  assert.equal(fareSummary([train()],{...profile,childCard:"junior",qualifyingCompanion:true}).passengerChf,0);
  assert.equal(fareSummary([train()],{...profile,childCard:"junior",qualifyingCompanion:false}).passengerChf,7.1);
  assert.equal(fareSummary([train()],{...profile,passenger:"ga"}).passengerChf,0);
@@ -32,7 +32,7 @@ it("does not discount expired travelcards or treat an unrelated pass as verified
  assert.equal(fareSummary([train()],{...p,passValidThrough:"2026-10-11"}).passengerChf,7.1);
  assert.equal(fareSummary([train()],{...DEFAULT_FARE_PROFILE,travelClass:"first"}).passengerChf,null);
  const otherPass={name:"Regional pass",operator:"Example",coverage:"Zone 1",validThrough:""};
- assert.equal(fareSummary([train()],{...DEFAULT_FARE_PROFILE,otherPass}).passengerChf,null);
+ assert.equal(fareSummary([train()],{...DEFAULT_FARE_PROFILE,otherPass}).passengerChf,14.2,"Keep the ordinary fare without granting unverified pass coverage");
  assert.equal(fareSummary([train()],{...DEFAULT_FARE_PROFILE,passenger:"ga",otherPass}).passengerChf,0);
 });
 it("separates luggage, measured long bicycles, trailers and child bikes in prices and permission",()=>{
@@ -52,7 +52,8 @@ it("dates existing bicycle passes and never allows an ordinary quote to erase tr
  assert.equal(fareSummary([train()],{...DEFAULT_FARE_PROFILE,existingBikePass:"day",bikePassDate:"2026-10-10"}).bikeChf,7.1);
  const p={...DEFAULT_FARE_PROFILE,bicycle:{...DEFAULT_BICYCLE,trailer:"detached" as const}};
  const fare=fareSummary([train({to:"Bern",toId:"8507000"})],p,{status:"quoted",environment:"test",checked:"2026-10-11",passenger:{chf:42,product:"Standard",productId:"125"},bicycle:{chf:5,product:"Standard",productId:"125"}});
- assert.equal(fare.bikeChf,null);assert.equal(fare.totalChf,null);assert.equal(fareQuery([train()],p),null);
+ assert.equal(fare.bikeChf,null);assert.equal(fare.totalChf,null);
+ assert.equal(fareQuery([train()],p)?.bicycle,false,"Passenger price can be requested without pretending to quote the trailer");
 });
 it("rejects malformed dates and dimensions in saved profiles and routing options",()=>{
  for(const d of ["2026-02-31","2026-13-01","garbage"])assert.equal(validProfileDate(d),false);

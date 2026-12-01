@@ -43,13 +43,14 @@ it("excludes folding-only services for ordinary, packed and legacy folding profi
     assert.equal(bicyclePermission(leg, packed), "prohibited", "Refresh/formation cannot erase a folding-only condition");
   }
 });
-it("shows allowed with the exact bag condition without granting a fare or reservation exemption", () => {
+it("keeps the exact bag condition and unknown fare while independently applying the reservation default", () => {
   for (const text of ["Bicycles: bag required. Remove the front wheel; maximum packed size 120 × 90 cm.",
     "Bicycles can only be carried in a transport bag.", "Vélos: housse obligatoire.", "Fahrräder nur in einer Transporttasche erlaubt.", "Biciclette: sacca di trasporto obbligatoria."]) {
     const leg = train([attr(text)], { operator: "Unmapped" });
     const result = carriageForLeg(leg, profile);
     assert.equal(result.permission, "confirmed", text);
-    assert.equal(result.bikeTicket, "unknown"); assert.equal(result.bikeReservation, "unknown");
+    assert.equal(result.bikeTicket, "unknown"); assert.equal(result.bikeReservation, "not-required");
+    assert.equal(result.generalReservationRule?.basis,"default");
     assert.match(bicycleStatus(leg, profile).title, /Bikes allowed · Bag required/);
     assert.ok(bicycleStatus(leg, profile).explanation.includes(text));
     assert.match(bicycleJourneySummary([leg], profile)!, /Bag required: IR35/);
@@ -106,7 +107,11 @@ it("migrates legacy folding selections to ordinary rules and keeps correctly pac
   }
 });
 it("resolves all seven audit fixture rail legs through official identities despite changed stop labels", async () => {
-  const legs = parseOjpConnections(readFileSync(new URL("./fixtures/ojp-live-2026-10-11/trip.xml", import.meta.url), "utf8"), false);
+  const parsed = parseOjpConnections(readFileSync(new URL("./fixtures/ojp-live-2026-10-11/trip.xml", import.meta.url), "utf8"), false);
+  // This audit verifies the seven original boarded sections. Derived exits
+  // retain their own evidence and are covered by the acquisition regressions.
+  const legs = parsed.filter(leg => !leg.intermediateExit);
+  assert.ok(parsed.some(leg => leg.intermediateExit));
   for (const leg of legs) { leg.from.name = "Changed departure label"; leg.to.name = "Changed arrival label"; }
   const n = emptyNetwork(); addOjpConnections(n, { legs, checked, warnings: [] });
   await new StationTransferClient(api).hydrate(n, new AbortController().signal);
@@ -126,13 +131,14 @@ it("uses official resolved SLOIDs for the year-round Zurich–Schaffhausen IC co
   assert.equal(carriageForLeg(n.edges.get("corridor")!.leg).bikeReservation, "required");
 });
 it("explains stale ZVV rules instead of allowing its undated fallback to apply indefinitely", () => {
-  for (const date of ["2026-09-23", "2026-12-13", "2030-01-01"]) {
+  for (const date of ["2026-09-23", "2027-02-27", "2030-01-01"]) {
     const leg = train([], { operator: "VBZ", category: "B", service: "31", departure: new Date(date + "T10:00:00Z"), arrival: new Date(date + "T10:10:00Z") });
     leg.bicycleEvidence = undefined;
     assert.equal(bicyclePermission(leg), "uncertain");
     assert.equal(bicycleStatus(leg).reason, "rule-expired");
-    assert.match(bicycleStatus(leg).explanation, /2026-09-24.*2026-12-12/);
-    assert.equal(carriageForLeg(leg).bikeReservation, "unknown");
+    assert.match(bicycleStatus(leg).explanation, /2026-09-24.*2027-02-26/);
+    assert.equal(carriageForLeg(leg).bikeReservation, "not-required");
+    assert.equal(carriageForLeg(leg).generalReservationRule?.basis,"default");
   }
   const unknown = train([], { fromId: "ch:1:sloid:999999999", operator: "Unmapped" }); unknown.bicycleEvidence = undefined;
   assert.equal(bicycleStatus(unknown).reason, "identifier-unrecognised");

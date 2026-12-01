@@ -1,6 +1,6 @@
 import { claimApiCall, coolDownApi, QuotaError, quotaResponse, type QuotaEnvironment, type QuotaGate } from "./apiQuota.ts";
 import { waitFor } from "../src/http.ts";
-import { fareRequest, fareTripRequest, fareTrips, matchingFareTrip, parseFare, retainedFareTrip, type FareTrip } from "./fareProtocol.ts";
+import { fareRequest, fareTripRequest, fareTrips, matchingFareTrip, parseFare, parseFareComparison, retainedFareTrip, type FareTrip } from "./fareProtocol.ts";
 import { MAX_FARE_REQUEST_BYTES, verifyFareSources } from "./retainedFare.ts";
 import type { FareQuery, OnlineFare } from "../src/onlineFare.ts";
 import { providerFailure } from "./providerFailure.ts";
@@ -14,6 +14,8 @@ const stop = (v: unknown) => typeof v === "string" && /^(?:85\d{5}|ch:1:sloid:\d
 const instant = (v: unknown): v is string => typeof v === "string" && v.length < 40 && /T.*(?:Z|[+-]\d\d:\d\d)$/.test(v) && Number.isFinite(Date.parse(v));
 function validFareQuery(v: any): v is FareQuery {
   return v && ["full", "half-fare", "ga"].includes(v.passenger) && typeof v.bicycle === "boolean"
+    && (v.age === undefined || Number.isInteger(v.age) && v.age >= 6 && v.age <= 120)
+    && (v.travelClass === undefined || ["first", "second"].includes(v.travelClass))
     && Array.isArray(v.segments) && v.segments.length > 0 && v.segments.length <= 8
     && v.segments.every((s: any, i: number) => s && stop(s.from) && stop(s.to) && instant(s.departure) && instant(s.arrival)
       && Date.parse(s.departure) > Date.now() && Date.parse(s.departure) < Date.now() + 180 * 86400000
@@ -89,7 +91,8 @@ export function createFareHandler(fetcher: typeof fetch = fetch, pace = 1500, ti
       try { retained = await verifyFareSources(query.sources, tripKey ?? ""); }
       catch { return json({ error: "The retained itinerary could not be verified. Please search again." }, 400); }
     }
-    const id = JSON.stringify([query.segments, query.passenger, query.bicycle, query.sources?.map(s => s.id)]), cached = cache.get(id);
+    const traveller = { age: query.age ?? 30, travelClass: query.travelClass ?? "second", passenger: query.passenger };
+    const id = JSON.stringify([query.segments, traveller, query.bicycle, query.sources?.map(s => s.id)]), cached = cache.get(id);
     if (cached && cached.expires > Date.now()) return json(cached.data);
     if (pending.has(id)) {
       try { return json(await pending.get(id)); } catch (error) { if (error instanceof QuotaError) return quotaResponse(error); throw error; }
@@ -104,7 +107,7 @@ export function createFareHandler(fetcher: typeof fetch = fetch, pace = 1500, ti
     // strictly serialized and paced. Bound each visitor below the client's 60s.
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(timeoutMs)]);
     const work = (async (): Promise<OnlineFare> => {
-      const data: OnlineFare = { status: "unavailable", passenger: null, bicycle: null, checked: new Date().toISOString(), environment: "test" };
+      const data: OnlineFare = { status: "unavailable", passenger: null, bicycle: null, checked: new Date().toISOString(), environment: "test", traveller };
       try {
         let trip: FareTrip | undefined;
         if (retained) {
@@ -119,8 +122,14 @@ export function createFareHandler(fetcher: typeof fetch = fetch, pace = 1500, ti
           trip = matchingFareTrip(trips, query.segments); data.itinerarySource = "lookup";
         }
         if (!trip) return { ...data, reason: "No exact itinerary match; no substitute route was priced." };
+        // Echo the submitted identities only after matching the selected trip;
+        // every passenger alternative shares this exact scope and traveller.
+        data.segments = query.segments;
         if (query.passenger !== "ga") {
-          try { data.passenger = parseFare(await post(fareRequest(trip, query.passenger), key, signal, env), trip, query.passenger); } catch (error) { if (error instanceof QuotaError) throw error; /* Preserve a possible bicycle quote. */ }
+          try {
+            const comparison = parseFareComparison(await post(fareRequest(trip, query.passenger, traveller.age, traveller.travelClass), key, signal, env), trip, traveller.age < 16 ? "full" : query.passenger, traveller.travelClass, traveller.age);
+            data.passenger = comparison.baseline; data.passengerAlternatives = comparison.alternatives;
+          } catch (error) { if (error instanceof QuotaError) throw error; /* Preserve a possible bicycle quote. */ }
         }
         if (query.bicycle) {
           try { data.bicycle = parseFare(await post(fareRequest(trip, "bicycle"), key, signal, env), trip, "bicycle"); } catch (error) { if (error instanceof QuotaError) throw error; /* Unknown remains explicit. */ }

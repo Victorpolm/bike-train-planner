@@ -1,0 +1,490 @@
+{
+  "provenance": {
+    "capturedAt": "2026-11-29T21:54:45.730Z",
+    "source": "Private Site v116 OJP /connections response",
+    "responseSha256": "ccae8c0d512da75431b3129fafdc2c660bea11f174dac3c24768a0d306e6861c",
+    "query": {
+      "from": "Zürich HB",
+      "to": "Laax GR, posta",
+      "departure": "2026-11-29T21:50:00.000Z"
+    }
+  },
+  "checked": "2026-11-29T21:54:42.683Z",
+  "full": {
+    "realtime": {
+      "checkedAt": "2026-11-29T21:54:45.730Z",
+      "providerTimestampVerified": true,
+      "estimatedDeparture": null,
+      "estimatedArrival": null,
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "cancelled": false,
+      "departureCancelled": false,
+      "arrivalCancelled": false,
+      "undefinedDelay": false
+    },
+    "accessRules": [],
+    "mode": "transit",
+    "from": {
+      "id": "ch:1:sloid:75112",
+      "name": "Chur, Postautostation",
+      "lat": 46.85293,
+      "lon": 9.52769
+    },
+    "to": {
+      "id": "ch:1:sloid:9786",
+      "name": "Laax GR, posta",
+      "lat": 46.80651,
+      "lon": 9.25811
+    },
+    "departure": "2026-11-30T05:58:00.000Z",
+    "arrival": "2026-11-30T06:48:00.000Z",
+    "service": "B 81",
+    "transferRules": [
+      {
+        "incomingJourneyRef": "ch:1:sjyid:100061:2351-001",
+        "incomingOperatingDay": "2026-11-30",
+        "operatingDay": "2026-11-30",
+        "fromRef": "ch:1:sloid:9000:4:7",
+        "toRef": "ch:1:sloid:75112:0:478424",
+        "arrival": "2026-11-30T05:48:00.000Z",
+        "departure": "2026-11-30T05:58:00.000Z",
+        "seconds": 180,
+        "kind": "walk",
+        "checked": "2026-11-29T21:54:44.631Z"
+      },
+      {
+        "incomingJourneyRef": "ch:1:sjyid:100061:2351-001",
+        "incomingOperatingDay": "2026-11-30",
+        "operatingDay": "2026-11-30",
+        "fromRef": "ch:1:sloid:9000:4:7",
+        "toRef": "ch:1:sloid:75112:0:478424",
+        "arrival": "2026-11-30T05:48:00.000Z",
+        "departure": "2026-11-30T05:58:00.000Z",
+        "seconds": 180,
+        "kind": "walk",
+        "checked": "2026-11-29T21:54:45.730Z"
+      }
+    ],
+    "serviceName": "81",
+    "category": "B",
+    "operator": "ojp:801",
+    "direction": "Falera, center",
+    "departurePlatform": "N",
+    "arrivalPlatform": null,
+    "reference": {
+      "journeyRef": "ch:1:sjyid:100602:d9c64beb-a3d5-41a2-8a6c-b2c8d94be125",
+      "operatingDay": "2026-11-30",
+      "fromRef": "ch:1:sloid:75112:0:478424",
+      "toRef": "ch:1:sloid:9786:0:710832",
+      "fromOrder": 1,
+      "toOrder": 27,
+      "departure": "2026-11-30T05:58:00.000Z",
+      "arrival": "2026-11-30T06:48:00.000Z",
+      "bikeFiltered": true,
+      "attributes": [
+        {
+          "code": "A__NF",
+          "text": "Niederflureinstieg",
+          "scope": "service"
+        },
+        {
+          "code": "A__NF",
+          "text": "Niederflureinstieg",
+          "scope": "service"
+        }
+      ]
+    },
+    "rule": {
+      "permission": "allowed",
+      "basis": "ojp-filter",
+      "bikeReservation": "unknown",
+      "reservationUnspecified": true,
+      "notes": [],
+      "attributes": [],
+      "reservationTimetable": {
+        "status": "no-match",
+        "source": {
+          "title": "Swiss HRDF bicycle-reservation timetable",
+          "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+          "checked": "2026-11-02"
+        },
+        "edition": "30.10.2026 20:20:17",
+        "validFrom": "2025-12-14",
+        "validThrough": "2026-12-12"
+      }
+    },
+    "fareSourceIds": [
+      "d1a74fac4f081c4a26a493c9e1244d8b4e6eefa29ac67064533fc6a0cf509e73",
+      "6028bfb9b8ff67cee57346bdaec747477b846306d33a4d9d17a94232b6d6a306"
+    ],
+    "stopIdentities": {
+      "departure": {
+        "ref": "ch:1:sloid:75112:0:478424",
+        "stationId": "8575112",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      },
+      "arrival": {
+        "ref": "ch:1:sloid:9786:0:710832",
+        "stationId": "8509786",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      }
+    }
+  },
+  "prefix": {
+    "realtime": {
+      "checkedAt": "2026-11-29T21:54:45.730Z",
+      "providerTimestampVerified": true,
+      "estimatedDeparture": null,
+      "estimatedArrival": null,
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "cancelled": false,
+      "departureCancelled": false,
+      "arrivalCancelled": false,
+      "undefinedDelay": false
+    },
+    "accessRules": [],
+    "mode": "transit",
+    "from": {
+      "id": "ch:1:sloid:75112",
+      "name": "Chur, Postautostation",
+      "lat": 46.85293,
+      "lon": 9.52769
+    },
+    "to": {
+      "id": "ch:1:sloid:74683",
+      "name": "Laax GR, Marcau",
+      "lat": 46.8123,
+      "lon": 9.26283
+    },
+    "departure": "2026-11-30T05:58:00.000Z",
+    "arrival": "2026-11-30T06:44:00.000Z",
+    "service": "B 81",
+    "transferRules": [
+      {
+        "incomingJourneyRef": "ch:1:sjyid:100061:2351-001",
+        "incomingOperatingDay": "2026-11-30",
+        "operatingDay": "2026-11-30",
+        "fromRef": "ch:1:sloid:9000:4:7",
+        "toRef": "ch:1:sloid:75112:0:478424",
+        "arrival": "2026-11-30T05:48:00.000Z",
+        "departure": "2026-11-30T05:58:00.000Z",
+        "seconds": 180,
+        "kind": "walk",
+        "checked": "2026-11-29T21:54:44.631Z"
+      },
+      {
+        "incomingJourneyRef": "ch:1:sjyid:100061:2351-001",
+        "incomingOperatingDay": "2026-11-30",
+        "operatingDay": "2026-11-30",
+        "fromRef": "ch:1:sloid:9000:4:7",
+        "toRef": "ch:1:sloid:75112:0:478424",
+        "arrival": "2026-11-30T05:48:00.000Z",
+        "departure": "2026-11-30T05:58:00.000Z",
+        "seconds": 180,
+        "kind": "walk",
+        "checked": "2026-11-29T21:54:45.730Z"
+      }
+    ],
+    "serviceName": "81",
+    "category": "B",
+    "operator": "ojp:801",
+    "direction": "Falera, center",
+    "departurePlatform": "N",
+    "arrivalPlatform": null,
+    "reference": {
+      "journeyRef": "ch:1:sjyid:100602:d9c64beb-a3d5-41a2-8a6c-b2c8d94be125",
+      "operatingDay": "2026-11-30",
+      "fromRef": "ch:1:sloid:75112:0:478424",
+      "toRef": "ch:1:sloid:74683:0:828513",
+      "fromOrder": 1,
+      "toOrder": 26,
+      "departure": "2026-11-30T05:58:00.000Z",
+      "arrival": "2026-11-30T06:44:00.000Z",
+      "bikeFiltered": false,
+      "attributes": [
+        {
+          "code": "A__NF",
+          "text": "Niederflureinstieg",
+          "scope": "service"
+        },
+        {
+          "code": "A__NF",
+          "text": "Niederflureinstieg",
+          "scope": "service"
+        }
+      ]
+    },
+    "rule": {
+      "permission": "unknown",
+      "basis": "unassessed",
+      "bikeReservation": "unknown",
+      "reservationUnspecified": true,
+      "notes": [],
+      "attributes": [],
+      "reservationTimetable": {
+        "status": "no-match",
+        "source": {
+          "title": "Swiss HRDF bicycle-reservation timetable",
+          "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+          "checked": "2026-11-02"
+        },
+        "edition": "30.10.2026 20:20:17",
+        "validFrom": "2025-12-14",
+        "validThrough": "2026-12-12"
+      }
+    },
+    "intermediateExit": true,
+    "fareSourceIds": [],
+    "stopIdentities": {
+      "departure": {
+        "ref": "ch:1:sloid:75112:0:478424",
+        "stationId": "8575112",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      },
+      "arrival": {
+        "ref": "ch:1:sloid:74683:0:828513",
+        "stationId": "8574683",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      }
+    }
+  },
+  "fullDetails": {
+    "rule": {
+      "permission": "unknown",
+      "basis": "unassessed",
+      "bikeReservation": "unknown",
+      "reservationUnspecified": true,
+      "notes": [],
+      "attributes": [],
+      "reservationTimetable": {
+        "status": "no-match",
+        "source": {
+          "title": "Swiss HRDF bicycle-reservation timetable",
+          "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+          "checked": "2026-11-02"
+        },
+        "edition": "30.10.2026 20:20:17",
+        "validFrom": "2025-12-14",
+        "validThrough": "2026-12-12"
+      }
+    },
+    "checked": "2026-11-29T21:54:48.115Z",
+    "serviceIdentity": {
+      "trainNumber": "881015",
+      "operator": "ojp:801",
+      "mode": "bus",
+      "category": "B",
+      "from": "Chur, Postautostation",
+      "to": "Laax GR, posta"
+    },
+    "realtime": {
+      "checkedAt": "2026-11-29T21:54:48.115Z",
+      "providerTimestampVerified": true,
+      "estimatedDeparture": null,
+      "estimatedArrival": null,
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "cancelled": false,
+      "departureCancelled": false,
+      "arrivalCancelled": false,
+      "undefinedDelay": false
+    },
+    "stopIdentities": {
+      "departure": {
+        "ref": "ch:1:sloid:75112:0:478424",
+        "stationId": "8575112",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      },
+      "arrival": {
+        "ref": "ch:1:sloid:9786:0:710832",
+        "stationId": "8509786",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      }
+    },
+    "formation": {
+      "status": "not-supported",
+      "message": "Formation data is unavailable for this service: its rail operator, train number or stops are not identified in the timetable.",
+      "checked": "2026-11-29T21:54:48.169Z",
+      "source": "https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/formationsdaten/"
+    }
+  },
+  "prefixDetails": {
+    "rule": {
+      "permission": "unknown",
+      "basis": "unassessed",
+      "bikeReservation": "unknown",
+      "reservationUnspecified": true,
+      "notes": [],
+      "attributes": [],
+      "reservationTimetable": {
+        "status": "no-match",
+        "source": {
+          "title": "Swiss HRDF bicycle-reservation timetable",
+          "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+          "checked": "2026-11-02"
+        },
+        "edition": "30.10.2026 20:20:17",
+        "validFrom": "2025-12-14",
+        "validThrough": "2026-12-12"
+      }
+    },
+    "checked": "2026-11-29T21:55:07.556Z",
+    "serviceIdentity": {
+      "trainNumber": "881015",
+      "operator": "ojp:801",
+      "mode": "bus",
+      "category": "B",
+      "from": "Chur, Postautostation",
+      "to": "Laax GR, Marcau"
+    },
+    "realtime": {
+      "checkedAt": "2026-11-29T21:55:07.556Z",
+      "providerTimestampVerified": true,
+      "estimatedDeparture": null,
+      "estimatedArrival": null,
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "cancelled": false,
+      "departureCancelled": false,
+      "arrivalCancelled": false,
+      "undefinedDelay": false
+    },
+    "stopIdentities": {
+      "departure": {
+        "ref": "ch:1:sloid:75112:0:478424",
+        "stationId": "8575112",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      },
+      "arrival": {
+        "ref": "ch:1:sloid:74683:0:828513",
+        "stationId": "8574683",
+        "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+        "edition": "20260930"
+      }
+    },
+    "formation": {
+      "status": "not-supported",
+      "message": "Formation data is unavailable for this service: its rail operator, train number or stops are not identified in the timetable.",
+      "checked": "2026-11-29T21:55:07.611Z",
+      "source": "https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/formationsdaten/"
+    }
+  },
+  "verification": {
+    "provenance": {
+      "responseSha256": "756e348d30764807e7de647ca1f6ec888833364361269c0f47c16b231b259003",
+      "source": "Private Site v116 OJP /connections exact Chur → Laax Marcau query",
+      "qualification": "Actual independent live exact-section response; only the matching leg is retained."
+    },
+    "checked": "2026-11-29T21:57:22.767Z",
+    "warnings": [],
+    "legs": [
+      {
+        "realtime": {
+          "checkedAt": "2026-11-29T21:57:24.803Z",
+          "providerTimestampVerified": true,
+          "estimatedDeparture": null,
+          "estimatedArrival": null,
+          "departurePlatform": null,
+          "arrivalPlatform": null,
+          "cancelled": false,
+          "departureCancelled": false,
+          "arrivalCancelled": false,
+          "undefinedDelay": false
+        },
+        "accessRules": [],
+        "mode": "transit",
+        "from": {
+          "id": "ch:1:sloid:75112",
+          "name": "Chur, Postautostation",
+          "lat": 46.85293,
+          "lon": 9.52769
+        },
+        "to": {
+          "id": "ch:1:sloid:74683",
+          "name": "Laax GR, Marcau",
+          "lat": 46.8123,
+          "lon": 9.26283
+        },
+        "departure": "2026-11-30T05:58:00.000Z",
+        "arrival": "2026-11-30T06:44:00.000Z",
+        "service": "B 81",
+        "transferRules": [],
+        "serviceName": "81",
+        "category": "B",
+        "operator": "ojp:801",
+        "direction": "Falera, center",
+        "departurePlatform": "N",
+        "arrivalPlatform": null,
+        "reference": {
+          "journeyRef": "ch:1:sjyid:100602:d9c64beb-a3d5-41a2-8a6c-b2c8d94be125",
+          "operatingDay": "2026-11-30",
+          "fromRef": "ch:1:sloid:75112:0:478424",
+          "toRef": "ch:1:sloid:74683:0:828513",
+          "fromOrder": 1,
+          "toOrder": 26,
+          "departure": "2026-11-30T05:58:00.000Z",
+          "arrival": "2026-11-30T06:44:00.000Z",
+          "bikeFiltered": true,
+          "attributes": [
+            {
+              "code": "A__NF",
+              "text": "Niederflureinstieg",
+              "scope": "service"
+            },
+            {
+              "code": "A__NF",
+              "text": "Niederflureinstieg",
+              "scope": "service"
+            }
+          ]
+        },
+        "rule": {
+          "permission": "allowed",
+          "basis": "ojp-filter",
+          "bikeReservation": "unknown",
+          "reservationUnspecified": true,
+          "notes": [],
+          "attributes": [],
+          "reservationTimetable": {
+            "status": "no-match",
+            "source": {
+              "title": "Swiss HRDF bicycle-reservation timetable",
+              "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+              "checked": "2026-11-02"
+            },
+            "edition": "30.10.2026 20:20:17",
+            "validFrom": "2025-12-14",
+            "validThrough": "2026-12-12"
+          }
+        },
+        "fareSourceIds": [
+          "6ab5491e33661dfa4556ca14cd7de45143c99fe444b622f2fc75b15fbcd5577e",
+          "c17bdaca59e9e7ab2c83ec058e6961f2f77a7fc4bb16b8a834e9b3497925ba5a"
+        ],
+        "stopIdentities": {
+          "departure": {
+            "ref": "ch:1:sloid:75112:0:478424",
+            "stationId": "8575112",
+            "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+            "edition": "20260930"
+          },
+          "arrival": {
+            "ref": "ch:1:sloid:74683:0:828513",
+            "stationId": "8574683",
+            "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+            "edition": "20260930"
+          }
+        }
+      }
+    ]
+  }
+}

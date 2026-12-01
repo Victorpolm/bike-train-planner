@@ -1,7 +1,7 @@
-import { navigationStageAdjustmentAllowed } from "./navigationStageSelection.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LocationWatch, ScreenAwake, idleLocation, usableFix, type AwakeState } from "./locationTracking.ts";
 import { advanceProgress, navigationTrip, remainingPath, type NavigationInput, type NavigationTrip, type RouteProgress } from "./navigation.ts";
+import { navigationStageAdjustmentAllowed } from "./navigationStageSelection.ts";
 
 type Following = { trip: NavigationTrip; index: number; onboard: boolean; progress: RouteProgress | null };
 export function useJourneyNavigation(selectionKey: string) {
@@ -85,7 +85,8 @@ export function useJourneyNavigation(selectionKey: string) {
       ? { ...old, index, onboard: false, progress: null } : old),
     confirm: () => {
       if (!following) return;
-      // A stale second click cannot skip the newly displayed bicycle action.
+      // A second click from the preceding rendered stage must not confirm a
+      // newly reached bicycle action before its instruction has been shown.
       const unchanged = (old: Following | null): old is Following => !!old && old.trip === following.trip
         && old.index === following.index && old.onboard === following.onboard;
       if (following.trip.stages[following.index].mode === "transit" && !following.onboard)

@@ -24,7 +24,7 @@ export default function TariffHealth() {
       setError("");
     } catch {
       setError(
-        "The last automatic check could not be read. The reviewed tariff dates below still apply.",
+        "The last maintenance check could not be read. The coverage and review boundaries below still apply.",
       );
     }
   }
@@ -37,9 +37,10 @@ export default function TariffHealth() {
     >
       <summary>Fare and bicycle-rule renewal dates</summary>
       <p>
-        Fares, bicycle rules and local route coverage have review dates. Automatic checks retrieve
-        source documents before these dates; changed documents need review before new rules or
-        prices are activated. A review boundary is not necessarily the publisher's expiry date.
+        Fares, bicycle rules and local route coverage have separate validity and review boundaries.
+        A maintenance check can retrieve source documents; changed documents need review before new
+        rules or prices are activated. An internal review deadline is not a publisher's expiry date
+        or an API-key expiry. The last check below does not imply that recurring checks are enabled.
       </p>
       <ul>
         {entries.map(({ source, state, daysRemaining, urgency }) => (
@@ -59,7 +60,7 @@ export default function TariffHealth() {
       {health && (
         <>
           <p>
-            Automatic monitor:{" "}
+            Last maintenance check:{" "}
             {health.checkedAt
               ? new Date(health.checkedAt).toLocaleString("en-GB", { timeZone: "Europe/Zurich" }) +
                 " Swiss time"
@@ -96,7 +97,7 @@ export default function TariffHealth() {
         </p>
       )}
       <a href="/api/maintenance/status" target="_blank" rel="noreferrer">
-        Automatic check details
+        Maintenance check details
       </a>
     </details>
   );

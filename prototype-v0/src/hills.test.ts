@@ -37,7 +37,7 @@ it("chooses gentle paths while preserving the ordinary preference and respecting
   const unknown = route(origin, destination, 39, [400, null]);
   assert.equal(chooseCyclingRoute([steep, gentle], "fastest", DEFAULT_HILLS)?.minutes, 40);
   assert.equal(chooseCyclingRoute([steep, gentle], "fastest", { ...DEFAULT_HILLS, mode: "gentler" })?.minutes, 44);
-  assert.equal(chooseCyclingRoute([steep, gentle], "fastest", { ...DEFAULT_HILLS, mode: "gentler", extraMinutes: 2 })?.minutes, 40);
+  assert.equal(chooseCyclingRoute([steep, gentle], "fastest", { ...DEFAULT_HILLS, mode: "gentler", extraMinutes: 2 })?.minutes, 44);
   assert.equal(chooseCyclingRoute([unknown, gentle], "fastest", { ...DEFAULT_HILLS, mode: "gentler" })?.minutes, 44);
   assert.equal(routeClimb(unknown).unknown, 1);
   assert.equal(routeClimb(undefined, 2).unknown, 1);
@@ -87,7 +87,7 @@ it("does not select unknown elevation as a climbing winner or relax bicycle perm
   assert.equal(solve(network(), origin, destination, start, { ...options, bicycleScope: "confirmed" }, "baseline").journeys.length, 0);
 });
 
-it("explains missing elevation when other objectives produce no cards, and clears the notice for a later eligible batch", () => {
+it("does not add an unrequested hill category or warning when explicit objectives need other evidence", () => {
   const n = network();
   for (const [key, r] of n.cycling!) if (r) n.cycling!.set(key, { ...r, ascentM: null, elevationCoverage: 0 });
   const o: Options = { ...options, objectives: ["cheapest"], hills: { ...DEFAULT_HILLS, mode: "gentler" } };
@@ -95,9 +95,9 @@ it("explains missing elevation when other objectives produce no cards, and clear
   assert.ok(journeys.length);
   const initial = recommend([], journeys, [], o).proposals;
   assert.equal(initial.length, 0);
-  assert.match(climbingNotice(o, initial)!, /Gentlest cycling.*complete elevation/);
+  assert.equal(climbingNotice(o, initial), null);
   const later = recommend([], solve(network(), origin, destination, start, o, "baseline").journeys, [], o).proposals;
-  assert.ok(later.some(p => p.categories.includes("Gentlest cycling")));
+  assert.equal(later.length, 0, "Known hills do not create an unrequested alternative when cheapest has no quote");
   assert.equal(climbingNotice(o, [...initial, ...later]), null);
 });
 it("keeps a gentler option even when it has more total ascent", () => {
@@ -143,7 +143,7 @@ it("offers Reduce climbing only as a separate category without changing the main
   const extra = categorize(journeys, options);
   assert.ok(normal.every(p => !p.categories.includes("Reduce climbing")));
   assert.ok(extra.some(p => p.categories.includes("Reduce climbing")));
-  for (const name of ["Fastest", "Fewer boardings", "Least cycling"])
+  for (const name of ["Fastest", "Fewer boardings", "Less effort"])
     assert.equal(extra.find(p => p.categories.includes(name))!.journey.id, normal.find(p => p.categories.includes(name))!.journey.id);
   assert.equal(options.hills!.mode, "none");
 });
@@ -160,6 +160,10 @@ it("rejects small, proportionally tiny, overlong and poor-value climbing detours
   assert.equal(climbingTradeoff(candidate("a", 120, 600), candidate("b", 135, 300), 60), null, "A score tie does not add a card.");
   assert.equal(climbingTradeoff(candidate("a", 120, 600), candidate("b", 130, 300), 5), null);
   assert.equal(climbingTradeoff(candidate("a", 120, 600), candidate("b", 130, 300), 60)!.savedMetres, 300);
+  assert.equal(climbingTradeoff(candidate("long", 480, 2400), candidate("longer", 540, 400), 120)!.extraMinutes, 60,
+    "A worthwhile climbing reduction uses the common allowance without a second hidden thirty-minute cap.");
+  assert.equal(climbingTradeoff(candidate("long", 600, 4000), candidate("too-long", 721, 0), 150), null,
+    "Even a large ascent benefit cannot exceed the shared two-hour cap.");
   const a = candidate("a", 120, 600), b = candidate("b", 130, 300), c = candidate("c", 149, 0);
   const proposals = categorize([a, b, c], { ...options, extraTimeMinutes: 60 });
   const winner = proposals.find(p => p.categories.includes("Reduce climbing"))!;
@@ -194,7 +198,7 @@ it("rechecks gentler-path boarding times while preserving ordinary journeys and 
   const n = network(); n.edges.clear();
   const a = n.stops.get("A")!, d = n.stops.get("D")!;
   n.stops.delete("B");
-  for (const [id, depart, arrive] of [["early", 8, 30], ["later", 13, 40]] as const) {
+  for (const [id, depart, arrive] of [["early", 8, 30], ["later", 13, 37]] as const) {
     n.edges.set(id, { id, from: a.id, to: d.id, leg: { mode: "transit", from: a.name, to: d.name,
       fromId: a.id, toId: d.id, departure: at(depart), arrival: at(arrive), service: id,
       serviceName: null, direction: null, departurePlatform: null, arrivalPlatform: null } });
@@ -210,11 +214,11 @@ it("rechecks gentler-path boarding times while preserving ordinary journeys and 
   const evidence = { permission: "allowed" as const, fromId: a.id, toId: d.id, departure: early.departure!.toISOString(), service: early.service,
     source: { title: "Test evidence", url: "https://example.org", checked: "2026-10-10" }, conditions: [] };
   updateBicycleEvidence(session, early, evidence, () => {});
-  assert.ok(session.baseline.journeys.some(j => !j.id.startsWith("gentler:") && j.totalMinutes === 30));
-  const gentle = session.baseline.journeys.find(j => j.id.startsWith("gentler:"))!;
-  assert.equal(gentle.totalMinutes, 40); assert.equal(gentle.transitLegs[0].service, "later");
+  assert.ok(session.baseline.journeys.some(j => j.originStation.cyclingRoute?.ascentM === 10 && j.totalMinutes === 30));
+  const gentle = session.baseline.journeys.find(j => j.originStation.cyclingRoute?.ascentM === 2)!;
+  assert.equal(gentle.totalMinutes, 37); assert.equal(gentle.transitLegs[0].service, "later");
   assert.ok(categorize(session.baseline.journeys, o).some(p => p.categories.includes("Gentlest cycling") && p.journey.id === gentle.id));
   session.options = { ...o, minBikeMinutes: 8 };
   updateBicycleEvidence(session, early, evidence, () => {});
-  assert.ok(session.baseline.journeys.length); assert.ok(session.baseline.journeys.every(j => j.id.startsWith("gentler:")));
+  assert.ok(session.baseline.journeys.length); assert.ok(session.baseline.journeys.every(j => j.originStation.cyclingRoute?.ascentM === 2));
 });

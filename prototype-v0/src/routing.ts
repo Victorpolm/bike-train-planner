@@ -13,8 +13,11 @@ export type Point = {
 };
 
 export type Place = Point & {
-  bicycleAction?: "park" | "collect";
   label: string;
+  /** Explicit action on arrival at this intermediate stop; absent retains possession. */
+  bicycleAction?: "park" | "collect";
+  /** Internal fixed bicycle collection stop, separate from requested visits. */
+  bicyclePickup?: boolean;
   /** A required timed facility visit, carried through subsequent searches. */
   visit?: FacilityVisit;
   stopId?: string;
@@ -60,9 +63,14 @@ export type FacilityVisit = Point & {
 type CyclingStop = { afterRoute: number; visit: FacilityVisit };
 
 export type TransitLeg = {
-  bicycleAction?: "park" | "collect";
-  bicycleOnBoard?: boolean;
+  /** Original boarding to a returned intermediate alighting call. */
+  intermediateExit?: boolean;
+  /** Possession during a movement, or immediately after a declared stop action. */
   bicycleWithTraveller?: boolean;
+  /** Actual custody on this service; absent only in older journeys. */
+  bicycleOnBoard?: boolean;
+  bicycleAction?: "park" | "collect";
+  stopIdentities?: import("./transitScope.ts").StopIdentities;
   facilityVisit?: FacilityVisit;
   /** Published departure/arrival stay unchanged for fare and service identity. */
   realtime?: import("./realtime.ts").TransitRealtime;
@@ -86,6 +94,10 @@ export type TransitLeg = {
   serviceName: string | null;
   category?: string | null;
   operator?: string | null;
+  /** Explicit timetable train identity; independent of a formation lookup. */
+  formationReference?: import("./formation.ts").FormationReference;
+  /** Last explicit exact-section identity observations; later omissions do not erase contradictions. */
+  serviceIdentity?: import("./ojp.ts").OjpServiceIdentity;
   bicycleEvidence?: BicycleEvidence;
   bicycleAttributes?: import("./bicycleCarriage.ts").BicycleAttribute[];
   fareSources?: import("./onlineFare.ts").RetainedFareSource[];

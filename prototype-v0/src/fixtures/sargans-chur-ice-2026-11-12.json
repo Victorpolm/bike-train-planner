@@ -1,0 +1,290 @@
+{
+  "checked": "2026-11-12T12:32:46.926Z",
+  "reportedJourney": {
+    "from": {
+      "lat": 47.27477,
+      "lon": 8.91266
+    },
+    "to": "Laax GR, posta"
+  },
+  "query": {
+    "from": {
+      "id": "8509411",
+      "name": "Sargans",
+      "lat": 47.044816,
+      "lon": 9.446258
+    },
+    "to": {
+      "id": "8509000",
+      "name": "Chur",
+      "lat": 46.85308692,
+      "lon": 9.52894226
+    },
+    "departure": "2026-11-12T12:50:00Z"
+  },
+  "captureNote": "Fresh section check; original unknown result not reproduced. Retained fare payloads omitted.",
+  "data": {
+    "legs": [
+      {
+        "realtime": {
+          "checkedAt": "2026-11-12T12:32:42.052Z",
+          "providerTimestampVerified": true,
+          "estimatedDeparture": "2026-11-12T13:03:48.000Z",
+          "estimatedArrival": "2026-11-12T13:22:06.000Z",
+          "departurePlatform": "3",
+          "arrivalPlatform": "9",
+          "cancelled": false,
+          "departureCancelled": false,
+          "arrivalCancelled": false,
+          "undefinedDelay": false
+        },
+        "accessRules": [
+          {
+            "point": {
+              "lat": 47.04482,
+              "lon": 9.44625
+            },
+            "toRef": "ch:1:sloid:9411:2:3",
+            "seconds": 360,
+            "departure": "2026-11-12T13:03:00.000Z",
+            "operatingDay": "2026-11-12",
+            "checked": "2026-11-12T12:32:40.519Z"
+          },
+          {
+            "point": {
+              "lat": 47.04482,
+              "lon": 9.44625
+            },
+            "toRef": "ch:1:sloid:9411:2:3",
+            "seconds": 360,
+            "departure": "2026-11-12T13:03:00.000Z",
+            "operatingDay": "2026-11-12",
+            "checked": "2026-11-12T12:32:42.052Z"
+          }
+        ],
+        "mode": "transit",
+        "from": {
+          "id": "ch:1:sloid:9411",
+          "name": "Sargans",
+          "lat": 47.04545,
+          "lon": 9.44586
+        },
+        "to": {
+          "id": "ch:1:sloid:9000",
+          "name": "Chur",
+          "lat": 46.85371,
+          "lon": 9.52958
+        },
+        "departure": "2026-11-12T13:03:00.000Z",
+        "arrival": "2026-11-12T13:22:00.000Z",
+        "service": "ICE",
+        "transferRules": [],
+        "serviceName": "ICE",
+        "category": "ICE",
+        "operator": "ojp:11",
+        "direction": "Chur",
+        "departurePlatform": "3",
+        "arrivalPlatform": "9",
+        "reference": {
+          "journeyRef": "ch:1:sjyid:100001:277-003",
+          "operatingDay": "2026-11-12",
+          "fromRef": "ch:1:sloid:9411:2:3",
+          "toRef": "ch:1:sloid:9000:5:9",
+          "fromOrder": 1,
+          "toOrder": 3,
+          "departure": "2026-11-12T13:03:00.000Z",
+          "arrival": "2026-11-12T13:22:00.000Z",
+          "bikeFiltered": true,
+          "attributes": [
+            {
+              "code": "A__WV",
+              "text": "WLAN Hotspot verfügbar",
+              "scope": "service"
+            },
+            {
+              "code": "A___R",
+              "text": "Platzreservierung möglich",
+              "scope": "service"
+            },
+            {
+              "code": "A__FZ",
+              "text": "Familienzone ohne Spielplatz",
+              "scope": "service"
+            },
+            {
+              "code": "A__RZ",
+              "text": "Ruhezone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__PH",
+              "text": "Kein Niederflur",
+              "scope": "service"
+            },
+            {
+              "code": "A__VR",
+              "text": "VELOS: Reservierung obligatorisch",
+              "scope": "service"
+            },
+            {
+              "code": "A__WR",
+              "text": "Restaurant",
+              "scope": "service"
+            },
+            {
+              "code": "ojp9100NYR_InfoCall384_112401_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp9100NYR_InfoCall384_112214_1",
+              "text": "Aussteigeseite: Rechts",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp9100NYR_InfoCall384_112213_1",
+              "text": "Aussteigeseite: Rechts",
+              "scope": "stop"
+            },
+            {
+              "code": "A__WV",
+              "text": "WLAN Hotspot verfügbar",
+              "scope": "service"
+            },
+            {
+              "code": "A___R",
+              "text": "Platzreservierung möglich",
+              "scope": "service"
+            },
+            {
+              "code": "A__FZ",
+              "text": "Familienzone ohne Spielplatz",
+              "scope": "service"
+            },
+            {
+              "code": "A__RZ",
+              "text": "Ruhezone in 1. Klasse",
+              "scope": "service"
+            },
+            {
+              "code": "A__PH",
+              "text": "Kein Niederflur",
+              "scope": "service"
+            },
+            {
+              "code": "A__VR",
+              "text": "VELOS: Reservierung obligatorisch",
+              "scope": "service"
+            },
+            {
+              "code": "A__WR",
+              "text": "Restaurant",
+              "scope": "service"
+            },
+            {
+              "code": "ojp9100NYR_InfoCall384_112401_1",
+              "text": "Aussteigeseite: Links",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp9100NYR_InfoCall384_112214_1",
+              "text": "Aussteigeseite: Rechts",
+              "scope": "stop"
+            },
+            {
+              "code": "ojp9100NYR_InfoCall384_112213_1",
+              "text": "Aussteigeseite: Rechts",
+              "scope": "stop"
+            }
+          ]
+        },
+        "rule": {
+          "permission": "allowed",
+          "basis": "service-rule",
+          "bikeReservation": "required",
+          "reservationUnspecified": false,
+          "notes": [
+            "Reserve a bicycle space before boarding. The reservation is separate from the bike ticket.",
+            "The Swiss HRDF timetable (30.10.2026 20:20:17) requires a bicycle reservation on this dated section."
+          ],
+          "attributes": [
+            {
+              "code": "A__VR",
+              "text": "VELOS: Reservierung obligatorisch",
+              "scope": "service"
+            },
+            {
+              "code": "A__VR",
+              "text": "VELOS: Reservierung obligatorisch",
+              "scope": "service"
+            }
+          ],
+          "reservationTimetable": {
+            "status": "matched",
+            "source": {
+              "title": "Swiss HRDF bicycle-reservation timetable",
+              "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+              "checked": "2026-11-02"
+            },
+            "edition": "30.10.2026 20:20:17",
+            "validFrom": "2025-12-14",
+            "validThrough": "2026-12-12"
+          }
+        },
+        "formationReference": {
+          "operator": "ojp:11",
+          "evu": "SBBP",
+          "trainNumber": "277",
+          "from": "Sargans",
+          "to": "Chur",
+          "departure": "2026-11-12T13:03:00.000Z",
+          "arrival": "2026-11-12T13:22:00.000Z",
+          "journeyRef": "ch:1:sjyid:100001:277-003",
+          "operatingDay": "2026-11-12"
+        },
+        "stopIdentities": {
+          "departure": {
+            "ref": "ch:1:sloid:9411:2:3",
+            "stationId": "8509411",
+            "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+            "edition": "20260930"
+          },
+          "arrival": {
+            "ref": "ch:1:sloid:9000:5:9",
+            "stationId": "8509000",
+            "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+            "edition": "20260930"
+          }
+        },
+        "formation": {
+          "status": "matched",
+          "message": "The formation marks bicycle spaces with R: reserve a bicycle space before boarding.",
+          "checked": "2026-11-12T12:32:45.377Z",
+          "source": "https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/formationsdaten/",
+          "coaches": [
+            "1"
+          ],
+          "rule": {
+            "permission": "allowed",
+            "basis": "service-rule",
+            "bikeReservation": "required",
+            "reservationUnspecified": false,
+            "attributes": [
+              {
+                "code": "A__VR",
+                "text": "The formation marks bicycle spaces with R: reserve a bicycle space before boarding.",
+                "scope": "segment"
+              }
+            ],
+            "notes": [
+              "The formation marks bicycle spaces with R: reserve a bicycle space before boarding."
+            ]
+          },
+          "providerStatus": 200
+        }
+      }
+    ],
+    "checked": "2026-11-12T12:32:40.148Z",
+    "warnings": []
+  }
+}

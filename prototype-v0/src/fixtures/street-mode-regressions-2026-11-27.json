@@ -1,0 +1,61 @@
+{
+  "schema": "reroute-street-mode-regressions-v1",
+  "scope": "Extracted provider evidence, not newly planned routes. Known misclassification remains rejected.",
+  "bosco": {
+    "raw_sha256": "115ae0569cc17f63d1db068c9addfae680eec7ce2cbd7e074d6d41f619e12523",
+    "steps": [
+      {
+        "mode": "pushing bike",
+        "distance": 4431.6,
+        "duration": 722.8,
+        "osmWayId": "880544109",
+        "osmTags": {
+          "bicycle": "yes",
+          "duration": "00:12",
+          "foot": "yes",
+          "from": "Beatenbucht",
+          "opening_hours": "Mo-Su 10:00-11:00,Mo-Su 18:00-19:00",
+          "operator": "BLS",
+          "route": "ferry",
+          "to": "Leissigen"
+        }
+      },
+      {
+        "mode": "pushing bike",
+        "distance": 4373.9,
+        "duration": 664.7,
+        "osmWayId": "880544110",
+        "osmTags": {
+          "bicycle": "yes",
+          "duration": "00:11",
+          "foot": "yes",
+          "from": "Leissigen",
+          "opening_hours": "Mo-Su 10:00-11:00,Mo-Su 18:00-19:00",
+          "operator": "BLS AG",
+          "route": "ferry",
+          "to": "Neuhaus"
+        }
+      }
+    ]
+  },
+  "longPushing": {
+    "raw_sha256": "70c60af14ca1ab15d4c601efefe0ab7b3e49c2e54e656e93f6b041f292c60fa1",
+    "steps": [
+      {
+        "mode": "pushing bike",
+        "distance": 271.4,
+        "duration": 30.8
+      },
+      {
+        "mode": "pushing bike",
+        "distance": 523.6,
+        "duration": 59.9
+      },
+      {
+        "mode": "pushing bike",
+        "distance": 80.7,
+        "duration": 10.3
+      }
+    ]
+  }
+}

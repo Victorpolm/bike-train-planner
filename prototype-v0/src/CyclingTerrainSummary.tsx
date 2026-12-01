@@ -23,6 +23,26 @@ export default function CyclingTerrainSummary({ route }: { route: CyclingRoute }
             </div>
           ))}
       </dl>
+      {route.approximateStationAccess && (
+        <p className="cycle-caption">
+          Approximate station access:{" "}
+          {Math.ceil(
+            Object.values(route.approximateStationAccess).reduce((n, metres) => n + metres, 0),
+          )}{" "}
+          m. Included in walking time; the entrance and bicycle access are unverified.
+        </p>
+      )}
+      {route.endpointWalking && (
+        <p className="cycle-caption">
+          Walking approach:{" "}
+          {Object.values(route.endpointWalking)
+            .reduce((n, r) => n + r.distanceKm, 0)
+            .toFixed(2)}{" "}
+          km ·{" "}
+          {formatMinutes(Object.values(route.endpointWalking).reduce((n, r) => n + r.minutes, 0))}.
+          Included in walking/pushing time; bicycle handling on the pedestrian path is unverified.
+        </p>
+      )}
       <InfoDisclosure label="Path choice and swisstopo check">
         {route.preference && (
           <p className="cycle-caption">

@@ -1,3 +1,4 @@
+import { runtimeCapabilities } from "./capabilities.ts";
 import { addSections } from "./timetable.ts";
 import type { Network, Stop } from "./model.ts";
 import type { TransportSection } from "./itinerary.ts";
@@ -8,6 +9,9 @@ export class NationalTimetableClient {
   private fetcher: typeof fetch;
   constructor(signal: AbortSignal, fetcher: typeof fetch = fetch) { this.signal = signal; this.fetcher = fetcher; }
   static async connect(signal: AbortSignal, fetcher: typeof fetch = fetch) {
+    signal.throwIfAborted();
+    const capabilities = runtimeCapabilities();
+    if (capabilities) return capabilities.nationalTimetable ? new NationalTimetableClient(signal, fetcher) : null;
     try {
       const response = await fetcher("/api/timetable/status", { signal: AbortSignal.any([signal, AbortSignal.timeout(3000)]) });
       if (response.ok && (await response.json()).available) return new NationalTimetableClient(signal, fetcher);

@@ -43,7 +43,7 @@ import {
   type Point,
 } from "./routing";
 import { journeyStops, type ExploredStop } from "./mapData";
-import { pointAlong, type CyclingRoute } from "./cycling";
+import { cyclingTravelPoints, pointAlong, type CyclingRoute } from "./cycling";
 import { sectionGeometry } from "./swisstopo";
 import { travelModeLabel } from "./cyclingTerrain";
 import { bindReadablePopup } from "./readablePopup";
@@ -281,7 +281,7 @@ export default function MapView({
     const layer = L.layerGroup().addTo(map);
     for (const route of detourRoutes) {
       if (!route.points.length) continue;
-      const path = [route.from, ...route.points, route.to].map(
+      const path = [route.from, ...cyclingTravelPoints(route), route.to].map(
         (p) => [p.lat, p.lon] as [number, number],
       );
       L.polyline(path, {
@@ -303,7 +303,11 @@ export default function MapView({
       interactive: false,
     }).addTo(layer);
     // Fit once for each completed preview. Pointer/viewport events never refit it.
-    const points = detourRoutes.flatMap((route) => [route.from, ...route.points, route.to]);
+    const points = detourRoutes.flatMap((route) => [
+      route.from,
+      ...cyclingTravelPoints(route),
+      route.to,
+    ]);
     const bounds = L.latLngBounds(points.map((p) => [p.lat, p.lon]));
     visibleBoundsRef.current = bounds;
     fitMap(map, bounds);
@@ -894,17 +898,15 @@ export default function MapView({
             )
             .addTo(layer);
         }
-        for (const [a, b] of [
-          [route.from, route.points[0]],
-          [route.points.at(-1)!, route.to],
-        ]) {
+        for (const [a, b, walk] of [
+          [route.from, route.points[0], route.endpointWalking?.start],
+          [route.points.at(-1)!, route.to, route.endpointWalking?.end],
+        ] as const) {
           L.polyline(
-            [
-              [a.lat, a.lon],
-              [b.lat, b.lon],
-            ],
+            [a, ...(walk?.points ?? []), b].map((p) => [p.lat, p.lon] as [number, number]),
             { color: COLORS.walk, weight: 3, dashArray: "2 6", interactive: false },
           ).addTo(layer);
+          walk?.points.forEach((p) => allBounds.extend([p.lat, p.lon]));
         }
       }
       coordinates.forEach((p) => allBounds.extend(p));

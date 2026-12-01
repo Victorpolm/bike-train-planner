@@ -57,8 +57,8 @@ export default function BicycleCarriageDetails({
         setDetail(result);
         setStatus("checked");
         const { leg: current, onEvidence: update } = latest.current;
-        const evidence = applyRealtimeService(current, result).bicycleEvidence;
-        if (evidence) update?.(current, evidence);
+        const updated = applyRealtimeService(current, result);
+        if (updated.bicycleEvidence) update?.(updated, updated.bicycleEvidence);
       },
       () => {
         if (active) setStatus("failed");
@@ -90,6 +90,9 @@ export default function BicycleCarriageDetails({
     <div className={`bicycle-carriage permission-${rule.permission}`}>
       <BicycleServiceStatus leg={displayLeg} profile={profile} />
       <p>{displayStatus.explanation}</p>
+      {displayStatus.reservationIssue && rule.permission !== "confirmed" && (
+        <p>{displayStatus.reservationIssue.message}</p>
+      )}
       {displayStatus.reservationBasis && <p>{displayStatus.reservationBasis.explanation}</p>}
       <p className="carriage-source">
         {leg.service} · {leg.from} → {leg.to}
@@ -117,6 +120,16 @@ export default function BicycleCarriageDetails({
               <dt>Bike-space reservation</dt>
               <dd>{displayStatus.reservation}</dd>
             </div>
+            <div>
+              <dt>Available bicycle space</dt>
+              <dd>
+                Not confirmed.
+                {rule.capacity?.subjectToSpace && " Carriage is subject to available space."}
+                {rule.capacity?.wheelchairPriority &&
+                  rule.capacity?.pushchairPriority &&
+                  " Wheelchairs and pushchairs have priority."}
+              </dd>
+            </div>
           </dl>
           {rule.bikeTicket === "required" && (
             <p>
@@ -126,15 +139,16 @@ export default function BicycleCarriageDetails({
           )}
           {rule.bikeReservation === "required" && (
             <p className="reservation-required">
-              Reserve a bicycle space before boarding. A bike ticket alone does not include this
-              reservation.
+              {displayStatus.reservationApplicability === "conditional"
+                ? "First confirm that this departure accepts your bicycle. If it does, reserve a bicycle space before boarding."
+                : "Reserve a bicycle space before boarding."}{" "}
+              A bike ticket alone does not include this reservation.
             </p>
           )}
         </>
       )}
-      {rule.evidence?.conditions.map((note) => (
-        <p key={note}>{note}</p>
-      ))}
+      {rule.permission === "confirmed" &&
+        rule.evidence?.conditions.map((note) => <p key={note}>{note}</p>)}
       {rule.evidence?.formation && (
         <p className="carriage-source">
           {freshFormation(rule.evidence.formation)
@@ -146,6 +160,24 @@ export default function BicycleCarriageDetails({
         </p>
       )}
       <InfoDisclosure label="Sources and operator guidance">
+        {rule.permission !== "confirmed" && !!rule.evidence?.conditions.length && (
+          <details>
+            <summary>Provider evidence — carriage restrictions above take precedence</summary>
+            {rule.evidence.conditions.map((note) => (
+              <p key={note}>{note}</p>
+            ))}
+          </details>
+        )}
+        {rule.evidence?.reservationTimetable && (
+          <p className="carriage-source">
+            Reservation timetable edition {rule.evidence.reservationTimetable.edition}
+            {rule.evidence.reservationTimetable.validFrom &&
+              rule.evidence.reservationTimetable.validThrough &&
+              ` · covers ${rule.evidence.reservationTimetable.validFrom} through ${rule.evidence.reservationTimetable.validThrough}`}
+            . This imported index records reservation requirements; an absent match is not an
+            exemption.
+          </p>
+        )}
         {rule.evidence?.formation && (
           <p>
             <a href={rule.evidence.formation.source} target="_blank" rel="noreferrer">

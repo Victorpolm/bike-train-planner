@@ -128,13 +128,19 @@ it("uses a checked bicycle road route after a cycling-service outage, leaving mi
   }
 });
 
-it("does not fall back after a conclusive disconnected-path or off-network response", async () => {
+it("searches nearby access without replacing a disconnected-path failure with an unchecked bicycle backup", async () => {
   for (const message of ["no track found at pass=0", "from-position not mapped in existing datafile"]) {
-    let backups = 0;
+    let backups = 0, nearest = 0;
     const client = new CyclingClient(new AbortController().signal, async () => new Response(message, { status: 400 }), 0, false,
-      async () => { backups++; return response({}); });
+      async input => {
+        if (new URL(String(input)).pathname.includes("/nearest/")) {
+          nearest++; return response({ code: "Ok", waypoints: [] });
+        }
+        backups++; return response({});
+      });
     assert.equal(await client.route({ lat: 30, lon: 4 }, { lat: 30.01, lon: 4.01 }), null);
     assert.equal(backups, 0);
+    assert.ok(nearest > 0 && nearest <= 2, "Recovery has a bounded candidate lookup, not a second bicycle provider route");
   }
 });
 

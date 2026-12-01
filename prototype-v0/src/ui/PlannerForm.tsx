@@ -19,11 +19,17 @@ export default function PlannerForm({
         <p>{PLANNER_COPY.subtitle}</p>
       </div>
       <form className="search-form" onSubmit={onSubmit}>
-        {PLANNER_MODULES.map((id) => (
-          <div className={`planner-module planner-module-${id}`} key={id} data-planner-module={id}>
-            {sections[id]}
-          </div>
-        ))}
+        {PLANNER_MODULES.filter((id) => sections[id] != null && sections[id] !== false).map(
+          (id) => (
+            <div
+              className={`planner-module planner-module-${id}`}
+              key={id}
+              data-planner-module={id}
+            >
+              {sections[id]}
+            </div>
+          ),
+        )}
         <button className="search-button" type="submit" disabled={loading || locating}>
           {locating
             ? "Finding your location…"

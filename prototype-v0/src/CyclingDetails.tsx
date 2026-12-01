@@ -115,7 +115,15 @@ export default function CyclingDetails({
           " Backup bicycle route from OSRM; road attributes are unavailable."}{" "}
         Wind, traffic stops, rider fatigue and battery range are not modelled.
       </p>
-      {route.startGapM + route.endGapM > 1 && (
+      {route.endpointWalking &&
+        Object.entries(route.endpointWalking).map(([side, walk]) => (
+          <p className="cycle-caption" key={side}>
+            Walk with your bicycle at the {side}: {walk.distanceKm.toFixed(2)} km on a mapped
+            pedestrian path, about {walk.minutes} min. This counts toward your walking/pushing
+            allowance. Bicycle handling and current access on this approach are unverified.
+          </p>
+        ))}
+      {route.startGapM + route.endGapM > 1 && !route.endpointWalking && (
         <p className="cycle-caption">
           Connected to a nearby path: {Math.round(route.startGapM)} m at the start and{" "}
           {Math.round(route.endGapM)} m at the end. Journey timing includes about{" "}

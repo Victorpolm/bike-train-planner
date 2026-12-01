@@ -4,7 +4,7 @@ import { it } from "node:test";
 import { plan, searchWarnings } from "./api.ts";
 import { CyclingClient } from "./cyclingClient.ts";
 import { breakdown, cachedCycling, classifyInfrastructure, classifySurface, cyclingKey, EndpointSnapError, finalClimb, parseCyclingRoute, pointAlong, postedSpeedBand, zeroCycling } from "./cycling.ts";
-import { DEFAULT_OPTIONS, emptyNetwork, metrics, solve, type Network, type Stop } from "./model.ts";
+import { DEFAULT_OPTIONS, emptyNetwork, metrics, objectiveComparison, solve, type Network, type Stop } from "./model.ts";
 import { preferenceOptions } from "./preferences.ts";
 import { haversineKm, type Place, type Point } from "./routing.ts";
 import { solveWaypoints } from "./waypoints.ts";
@@ -32,6 +32,7 @@ it("retains the real Renens–EPFL path and accounts for its mapped pedestrian s
   assert.ok(route.ridingSeconds < 401 && route.ridingSeconds > 398);
   assert.ok(route.pushingSeconds! > 5);
   assert.ok(route.sections.some(s => s.mode === "push" && s.tags.highway === "footway"));
+  assert.equal(route.crossingNodes?.filter(n => n.tags.railway === "level_crossing").length, 1);
   assert.equal(route.minutes, 8); // Includes the short walking connectors, rounded up.
   assert.equal(route.ascentM, 3); assert.equal(route.descentM, 23);
   assert.equal(route.elevationCoverage, 1);
@@ -43,6 +44,25 @@ it("retains the real Renens–EPFL path and accounts for its mapped pedestrian s
   assert.equal(finalClimb(route).distanceM, 2000);
   assert.ok(finalClimb(route).ascentM! > 0); // Net downhill does not hide a final climb.
   assert.ok(pointAlong(route.points, 1000)!.distanceM === 1000);
+});
+
+it("retains distinct visits to a railway node while merging duplicate messages at one visit", () => {
+  const coordinates = [[8, 47], [8, 47.001], [8.001, 47.001], [8, 47.001], [8, 47.002]];
+  const from = { lon: 8, lat: 47 }, to = { lon: 8, lat: 47.002 };
+  const length = coordinates.slice(1).reduce((sum, point, i) => sum + haversineKm(
+    { lon: coordinates[i][0], lat: coordinates[i][1] }, { lon: point[0], lat: point[1] }) * 1000, 0);
+  const way = "highway=cycleway surface=asphalt";
+  const messages = [["Longitude", "Latitude", "WayTags", "NodeTags"],
+    [8000000, 47001000, way, "railway=crossing"],
+    [8000000, 47001000, way, "railway=crossing crossing=uncontrolled"],
+    [8001000, 47001000, way, ""],
+    [8000000, 47001000, way, "railway=crossing"],
+    [8000000, 47002000, way, ""]];
+  const route = parseCyclingRoute({ features: [{ geometry: { type: "LineString", coordinates },
+    properties: { "track-length": length, "total-time": 180, messages } }] }, from, to);
+  assert.equal(route.crossingNodes?.length, 2);
+  assert.equal(route.crossingNodes![0].tags.crossing, "uncontrolled");
+  assert.ok(route.crossingNodes![1].distanceM > route.crossingNodes![0].distanceM);
 });
 
 it("keeps attributes unknown across an unmatched road interval", () => {
@@ -188,14 +208,23 @@ for (const { offset, failedAlternatives } of [{ offset: 0, failedAlternatives: f
   const other = { id: "C", name: "Other station", lat: 42.003, lon: 4 };
   const from: Place = { label: "Home", lat: 42.001, lon: 4 }, to: Place = { ...b, label: "B", stopId: "B" };
   const urls: URL[] = [];
+  const signal = new AbortController().signal;
+  const cyclingFetcher: typeof fetch = async input => {
+    const points = new URL(String(input)).searchParams.get("lonlats")!.split("|").map(s => { const [lon, lat] = s.split(",").map(Number); return { lon, lat }; });
+    const access = points[1].lat === a.lat;
+    if (failedAlternatives && !access) return new Response(points[1].lat === other.lat ? "no track found at pass=0" : "operation killed by timeout", { status: 400 });
+    return response(geometry(access ? { ...points[0], lat: points[0].lat + offset } : points[0], points[1], access ? 1200 : 36_000));
+  };
+  const client = new CyclingClient(signal, cyclingFetcher, 0, false, offset ? async () => {
+    const middle = { lat: from.lat + offset / 2, lon: from.lon + .0001 }, anchor = { ...from, lat: from.lat + offset };
+    return response({ code: "Ok", routes: [{ duration: 100,
+      distance: (haversineKm(from, middle) + haversineKm(middle, anchor)) * 1000,
+      geometry: { type: "LineString", coordinates: [[from.lon, from.lat], [middle.lon, middle.lat], [anchor.lon, anchor.lat]] },
+      legs: [{ steps: [{ mode: "walking" }] }] }] });
+  } : null);
   const result = await plan(from, to, "baseline", { ...DEFAULT_OPTIONS, maxBikeMinutes: 20, maxAccessMinutes: 20, maxEgressMinutes: 0 },
-    new AbortController().signal, () => {}, () => {}, {
-      start, gapMs: 0, cyclingFetcher: async input => {
-        const points = new URL(String(input)).searchParams.get("lonlats")!.split("|").map(s => { const [lon, lat] = s.split(",").map(Number); return { lon, lat }; });
-        const access = points[1].lat === a.lat;
-        if (failedAlternatives && !access) return new Response(points[1].lat === other.lat ? "no track found at pass=0" : "operation killed by timeout", { status: 400 });
-        return response(geometry(access ? { ...points[0], lat: points[0].lat + offset } : points[0], points[1], access ? 1200 : 36_000));
-      },
+    signal, () => {}, () => {}, {
+      start, gapMs: 0, cyclingFetcher, cyclingClient: client,
       fetcher: async input => {
         const url = new URL(String(input)); urls.push(url);
         const station = (p: Stop) => ({ id: p.id, name: p.name, icon: "train", coordinate: { x: p.lat, y: p.lon } });
@@ -287,7 +316,12 @@ it("continues local discovery after finding transit slower than the direct bicyc
   assert.equal(result.cyclingComparison!.minutes, 14);
   assert.ok(urls.some(u => u.searchParams.get("from") === c.id));
   assert.equal(Math.min(...result.baseline.journeys.map(j => j.totalMinutes)), 25);
-  assert.equal(result.confirmed!.baseline.journeys.length, 1); // Reviewed VBZ permission also applies here.
+  // Both reviewed VBZ services remain feasible candidates: later origin
+  // departure is now retained through dominance. Only the useful local service
+  // fits this search's whole-journey comparison window.
+  const confirmed = result.confirmed!.baseline.journeys;
+  assert.deepEqual(confirmed.map(j => j.totalMinutes).sort((a, b) => a - b), [25, 183]);
+  assert.deepEqual(objectiveComparison(confirmed, result.options).pool.map(j => j.totalMinutes), [25]);
   assert.ok(result.client.requests <= 18);
 });
 
@@ -334,7 +368,7 @@ it("reports routing-service failure separately from an off-network point or disc
     await assert.rejects(plan(from, to, "baseline", DEFAULT_OPTIONS, signal, () => {}, () => {}, {
       start, gapMs: 0, cyclingClient: client, cyclingFetcher: async () => response({}, 503),
       fetcher: async () => response({ stations: [{ ...a, icon: "train", coordinate: { x: a.lat, y: a.lon } }] }),
-    }), failure === "service" ? /cycling route service.*try again/i : /Home.*250 m/);
+    }), failure === "service" ? /cycling route service.*try again/i : /Home.*20 m.*mapped walking/);
     assert.ok(client.failureKinds.has(failure as "service" | "no-route" | "off-network"));
     assert.equal(client.getCached(from, a), null);
   }
@@ -369,8 +403,12 @@ it("reuses a routed cycling link when timetable coordinates change for the same 
   const client = new CyclingClient(new AbortController().signal, async () => { calls++; return response(geometry(a, b, 9000)); }, 0, false);
   const route = await client.route(a, b); assert.ok(route);
   const revised = { ...a, lat: 46.85308692, lon: 9.52894226 };
-  assert.equal(client.getCached(revised, b), route);
-  assert.equal(await client.route(revised, b), route); assert.equal(calls, 1);
+  const rebased = client.getCached(revised, b); assert.ok(rebased);
+  assert.equal(rebased.points, route.points, "Reuse checked road geometry");
+  assert.equal(rebased.from, revised, "Retain the current requested endpoint");
+  assert.ok(rebased.startGapM > route.startGapM);
+  assert.ok(rebased.connectorMinutes > route.connectorMinutes, "Count the changed walking gap");
+  assert.deepEqual(await client.route(revised, b), rebased); assert.equal(calls, 1);
   assert.equal(client.getCached(b, revised), null, "direction is still binding");
 });
 
@@ -384,10 +422,13 @@ it("retries the primary cycling route after a timeout and an unusable backup", a
   assert.ok(route);assert.equal(primary,2);assert.equal(backup,1);assert.equal(client.failedLinks.size,0);
   assert.equal(client.warnings.size,0);assert.equal(client.requests,3);
 });
-it("does not repeat primary routing after a permanent failure merely because a backup exists",async()=>{
-  let primary=0,backup=0;
+it("keeps a permanent original-route failure while allowing bounded nearby lookup without a bicycle backup",async()=>{
+  let primary=0,backup=0,nearest=0;
   const client=new CyclingClient(new AbortController().signal,async()=>{primary++;return new Response('no track found at pass=0',{status:400});},0,false,
-    async()=>{backup++;throw new Error('Must not run');});
+    async input=>{
+      if(new URL(String(input)).pathname.includes('/nearest/')){nearest++;return Response.json({code:'Ok',waypoints:[]});}
+      backup++;throw new Error('A permanent failure must not invoke the bicycle backup');
+    });
   assert.equal(await client.route({lat:47.3,lon:9.2},{lat:46.9,lon:8.3}),null);
-  assert.equal(primary,1);assert.equal(backup,0);
+  assert.equal(primary,1);assert.equal(backup,0);assert.ok(nearest>0&&nearest<=2);
 });

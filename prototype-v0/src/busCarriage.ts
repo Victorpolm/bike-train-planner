@@ -1,6 +1,6 @@
-import { bicycleOnTransitLeg } from "./bicycleAvailability.ts";
-import { swissDateTimeInput } from "./departure.ts";
-import { replacementService } from "./transitScope.ts";
+import { OPERATIONAL_RULE_REVIEWS, operationalRuleCurrent } from "./operationalRuleReviews.ts";
+import { replacementService, domesticSwissLeg } from "./transitScope.ts";
+import type { ProviderReservationPolicy } from "./providerReservation.ts";
 import { normalizeCode as normalize, operatorCode } from "./normalization.ts";
 import type { TransitLeg } from "./routing.ts";
 import { localOperatorBicycleRule, localPolicy } from "./localTransport.ts";
@@ -12,6 +12,7 @@ export type BusCarriage = {
   verifiesPermission?: boolean;
   reason?: "rule-expired";
   reservation: "check-service" | "unknown" | "not-applicable";
+  reservationPolicy?: ProviderReservationPolicy;
   reservationAvailability: "unknown";
   capacity: "unknown";
   ticket: "required" | "check-fare" | "unknown" | "not-applicable";
@@ -19,13 +20,12 @@ export type BusCarriage = {
   source?: { title: string; url: string; checked: string };
 };
 
-const POSTBUS = { title: "PostBus bicycle rules", url: "https://www.postauto.ch/en/travel-and-services/travel-advice-and-reservations/travelling-with-a-bike", checked: "2026-09-24" };
-const ZVV = { title: "ZVV bicycle rules", url: "https://www.zvv.ch/en/travelcards-and-tickets/tickets/self-service-bicycle-transport.html", checked: "2026-09-24" };
+const POSTBUS = { title: "PostBus bicycle rules", url: "https://www.postauto.ch/en/travel-and-services/travel-advice-and-reservations/travelling-with-a-bike", checked: "2026-11-10" };
+const ZVV = { title: "ZVV bicycle rules", url: "https://www.zvv.ch/en/travelcards-and-tickets/tickets/self-service-bicycle-transport.html", checked: "2026-11-28" };
 const TPG = { title: "tpg bicycle rules", url: "https://www.tpg.ch/en/travel/helpful-tips/cyclists", checked: "2026-09-24" };
-export const ZVV_BIKE_REVIEW = { validFrom: "2026-09-24", validThrough: "2026-12-12" };
-const zvvCurrent = (leg: TransitLeg) => !!leg.departure && !!leg.arrival && Number.isFinite(+leg.departure) && Number.isFinite(+leg.arrival)
-  && +leg.arrival > +leg.departure && swissDateTimeInput(leg.departure).slice(0, 10) >= ZVV_BIKE_REVIEW.validFrom
-  && swissDateTimeInput(leg.arrival).slice(0, 10) <= ZVV_BIKE_REVIEW.validThrough;
+export const ZVV_BIKE_REVIEW = { validFrom: OPERATIONAL_RULE_REVIEWS["zvv-bicycle"].from,
+  validThrough: OPERATIONAL_RULE_REVIEWS["zvv-bicycle"].usableThrough };
+const zvvCurrent = (leg: TransitLeg) => operationalRuleCurrent("zvv-bicycle",leg);
 const postbus = new Set(["PAG", "POSTAUTO", "POSTAUTO AG", "POSTBUS", "OJP:801"]);
 const zvvOperators: Record<string, string> = {
   VBZ: "VBZ", "VERKEHRSBETRIEBE ZÜRICH": "VBZ", VBG: "VBG", "VERKEHRSBETRIEBE GLATTAL": "VBG",
@@ -65,7 +65,7 @@ export function busCarriage(leg: TransitLeg): BusCarriage | null {
   // prohibitions and seasonal reservation exceptions. Generic space guidance
   // cannot verify the chosen departure; keep unknown until dated evidence.
   if (isBus(leg) && postbus.has(operator)) return { ...unknown, operator: "PostBus", permission: "conditional", ticket: "required",
-    reservation: "check-service", source: POSTBUS, instructions: [
+    reservation: "check-service", reservationPolicy: "calendar-dependent", source: POSTBUS, instructions: [
       "Check this departure in the official timetable: some routes prohibit bicycles. Selected tourist routes require a bike reservation from May to October.",
       "Have a bicycle ticket or pass and make any required reservation before departure. Load and unload the bike yourself, using the rack or trailer when provided.",
       "Space is limited; the driver decides if necessary. Wheelchairs and pushchairs have priority. Keep doors and aisles clear.",
@@ -73,6 +73,7 @@ export function busCarriage(leg: TransitLeg): BusCarriage | null {
   if (zvvOperators[operator] && !zvvCurrent(leg)) return { ...unknown, operator: zvvOperators[operator], reason: "rule-expired", source: ZVV,
     instructions: [`The ${zvvOperators[operator]} bicycle rule was reviewed on ${ZVV.checked}. It covers journeys from ${ZVV_BIKE_REVIEW.validFrom} through ${ZVV_BIKE_REVIEW.validThrough}; this journey needs a current rule check.`] };
   if (zvvOperators[operator]) return { ...unknown, operator: zvvOperators[operator], permission: "conditional", verifiesPermission: true,
+    reservationPolicy: domesticSwissLeg(leg) ? "no-individual-requirement" : "unreviewed",
     ticket: "required", source: ZVV, instructions: [
       "A clean bicycle can travel if there is enough space and you have a valid bicycle ticket. Carriage is not guaranteed.",
       "Load and unload it yourself. Use the second door from the front on buses or the rear section of trams. Dated service restrictions take precedence.",
@@ -99,7 +100,7 @@ export function transitAllowed(leg: TransitLeg, preference: BusPreference): bool
 }
 
 export function busJourneySummary(legs: TransitLeg[]): string | null {
-  const rules = legs.filter(l => bicycleOnTransitLeg(l)).map(busCarriage).filter((rule): rule is BusCarriage => !!rule);
+  const rules = legs.filter(leg => leg.bicycleOnBoard !== false).map(busCarriage).filter((rule): rule is BusCarriage => !!rule);
   if (!rules.length) return null;
   return rules.some(rule => rule.permission === "unknown") ? "Includes a bus with unverified bicycle rules"
     : "Bus bicycle rules found · check departure, reservation and space";

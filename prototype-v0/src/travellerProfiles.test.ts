@@ -7,9 +7,9 @@ import { DEFAULT_OPTIONS, emptyNetwork, solve } from "./model.ts";
 import { cyclingKey, parseCyclingRoute } from "./cycling.ts";
 
 it("starts guests relaxed and preserves existing full/Half Fare/GA device preferences", () => {
-  assert.deepEqual(guestSettings(), { fare: { passenger: "full", annualBikePass: false }, age: null, ridingPreset: "relaxed", pace: { flatSpeedKmh: 20, electricAssist: false } });
+  assert.deepEqual(guestSettings(), { fare: { passenger: "full", annualBikePass: false, age: 30, travelClass: "second" }, age: null, ridingPreset: "relaxed", pace: { flatSpeedKmh: 20, electricAssist: false } });
   for (const passenger of ["full", "half-fare", "ga"] as const)
-    assert.deepEqual(guestSettings({ passenger, annualBikePass: true }).fare, { passenger, annualBikePass: true });
+    assert.deepEqual(guestSettings({ passenger, annualBikePass: true }).fare, { passenger, annualBikePass: true, age: 30, travelClass: "second" });
 });
 it("roundtrips several named profiles and the selected traveller without sharing mutable trip fields", () => {
   const profile = { ...guestSettings(), id: "one", name: "Touring" };

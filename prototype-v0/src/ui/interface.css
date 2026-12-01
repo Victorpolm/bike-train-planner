@@ -19,6 +19,12 @@ main { grid-template-columns: minmax(0, var(--planner-column-share)) minmax(0, 1
 .intro > p:last-child { font-size: 1rem; margin-top: 10px; color: var(--muted); }
 .search-form { margin-top: 24px; gap: var(--planner-section-gap); }
 .planner-module { min-width: 0; }
+.planner-saved-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; margin-top: 16px; }
+.planner-saved-tools > details { min-width: 0; margin: 0; padding: 8px 12px; }
+.planner-saved-tools > details > summary { min-height: 44px; align-content: center; font-size: .875rem; line-height: 1.4; }
+.planner-saved-tools input { width: 100%; }
+.planner-saved-tools .saved-journey-actions > button { max-width: 100%; }
+
 .trip-preset-module { display: grid; gap: var(--planner-section-gap); }
 .search-form select { font: inherit; min-width: 0; width: 100%; min-height: 46px; padding: 10px; border: 1px solid #aebfb6; border-radius: 8px; color: var(--ink); background: #fff; }
 .search-form input { font-size: 1rem; }
@@ -29,20 +35,32 @@ button:disabled { cursor: default; opacity: .55; }
 .traveller-profiles { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
 .traveller-row { display: flex; gap: 10px; align-items: end; }
 .traveller-row > label { flex: 1; min-width: 0; }
+.traveller-row > .profile-field { flex: 1; min-width: 0; }
 .traveller-row > button, .profile-actions button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: .875rem; font-weight: 600; cursor: pointer; }
-.profile-actions { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 8px; }
+.profile-actions { position: relative; display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 8px; }
 .profile-actions button { border: 0; text-decoration: underline; text-underline-offset: 3px; padding: 5px 4px; color: var(--green); }
 .profile-hint { margin: 7px 0 0; font-size: .8125rem; line-height: 1.45; color: var(--muted); }
 .profile-editor { padding: 14px; margin-top: 12px; border: 1px solid #bed2c8; border-radius: 8px; background: #f5faf7; }
 .route-fields { display: grid; gap: 10px; }
 .route-fields .place-inputs { grid-template-columns: minmax(0, 1fr) var(--route-swap-size); gap: var(--location-field-gap) 12px; }
-.route-fields .place-inputs > .place-field, .route-fields .place-inputs > .waypoint-row { grid-column: 1; }
+.route-fields .place-inputs > .place-field, .route-fields .place-inputs > .waypoint-row, .route-fields .place-inputs > .location-actions { grid-column: 1; }
+.waypoint-bicycle-action { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; font-size: .8125rem; }
+.waypoint-bicycle-action select { min-width: 0; min-height: 40px; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font: inherit; }
+.waypoint-bicycle-action select:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .route-fields .place-inputs > .reverse-route { position: relative; grid-column: 2; grid-row: 1; align-self: end; right: auto; top: auto;
   transform: translateY(calc(50% + var(--location-field-gap) / 2));
   margin: 0; width: var(--route-swap-size); height: var(--route-swap-size); border-radius: 50%; border: 1px solid #b7cac0; background: #fff; display: grid; place-items: center; cursor: pointer; }
 .reverse-route svg { width: 22px; height: 22px; }
 .location-actions { margin-top: 0; gap: 6px 16px; }
 .location-actions button, .location-actions a { min-height: 44px; display: inline-flex; align-items: center; font-size: .875rem; }
+.route-fields .location-actions { flex-wrap: nowrap; gap: 0; margin-top: 4px; }
+.route-fields .location-actions > button { flex: 1; min-width: 0; padding: 8px 0; text-align: left; border: 0; background: transparent; color: var(--green); line-height: 1.4; }
+.place-field-heading { position: relative; display: flex; align-items: center; gap: 4px; min-height: 44px; }
+.place-field-heading > label { margin: 0; }
+.place-field-heading .from-location-action { margin: 0 0 0 auto; }
+.place-field-heading .from-location-action > button { gap: 6px; padding: 5px 0 5px 8px; text-align: right; }
+.route-fields .place-field > input { margin-top: 0; }
+.location-notice { display: block; margin-top: 5px; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
 .departure-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
 .departure-mode { flex: 0 0 132px; }
 .departure-controls select { min-height: 44px; height: 44px; padding: 8px; }
@@ -54,17 +72,12 @@ button:disabled { cursor: default; opacity: .55; }
 .leave-now[aria-pressed=true] { color: #104934; background: #edf7f0; border-color: #559471; }
 .leave-now svg { width: 21px; height: 21px; flex: 0 0 21px; }
 .trip-presets { margin: 4px 0 0; padding: 0; border: 0; min-width: 0; }
-.trip-presets legend { font-weight: 650; font-size: .875rem; padding: 0 0 8px; }
+.trip-presets legend { width: 100%; font-weight: 650; font-size: .875rem; padding: 0 0 8px; }
 .trip-presets > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.trip-presets button { min-width: 0; padding: 13px 8px; min-height: 82px; border: 1px solid #bac9c1; border-radius: 10px; background: #fff; cursor: pointer; text-align: center; }
-.trip-presets strong { display: block; font-size: .9375rem; overflow-wrap: anywhere; }
-.trip-presets span { display: block; font-size: .75rem; color: #52675f; margin-top: 5px; line-height: 1.3; }
-.trip-presets button[aria-pressed=true] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: #edf7f0; }
-.saved-trip-profiles { margin-top: 14px; }
-.trip-profile-label { margin: 0 0 8px; font-size: .875rem; font-weight: 650; }
-.trip-profile-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; }
-.trip-profile-cards button { text-align: left; padding: 12px; }
-.trip-profile-cards .trip-profile-state { color: var(--green); font-weight: 600; }
+.trip-presets > [role=group] > button { min-width: 0; padding: 13px 8px; min-height: 82px; border: 1px solid #bac9c1; border-radius: 10px; background: #fff; cursor: pointer; text-align: center; }
+.trip-presets > [role=group] > button > strong { display: block; font-size: .9375rem; overflow-wrap: anywhere; }
+.trip-presets > [role=group] > button > span { display: block; font-size: .75rem; color: #52675f; margin-top: 5px; line-height: 1.3; }
+.trip-presets > [role=group] > button[aria-pressed=true] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: #edf7f0; }
 .preset-summary { font-size: .8125rem; line-height: 1.5; color: var(--muted); margin: -7px 0 0; }
 .preferences { border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; min-width: 0; }
 .preferences > summary { min-height: 46px; padding-block: 12px; font-size: .9375rem; }
@@ -72,7 +85,14 @@ button:disabled { cursor: default; opacity: .55; }
 .preferences .model-picker { padding: 8px 0 18px; }
 .preferences .model-picker > .preference-heading { width: 100%; }
 .preferences .bicycle-access { margin-top: 8px; }
-.preferences .preference-grid { margin-top: 16px; }
+.preferences .bicycle-access-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.preferences .bicycle-access-options label { min-width: 0; min-height: 76px; flex-direction: column; gap: 6px; justify-content: center; align-items: center; padding: 10px 6px; text-align: center; font-size: .875rem; }
+.preferences .bicycle-access-options input { margin: 0; }
+.preferences .preference-grid { margin-top: 12px; grid-template-columns: minmax(0, 1fr); }
+.cycling-path-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; position: relative; }
+.cycling-path-heading > .preference-heading { position: static; }
+.search-form .rain-control .check-row, .search-form .preference-heading > .check-row { margin-top: 0; }
+.preferences .model-buttons button { text-align: center; min-height: 44px; padding: 10px; }
 .personal-fields { padding-top: 4px; }
 .search-form .check-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: .875rem; margin-top: 8px; }
 .search-form .check-row input { width: 20px; height: 20px; flex: 0 0 20px; padding: 0; accent-color: var(--green); }
@@ -170,9 +190,10 @@ button:disabled { cursor: default; opacity: .55; }
   .traveller-row { flex-wrap: wrap; }
   .traveller-row > label { flex-basis: 180px; }
   .trip-presets > div { gap: 5px; }
-  .trip-presets button { padding-inline: 4px; }
-  .trip-presets strong { font-size: .875rem; }
+  .trip-presets > [role=group] > button { padding-inline: 4px; }
+  .trip-presets > [role=group] > button > strong { font-size: .875rem; }
   .preference-grid { grid-template-columns: minmax(0, 1fr); }
+  .waypoint-bicycle-action { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 .model-note > summary { min-height: 44px; cursor: pointer; padding-block: 10px; font-weight: 600; }
 .journey-list { margin-top: 12px; }
@@ -199,18 +220,23 @@ button:disabled { cursor: default; opacity: .55; }
 .profile-form .check-row { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 8px; }
 .profile-form .check-row input { width: 20px; height: 20px; flex: 0 0 20px; accent-color: var(--green); }
 .profile-form .profile-hint { font-size: .8125rem; }
+.profile-field { display: grid; gap: 7px; align-content: start; min-width: 0; }
+.field-heading, .profile-section-heading { position: relative; display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.field-heading > label { margin: 0; font-weight: 650; }
+.profile-section-heading h3, .profile-section-heading h4 { margin: 0; font-size: 1rem; }
+.profile-section-heading { margin-top: 12px; }
+.profile-form fieldset > legend { width: 100%; }
 .profile-done { min-height: 48px; width: 100%; margin-top: 20px; padding: 10px 18px; border: 0; border-radius: 8px; background: var(--green-dark); color: white; font-weight: 650; cursor: pointer; }
 @media (max-width: 900px) { .profile-panel { top: 72px; right: 16px; max-height: calc(100dvh - 88px); } }
 @media (max-width: 420px) { .profile-panel { top: 12px; right: 12px; width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 18px; } }
 
-.extra-categories-group { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
-.extra-categories { margin: 0; padding: 12px; min-width: 0; border: 0; }
-.extra-categories-menu { border: 1px solid var(--line); border-radius: 8px; background: white; }
-.extra-categories-menu > summary { min-height: 44px; padding: 12px; cursor: pointer; font-size: .875rem; }
-.extra-categories > legend { width: 100%; }
-.extra-categories > label:not(.check-row) { display: grid; gap: 6px; margin: 10px 0; }
-.extra-categories select, .extra-categories input[type=number] { width: 100%; min-width: 0; min-height: 44px; padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 7px; background: white; }
-.extra-categories small { font-size: .875rem; line-height: 1.4; color: var(--muted); }
+.terrain-controls { margin: 0; padding: 12px; min-width: 0; border: 0; }
+.terrain-preference { border: 1px solid var(--line); border-radius: 8px; background: white; }
+.terrain-preference > summary { min-height: 44px; padding: 12px; cursor: pointer; font-size: .875rem; }
+.terrain-controls > legend { width: 100%; }
+.terrain-controls > label:not(.check-row) { display: grid; gap: 6px; margin: 10px 0; }
+.terrain-controls select, .terrain-controls input[type=number] { width: 100%; min-width: 0; min-height: 44px; padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 7px; background: white; }
+.terrain-controls small { font-size: .875rem; line-height: 1.4; color: var(--muted); }
 
 .cycling-edit-toolbar, .cycling-editor-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .cycling-edit-toolbar button, .cycling-editor button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; background: white; cursor: pointer; font-size: .875rem; }
@@ -234,11 +260,16 @@ button:disabled { cursor: default; opacity: .55; }
 }
 .objective-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 0.45rem 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 8px;
 }
-.objective-options .check-row { margin: 0; align-items: flex-start; }
-.objective-options input { flex: 0 0 auto; margin-top: 0.25rem; }
+.journey-objectives { position: relative; margin-top: 0; padding: 8px 12px 12px; }
+.journey-objectives > legend { width: 100%; }
+.objective-options .objective-choice { position: static; gap: 0; min-width: 0; }
+.search-form .objective-options .check-row { flex: 1; margin: 0; gap: 7px; align-items: center; }
+.objective-options input { flex: 0 0 auto; margin-top: 0; }
+.objective-options .inline-help-content { top: auto; bottom: calc(100% - 20px); left: 0; width: 100%; }
+@media (max-width: 360px) { .objective-options { grid-template-columns: minmax(0, 1fr); } }
 
 .navigation-panel { padding: 14px 16px; margin-bottom: 12px; border: 1px solid #b9ccc2; border-radius: 12px; background: #f4f8f5; color: var(--green-dark); font-size: .875rem; overflow-wrap: anywhere; }
 .navigation-panel p { margin: 6px 0; line-height: 1.45; }
@@ -274,6 +305,10 @@ button:disabled { cursor: default; opacity: .55; }
 .cycling-amount { margin: 18px 0; padding: 12px 0 0; min-width: 0; border: 0; border-top: 1px solid var(--line); }
 .cycling-amount > label { display: grid; gap: 6px; margin: 10px 0; }
 .cycling-amount select, .cycling-amount input { width: 100%; min-width: 0; min-height: 44px; padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 7px; background: white; }
+.cycling-amount-row { display: flex; align-items: center; gap: 10px; }
+.cycling-amount-row > select { flex: 1; min-width: 0; }
+.cycling-amount-row .cycling-duration-value { display: flex; align-items: center; gap: 7px; flex: 0 1 120px; min-width: 0; }
+.cycling-duration-value input { min-width: 0; }
 .cycling-time-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .cycling-time-presets button { flex: 1 1 64px; min-height: 44px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); font: inherit; }
 .cycling-time-presets button[aria-pressed=true] { background: var(--ink); color: white; }
@@ -310,6 +345,7 @@ button:disabled { cursor: default; opacity: .55; }
 @media (max-width: 500px) { .privacy-link { max-width: 100px; line-height: 1.25; } }
 .bicycle-service-status { display: inline-flex; align-items: center; gap: .5rem; line-height: 1.45; }
 .bicycle-service-status svg { flex: 0 0 40px; }
+.bicycle-carriage-note { display: block; margin-top: .2rem; }
 .bicycle-service-allowed { color: #155a41; }
 .bicycle-service-reservation, .bicycle-service-unverified { color: #755008; }
 .bicycle-service-prohibited { color: #9b2525; }

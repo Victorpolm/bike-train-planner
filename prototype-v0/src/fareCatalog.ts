@@ -3,6 +3,7 @@ import { swissDateTimeInput } from "./departure.ts";
 import { isSbb, sobMainlineRule } from "./operatorBicycleRules.ts";
 import type { TransitLeg } from "./routing.ts";
 import { tpgZone10Leg } from "./tpgZone10.ts";
+import { publishedZvvZoneRates } from "./zvvFareEditions.ts";
 
 const ZVV_FARES = tariffSource("zvv"), ZPASS_FARES = tariffSource("zpass");
 const FARE_VALID_FROM = ZVV_FARES.validFrom, FARE_VALID_TO = ZVV_FARES.validThrough;
@@ -16,7 +17,6 @@ const main = ["8503003", "8503000", "8503020", "8503001", "8503509", "8503512", 
 const mainZones = [["110"], ["110"], ["110"], ["110", "154"], ["154"], ["154"], ["154", "184", "570"], ["570"], ["570"], ["570"]];
 const branch = ["8503003", "8503000", "8503020", "8503001", "8502220", "8502229", "8502221"];
 const branchZones = [["110"], ["110"], ["110"], ["110", "154"], ["154"], ["154"]];
-const zvv: Record<number, [number, number]> = { 2: [4.7, 3.3], 3: [7.2, 3.6], 4: [9.4, 4.7], 5: [11.4, 5.7], 6: [13.6, 6.8], 7: [15.8, 7.9], 8: [18, 9] };
 const zpass: Record<number, [number, number]> = { 2: [7, 3.5], 3: [8.6, 4.3], 4: [11.2, 5.6], 5: [14.2, 7.1], 6: [17, 8.5], 7: [20.4, 10.2], 8: [23.8, 11.9], 9: [27, 13.5], 10: [29.8, 14.9], 11: [31.6, 15.8] };
 function zonesForLeg(leg: TransitLeg): string[] | null {
   if (!isSbb(leg) && !sobMainlineRule(leg)) return null;
@@ -45,7 +45,9 @@ function routeFare(legs: TransitLeg[], checkDates = true): PublishedFare | null 
   if (covered.some(z => z === null) || transit.some((l, i) => i > 0 && transit[i - 1].toId !== l.fromId)) return null;
   const zones = [...new Set(covered.flat() as string[])].sort();
   const paidZones = Math.max(2, zones.reduce((sum, z) => sum + (z === "110" || z === "120" ? 2 : 1), 0));
-  const isZpass = zones.includes("570"), price = (isZpass ? zpass : zvv)[paidZones];
+  // Keep the corridor/zone date gate above separate from the new price edition.
+  const zvvEdition=publishedZvvZoneRates(checkDates ? date : FARE_VALID_FROM);
+  const isZpass = zones.includes("570"), price = (isZpass ? zpass : zvvEdition?.rates)?.[paidZones];
   const validMinutes = paidZones <= 3 ? 60 : paidZones <= 10 ? 120 : 180;
   const duration = (arrival.getTime() - departure.getTime()) / 60_000;
   if (!price || duration < 0 || duration > validMinutes) return null;

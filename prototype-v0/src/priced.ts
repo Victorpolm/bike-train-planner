@@ -17,10 +17,15 @@ export const priceConditions = (p: Priced) => p.known ? [p.offer.product.name,
   ...(p.offer.flexibility === "train-bound" ? ["Only on the quoted train"] : p.offer.flexibility === "time-bound" ? ["Only within the quoted time window"] : p.offer.flexibility === "unknown" ? ["Ticket restrictions have not been verified"] : []),
   ...(p.offer.availability === "capacity-limited" || p.offer.flexibility === "train-bound" ? ["limited availability · recheck before buying"] : []),
   ...p.offer.conditions, p.offer.provenance.environment === "test" ? "OJP test fare estimate" : "",
-  p.offer.provenance.source.validThrough ? `Tariff valid through ${p.offer.provenance.source.validThrough}` : ""].filter(Boolean).join(" · ") : p.reason;
-export function sumPrices(parts: Priced[], source: PriceSource): Priced {
+  p.offer.provenance.source.validThrough ? `Reviewed fare coverage through ${p.offer.provenance.source.validThrough}` : ""].filter(Boolean).join(" · ") : p.reason;
+export function sumPrices(parts: Priced[], source: PriceSource, includeRestricted = false): Priced {
   const missing = parts.find(p => !p.known); if(missing) return missing;
   const offers = parts.map(p => (p as Extract<Priced,{known:true}>).offer);
-  if(offers.some(o=>o.flexibility !== "flexible")) return unknownPrice("A flexible total is unavailable; see the separately labelled restricted offer.", "restricted-offer");
-  return knownPrice(Math.round(offers.reduce((n,o)=>n+o.chf,0)*100)/100,"Additional cost",source,{environment:offers.some(o=>o.provenance.environment==="test")?"test":"production",conditions:offers.flatMap(o=>o.conditions)});
+  const restricted = offers.some(o=>o.flexibility !== "flexible");
+  if(restricted && !includeRestricted) return unknownPrice("A flexible total is unavailable; see the separately labelled restricted offer.", "restricted-offer");
+  return knownPrice(Math.round(offers.reduce((n,o)=>n+o.chf,0)*100)/100,"Additional cost",source,{
+    environment:offers.some(o=>o.provenance.environment==="test")?"test":"production",
+    flexibility:offers.some(o=>o.flexibility==="unknown")?"unknown":offers.some(o=>o.flexibility==="train-bound")?"train-bound":offers.some(o=>o.flexibility==="time-bound")?"time-bound":"flexible",
+    availability:offers.some(o=>o.availability==="capacity-limited")?"capacity-limited":offers.some(o=>o.availability==="unknown")?"unknown":"published-tariff",
+    conditions:restricted ? parts.map(p=>priceConditions(p)) : offers.flatMap(o=>o.conditions)});
 }

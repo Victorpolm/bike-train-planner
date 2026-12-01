@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { localSuggestions, suggestPlaces } from "./places";
 import type { Place } from "./routing";
 
@@ -9,12 +9,14 @@ export default function PlaceInput({
   disabled,
   onChange,
   locationAction,
+  labelHelp,
 }: {
   label: string;
   value: PlaceValue;
   disabled: boolean;
   onChange: (value: PlaceValue) => void;
   locationAction?: { onClick: () => void; loading: boolean; notice: string };
+  labelHelp?: ReactNode;
 }) {
   const id = useId(),
     listId = `${id}-suggestions`,
@@ -70,9 +72,38 @@ export default function PlaceInput({
   }
   return (
     <div className="place-field">
-      <label htmlFor={id}>
-        <span>{label}</span>
-      </label>
+      <div className="place-field-heading">
+        <label htmlFor={id}>
+          <span>{label}</span>
+        </label>
+        {labelHelp}
+        {locationAction && (
+          <div className="from-location-action">
+            <button
+              type="button"
+              disabled={disabled || locationAction.loading}
+              onClick={() => {
+                setOpen(false);
+                locationAction.onClick();
+              }}
+              aria-busy={locationAction.loading}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="7" />
+                <circle cx="12" cy="12" r="2" />
+                <path d="M12 1v4m0 14v4M1 12h4m14 0h4" />
+              </svg>
+              {locationAction.loading ? "Finding your location…" : "From your location"}
+            </button>
+          </div>
+        )}
+      </div>
       <input
         id={id}
         value={value.text}
@@ -125,32 +156,10 @@ export default function PlaceInput({
           }
         }}
       />
-      {locationAction && (
-        <div className="from-location-action">
-          <button
-            type="button"
-            disabled={disabled || locationAction.loading}
-            onClick={() => {
-              setOpen(false);
-              locationAction.onClick();
-            }}
-            aria-busy={locationAction.loading}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="7" />
-              <circle cx="12" cy="12" r="2" />
-              <path d="M12 1v4m0 14v4M1 12h4m14 0h4" />
-            </svg>
-            {locationAction.loading ? "Finding your location…" : "From your location"}
-          </button>
-          {locationAction.notice && <small role="status">{locationAction.notice}</small>}
-        </div>
+      {locationAction?.notice && (
+        <small className="location-notice" role="status">
+          {locationAction.notice}
+        </small>
       )}
       {visible && (places.length > 0 || status) && (
         <div className="suggestion-panel">

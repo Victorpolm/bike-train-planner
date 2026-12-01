@@ -1,0 +1,363 @@
+{
+  "scope": "Live checks with local updated TypeScript against the private version-94 backend and public routing services; not browser acceptance. The first run had the early-publication/setup fixes but preceded road-profile retry. The second run checks the final recovery client with terrain evidence. No credentials, request headers or raw provider geometries are included.",
+  "plannerBeforeRoadRetry": {
+    "checked": "2026-11-12T12:04:15.531Z",
+    "from": {
+      "label": "Zürich HB",
+      "stopId": "8503000",
+      "lat": 47.3781762,
+      "lon": 8.54021154
+    },
+    "to": {
+      "label": "Laax GR, posta",
+      "stopId": "8509786",
+      "lat": 46.806492,
+      "lon": 9.258086
+    },
+    "options": {
+      "cyclingPosition": "anywhere",
+      "takeBikeOnTransit": true,
+      "maxWalkingMinutes": 30,
+      "maxCyclingTransfers": 2,
+      "maxBikeMinutes": 150,
+      "maxAccessMinutes": 0,
+      "maxEgressMinutes": 0,
+      "maxIntermediateMinutes": 20,
+      "maxBoardings": 4,
+      "horizonMinutes": 1440,
+      "boardingMinutes": 3,
+      "extraTimeMinutes": 60,
+      "endpointPreference": "none",
+      "busPreference": "include-unknown",
+      "cyclingRoutePreference": "simplest",
+      "cyclingPace": {
+        "flatSpeedKmh": 20,
+        "electricAssist": false
+      }
+    },
+    "firstTransitMs": 27120,
+    "elapsedMs": 47019,
+    "incomplete": false,
+    "cycling": null,
+    "journeys": [
+      {
+        "services": [
+          "IC3",
+          "B 81"
+        ],
+        "price": {
+          "price": "Total needs a fare quote",
+          "detail": "Passenger: Price to check · Bicycle ticket: CHF 15.00 · Bicycle reservation: CHF 0.00. Complete journey total unavailable. Passenger fare needs a quote. No reviewed fare for this passenger, class and complete route."
+        },
+        "sbb": [
+          {
+            "from": "Zürich HB",
+            "to": "Laax GR, posta",
+            "departure": "2026-11-13T08:07:00.000Z",
+            "services": "IC3 → B 81",
+            "url": "https://www.sbb.ch/en?stops=%5B%7B%22value%22%3A%228503000%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Z%C3%BCrich+HB%22%7D%2C%7B%22value%22%3A%228509000%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Chur%22%7D%2C%7B%22value%22%3A%228575112%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Chur%2C+Postautostation%22%7D%2C%7B%22value%22%3A%228509786%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Laax+GR%2C+posta%22%7D%5D&via=true&date=%222026-11-13%22&time=%2209%3A07%22&moment=%22DEPARTURE%22&attributes=%5B%22BIKE_TRANSPORT%22%5D"
+          }
+        ]
+      },
+      {
+        "services": [
+          "IC3",
+          "B 81"
+        ],
+        "price": {
+          "price": "Total needs a fare quote",
+          "detail": "Passenger: Price to check · Bicycle ticket: CHF 15.00 · Bicycle reservation: CHF 0.00. Complete journey total unavailable. Passenger fare needs a quote. No reviewed fare for this passenger, class and complete route."
+        },
+        "sbb": [
+          {
+            "from": "Zürich HB",
+            "to": "Laax GR, posta",
+            "departure": "2026-11-13T08:07:00.000Z",
+            "services": "IC3 → B 81",
+            "url": "https://www.sbb.ch/en?stops=%5B%7B%22value%22%3A%228503000%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Z%C3%BCrich+HB%22%7D%2C%7B%22value%22%3A%228509000%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Chur%22%7D%2C%7B%22value%22%3A%228575112%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Chur%2C+Postautostation%22%7D%2C%7B%22value%22%3A%228509786%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Laax+GR%2C+posta%22%7D%5D&via=true&date=%222026-11-13%22&time=%2209%3A07%22&moment=%22DEPARTURE%22&attributes=%5B%22BIKE_TRANSPORT%22%5D"
+          }
+        ]
+      },
+      {
+        "services": [
+          "IC3",
+          "B 81"
+        ],
+        "price": {
+          "price": "Total needs a fare quote",
+          "detail": "Passenger: Price to check · Bicycle ticket: CHF 15.00 · Bicycle reservation: CHF 0.00. Complete journey total unavailable. Passenger fare needs a quote. No reviewed fare for this passenger, class and complete route."
+        },
+        "sbb": [
+          {
+            "from": "Zürich HB",
+            "to": "Laax GR, posta",
+            "departure": "2026-11-13T08:07:00.000Z",
+            "services": "IC3 → B 81",
+            "url": "https://www.sbb.ch/en?stops=%5B%7B%22value%22%3A%228503000%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Z%C3%BCrich+HB%22%7D%2C%7B%22value%22%3A%228509000%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Chur%22%7D%2C%7B%22value%22%3A%228575112%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Chur%2C+Postautostation%22%7D%2C%7B%22value%22%3A%228509786%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22Laax+GR%2C+posta%22%7D%5D&via=true&date=%222026-11-13%22&time=%2209%3A07%22&moment=%22DEPARTURE%22&attributes=%5B%22BIKE_TRANSPORT%22%5D"
+          }
+        ]
+      }
+    ],
+    "warnings": [
+      "Cycling-only comparison — Zürich HB → Laax GR, posta: The cycling service interrupted this calculation. Please try again shortly."
+    ],
+    "requests": [
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/timetable/status",
+        "error": "TimeoutError",
+        "ms": 3000
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/ojp/status",
+        "status": 200,
+        "ms": 8685
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 400,
+        "ms": 11421
+      },
+      {
+        "host": "transport.opendata.ch",
+        "path": "/v1/locations",
+        "status": 200,
+        "ms": 5088
+      },
+      {
+        "host": "transport.opendata.ch",
+        "path": "/v1/locations",
+        "status": 200,
+        "ms": 91
+      },
+      {
+        "host": "routing.openstreetmap.de",
+        "path": "/routed-bike/route/v1/driving/8.54021154,47.3781762;9.258086,46.806492",
+        "status": 200,
+        "ms": 5308
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/ojp/connections",
+        "status": 200,
+        "ms": 10712
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/station-transfers/v1",
+        "status": 200,
+        "ms": 635
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/ojp/tripinfo",
+        "status": 200,
+        "ms": 252
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/ojp/tripinfo",
+        "status": 200,
+        "ms": 1573
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 400,
+        "ms": 8006
+      },
+      {
+        "host": "routing.openstreetmap.de",
+        "path": "/routed-bike/route/v1/driving/8.54021154,47.3781762;9.258086,46.806492",
+        "status": 200,
+        "ms": 5146
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 6274
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 5291
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/terrain",
+        "status": 200,
+        "ms": 6101
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 417
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/terrain",
+        "status": 200,
+        "ms": 129
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 406
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 464
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/terrain",
+        "status": 200,
+        "ms": 220
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 459
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/terrain",
+        "status": 200,
+        "ms": 451
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 358
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/terrain",
+        "status": 200,
+        "ms": 154
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 387
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 360
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/terrain",
+        "status": 200,
+        "ms": 134
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 355
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 365
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/terrain",
+        "status": 200,
+        "ms": 239
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "status": 200,
+        "ms": 372
+      }
+    ]
+  },
+  "cyclingAfterRoadRetry": {
+    "checked": "2026-11-12T12:08:33.078Z",
+    "from": {
+      "label": "Zürich HB",
+      "stopId": "8503000",
+      "lat": 47.3781762,
+      "lon": 8.54021154
+    },
+    "to": {
+      "label": "Laax GR, posta",
+      "stopId": "8509786",
+      "lat": 46.806492,
+      "lon": 9.258086
+    },
+    "firstReadyMs": 51433,
+    "elapsedMs": 51433,
+    "route": {
+      "km": 144.597,
+      "minutes": 561,
+      "source": "BRouter",
+      "points": 4555,
+      "blocked": false,
+      "preferenceNote": "Road-profile recovery after a provider interruption; alternative comparison is incomplete.",
+      "topoCheck": {
+        "status": "partial",
+        "matchedMetres": 20081.6594960912,
+        "checkedAt": "2026-11-12T12:08:32.674Z",
+        "note": "Partial swisstopo check: query limits or a service interruption left sections unchecked."
+      }
+    },
+    "requests": [
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "profile": "trekking",
+        "status": 400,
+        "ms": 9937,
+        "detail": "operation killed by thread-priority-watchdog after 2 seconds\n"
+      },
+      {
+        "host": "routing.openstreetmap.de",
+        "path": "/routed-bike/route/v1/driving/8.54021154,47.3781762;9.258086,46.806492",
+        "profile": null,
+        "status": 200,
+        "ms": 19622,
+        "detail": null,
+        "nonCycling": [
+          "pushing bike"
+        ]
+      },
+      {
+        "host": "brouter.de",
+        "path": "/brouter",
+        "profile": "fastbike",
+        "status": 200,
+        "ms": 10091,
+        "detail": null
+      },
+      {
+        "host": "bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site",
+        "path": "/api/terrain",
+        "profile": null,
+        "status": 200,
+        "ms": 8595,
+        "detail": null
+      }
+    ],
+    "failures": [],
+    "warnings": []
+  }
+}

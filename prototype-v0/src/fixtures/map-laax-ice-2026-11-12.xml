@@ -1,0 +1,171 @@
+<OJP xmlns="http://www.vdv.de/ojp" xmlns:siri="http://www.siri.org.uk/siri">
+  <OJPResponse>
+    <ServiceDelivery>
+      <OJPTripDelivery>
+        <ResponseTimestamp>2026-11-12T12:36:31.295Z</ResponseTimestamp>
+        <TripResponseContext>
+          <Places>
+            <Place>
+              <StopPlace>
+                <StopPlaceRef>ch:1:sloid:9411</StopPlaceRef>
+                <StopPlaceName>
+                  <Text>Sargans</Text>
+                </StopPlaceName>
+              </StopPlace>
+              <GeoPosition>
+                <siri:Latitude>47.04521</siri:Latitude>
+                <siri:Longitude>9.44461</siri:Longitude>
+              </GeoPosition>
+            </Place>
+            <Place>
+              <StopPlace>
+                <StopPlaceRef>ch:1:sloid:9000</StopPlaceRef>
+                <StopPlaceName>
+                  <Text>Chur</Text>
+                </StopPlaceName>
+              </StopPlace>
+              <GeoPosition>
+                <siri:Latitude>46.85377</siri:Latitude>
+                <siri:Longitude>9.52943</siri:Longitude>
+              </GeoPosition>
+            </Place>
+          </Places>
+        </TripResponseContext>
+        <TripResult>
+          <Trip>
+            <Id>ID-547B4625-2E6A-43B8-B7E5-DD70C85EE0E9</Id>
+            <Duration>PT2H53M</Duration>
+            <StartTime>2026-11-12T13:17:00Z</StartTime>
+            <EndTime>2026-11-12T16:10:00Z</EndTime>
+            <Transfers>3</Transfers>
+            <Leg>
+              <Id>6</Id>
+              <Duration>PT18M18S</Duration>
+              <TimedLeg>
+                <LegBoard>
+                  <siri:StopPointRef>ch:1:sloid:9411</siri:StopPointRef>
+                  <StopPointName>
+                    <Text xml:lang="de">Sargans</Text>
+                  </StopPointName>
+                  <NameSuffix>
+                    <Text xml:lang="de">NO_DATA</Text>
+                  </NameSuffix>
+                  <PlannedQuay>
+                    <Text xml:lang="de">3</Text>
+                  </PlannedQuay>
+                  <EstimatedQuay>
+                    <Text xml:lang="de">3</Text>
+                  </EstimatedQuay>
+                  <ServiceDeparture>
+                    <TimetabledTime>2026-11-12T15:03:00Z</TimetabledTime>
+                    <EstimatedTime>2026-11-12T15:03:48Z</EstimatedTime>
+                  </ServiceDeparture>
+                  <Order>1</Order>
+                  <Attribute>
+                    <UserText>
+                      <Text xml:lang="de">Aussteigeseite: Links</Text>
+                    </UserText>
+                    <Code>ojp9100NYR_InfoCall65532_112401_1</Code>
+                    <Importance>50</Importance>
+                  </Attribute>
+                </LegBoard>
+                <LegIntermediate>
+                  <siri:StopPointRef>ch:1:sloid:9002</siri:StopPointRef>
+                  <StopPointName>
+                    <Text xml:lang="de">Landquart</Text>
+                  </StopPointName>
+                  <NameSuffix>
+                    <Text xml:lang="de">NO_DATA</Text>
+                  </NameSuffix>
+                  <PlannedQuay>
+                    <Text xml:lang="de">2</Text>
+                  </PlannedQuay>
+                  <EstimatedQuay>
+                    <Text xml:lang="de">2</Text>
+                  </EstimatedQuay>
+                  <ServiceArrival>
+                    <TimetabledTime>2026-11-12T15:11:00Z</TimetabledTime>
+                    <EstimatedTime>2026-11-12T15:11:00Z</EstimatedTime>
+                  </ServiceArrival>
+                  <ServiceDeparture>
+                    <TimetabledTime>2026-11-12T15:12:00Z</TimetabledTime>
+                    <EstimatedTime>2026-11-12T15:13:54Z</EstimatedTime>
+                  </ServiceDeparture>
+                  <Order>2</Order>
+                  <Attribute>
+                    <UserText>
+                      <Text xml:lang="de">Aussteigeseite: Rechts</Text>
+                    </UserText>
+                    <Code>ojp9100NYR_InfoCall65532_112214_1</Code>
+                    <Importance>50</Importance>
+                  </Attribute>
+                </LegIntermediate>
+                <LegAlight>
+                  <siri:StopPointRef>ch:1:sloid:9000</siri:StopPointRef>
+                  <StopPointName>
+                    <Text xml:lang="de">Chur</Text>
+                  </StopPointName>
+                  <NameSuffix>
+                    <Text xml:lang="de">NO_DATA</Text>
+                  </NameSuffix>
+                  <PlannedQuay>
+                    <Text xml:lang="de">9</Text>
+                  </PlannedQuay>
+                  <EstimatedQuay>
+                    <Text xml:lang="de">9</Text>
+                  </EstimatedQuay>
+                  <ServiceArrival>
+                    <TimetabledTime>2026-11-12T15:22:00Z</TimetabledTime>
+                    <EstimatedTime>2026-11-12T15:22:06Z</EstimatedTime>
+                  </ServiceArrival>
+                  <Order>3</Order>
+                  <Attribute>
+                    <UserText>
+                      <Text xml:lang="de">Aussteigeseite: Rechts</Text>
+                    </UserText>
+                    <Code>ojp9100NYR_InfoCall65532_112213_1</Code>
+                    <Importance>50</Importance>
+                  </Attribute>
+                </LegAlight>
+                <Service>
+                  <OperatingDayRef>2026-11-12</OperatingDayRef>
+                  <JourneyRef>ch:1:sjyid:100001:70279-934</JourneyRef>
+                  <PublicCode>ICE</PublicCode>
+                  <siri:LineRef>ojp:9100N:Y</siri:LineRef>
+                  <siri:DirectionRef>R</siri:DirectionRef>
+                  <Mode>
+                    <PtMode>rail</PtMode>
+                    <siri:RailSubmode>international</siri:RailSubmode>
+                    <Name>
+                      <Text xml:lang="de">ICE</Text>
+                    </Name>
+                    <ShortName>
+                      <Text xml:lang="de">ICE</Text>
+                    </ShortName>
+                  </Mode>
+                  <PublishedServiceName>
+                    <Text xml:lang="de">ICE</Text>
+                  </PublishedServiceName>
+                  <TrainNumber>70279</TrainNumber>
+                  <OriginText>
+                    <Text xml:lang="de">n/a</Text>
+                  </OriginText>
+                  <siri:OperatorRef>ojp:11</siri:OperatorRef>
+                  <DestinationStopPointRef></DestinationStopPointRef>
+                  <DestinationText>
+                    <Text xml:lang="de">Chur</Text>
+                  </DestinationText>
+                  <Unplanned>true</Unplanned>
+                </Service>
+              </TimedLeg>
+              <EmissionCO2>
+                <KilogramPerPersonKm>0.007</KilogramPerPersonKm>
+              </EmissionCO2>
+            </Leg>
+            <Unplanned>true</Unplanned>
+          </Trip>
+        </TripResult>
+      </OJPTripDelivery>
+    </ServiceDelivery>
+  </OJPResponse>
+</OJP>

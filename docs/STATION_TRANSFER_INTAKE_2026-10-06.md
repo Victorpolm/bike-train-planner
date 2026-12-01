@@ -4,6 +4,8 @@
 
 The owner supplied `Transfer in station.zip` both in the conversation and on the existing `Time-transfer` branch. The attachment and repository object are identical: Git blob SHA-1 `61372cb23aa04f7ca33ffdf8ce1bb2ee7a9c5f15`; ZIP SHA-256 `170cbc1648b12b8f6adf51200c7cef80b56726a522671327f48ee8c584c1bc22`.
 
+**Repository cleanup, 1 December 2026:** The raw ZIP is retained in Git history; [exact recovery and checksums](REPOSITORY_HISTORY.md#original-station-transfer-zip) replace its former root location. Compiled runtime indexes are unchanged. The dated audit below records the original intake.
+
 ## Data received and checked
 
 The 9,064,865-byte ZIP contains `stops.txt`, `transfers.txt` and `feed_info.txt`. It is SBB feed version `20260930`, with declared validity 14 December 2025–12 December 2026.

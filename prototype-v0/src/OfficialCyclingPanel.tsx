@@ -113,6 +113,7 @@ export default function OfficialCyclingPanel({
         false,
         false,
         context.options.followSignedRoutes,
+        context.options.rainMode,
       );
       const result = await checkOfficialOption(context, stage, section, client, signal, (bounds) =>
         requestOfficialData("closures", bounds, signal),

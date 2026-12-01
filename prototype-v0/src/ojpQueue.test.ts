@@ -88,10 +88,12 @@ it("cancels a queued search without sending it upstream", async () => {
   assert.equal((await active).status, 200); assert.equal(p.stats().calls, 2);
 });
 
-it("returns explicit deadline errors for both running and queued searches, then recovers", async () => {
+it("returns explicit deadline errors for both running and queued searches, then recovers", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
   const p = heldProvider(), handler = createOjpHandler(p.fetcher, 0, 500);
   const active = handler(request(), env); await p.entered;
   const queued = handler(request(1), env);
+  await nextTurn(); t.mock.timers.tick(500);
   assert.equal((await active).status, 504); assert.equal((await queued).status, 504);
   p.release(); assert.equal((await handler(request(2), env)).status, 200);
 });

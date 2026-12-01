@@ -49,8 +49,10 @@ function observationAlert(history: Pick<CanaryResult, "day" | "status">[],now:Da
  // Only completed weekdays count; today's run may not yet have happened.
  for(let i=0;expected.length<5&&i<9;i++){cursor.setUTCDate(cursor.getUTCDate()-1);if(![0,6].includes(cursor.getUTCDay()))expected.push(cursor.toISOString().slice(0,10));}
  const noEstimates=expected.every(day=>weekdays.some(r=>r.day===day&&r.status==="no-estimates")) || weekdays.length>=5 && weekdays.slice(0,5).every(r=>r.status==="no-estimates") && weekdays.slice(0,5).map(r=>r.day).join() === [dayOf(now),...expected.slice(0,4)].join();
- const newest=weekdays[0];
- return {state:noEstimates?"attention":!newest||Date.parse(dayOf(now))-Date.parse(newest.day)>4*DAY?"stale":newest.status==="error"?"error":"observing",reason:noEstimates?"Five consecutive weekday samples contained no fresh parsed estimates. Investigate the sampled corridors and provider; this does not prove an outage.":!newest?"No weekday canary has run yet.":newest.status==="error"?"The most recent weekday request or parser check failed. Inspect the recorded sample.":"Rotating corridor samples are diagnostic, not a guarantee of live coverage on your journey."};
+ // A deliberate weekend check establishes freshness too. Keep the separate
+ // five-weekday trend test unchanged, rather than ignoring a successful manual run.
+ const newest=[...history].sort((a,b)=>b.day.localeCompare(a.day))[0];
+ return {state:noEstimates?"attention":!newest||Date.parse(dayOf(now))-Date.parse(newest.day)>4*DAY?"stale":newest.status==="error"?"error":"observing",reason:noEstimates?"Five consecutive weekday samples contained no fresh parsed estimates. Investigate the sampled corridors and provider; this does not prove an outage.":!newest?"No canary has run yet.":newest.status==="error"?"The most recent request or parser check failed. Inspect the recorded sample.":"Rotating corridor samples are diagnostic, not a guarantee of live coverage on your journey."};
 }
 export function canaryAlert(history:CanaryResult[],now=new Date()) {
  const tripRequest=observationAlert(history,now);
@@ -59,7 +61,7 @@ export function canaryAlert(history:CanaryResult[],now=new Date()) {
  const attention=[tripRequest,tripInfo].find(r=>r.state==="error")??[tripRequest,tripInfo].find(r=>r.state==="attention");
  return {state:attention?.state??(tripRequest.state==="stale"?"stale":tripInfo.state==="stale"?"partial":"observing"),
   reason:attention?(tripInfo===attention?"TripInfo: ":"TripRequest: ")+attention.reason
-   :tripInfo.state==="stale"?"Selected-journey TripInfo refresh has no recent weekday observation. Search results alone do not verify this path.":tripRequest.reason,
+   :tripInfo.state==="stale"?"Selected-journey TripInfo refresh has no recent observation. Search results alone do not verify this path.":tripRequest.reason,
   tripRequest,tripInfo};
 }
 /** Private, owner-scoped Site. Never enable this writer on a public/shared deployment without adding server-side writer authorization. */

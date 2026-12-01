@@ -4,6 +4,8 @@ import { LocationWatch, ScreenAwake, usableFix, type LocationState } from "./loc
 import { confirmedOnwardRequest, navigationTrip, advanceProgress, remainingPath, navigationConnection, navigationReplan, navigationRide, remainingMinutes } from "./navigation.ts";
 import { zeroCycling } from "./cycling.ts";
 import { DEFAULT_OPTIONS } from "./model.ts";
+import { automaticCyclingTrip } from "./uiTripOptions.ts";
+import { zeroWalking, walkingLeg } from "./walking.ts";
 import type { Journey, Point, TransitLeg } from "./routing.ts";
 
 const now = Date.parse("2026-10-10T10:00:00Z"), at = (m: number) => new Date(now + m * 60_000);
@@ -146,20 +148,64 @@ it("does not discard a requested visit merely because GPS is near it", () => {
   assert.deepEqual(navigationReplan(trip, 0, false, progress, fix(b), now).waypoints, [b]);
   assert.deepEqual(navigationReplan(trip, 1, false, null, fix(b), now).waypoints, []);
 });
-it("blocks invalid navigation states without inferring bicycle custody from carriage preferences", () => {
+it("blocks invalid replanning and retains bicycle status when carriage or riding preferences change", () => {
   const trip = mixed();
   assert.throws(() => navigationReplan(trip, 1, true, null, fix(b), now), /alighted/);
   assert.throws(() => navigationReplan(trip, 0, false, null, fix(a, -21000), now), /fresh/);
   trip.options.arriveBy = at(-1).toISOString();
   assert.throws(() => navigationReplan(trip, 0, false, null, fix(a), now), /deadline/);
-  delete trip.options.arriveBy; trip.options.takeBikeOnTransit = false; trip.options.cyclingPosition = "start-only";
-  const passenger = navigationReplan(trip, 1, false, null, fix(b), now);
-  assert.equal(passenger.options.walkingOnly, undefined); assert.equal(passenger.options.bicycleAtOrigin, true); assert.equal(passenger.options.maxBikeMinutes, 80);
-  assert.equal(passenger.options.takeBikeOnTransit, false);
+  delete trip.options.arriveBy; trip.options.bicycleAtOrigin = true; trip.options.takeBikeOnTransit = false; trip.options.cyclingPosition = "start-only";
+  const retained = navigationReplan(trip, 1, false, null, fix(b), now);
+  assert.equal(retained.options.bicycleAtOrigin, true); assert.equal(retained.options.maxBikeMinutes, 80);
+  assert.equal(!!retained.options.walkingOnly, false); assert.equal(retained.options.takeBikeOnTransit, false);
   trip.options.cyclingPosition = "end-only";
   assert.equal(navigationReplan(trip, 1, false, null, fix(b), now).options.bicycleAtOrigin, true);
   trip.options.takeBikeOnTransit = true; trip.options.maxBoardings = 1;
   assert.equal(navigationReplan(trip, 2, false, null, fix(c), now).options.maxBoardings, 0);
+});
+
+function placedJourney(cyclingPosition: "start-only" | "end-only") {
+  const trip = mixed(), legs = [...trip.journey!.transitLegs];
+  const index = cyclingPosition === "start-only" ? 2 : 0, original = legs[index];
+  const walking = { ...zeroWalking(original.fromPoint!, original.toPoint!), minutes: 10,
+    distanceKm: 2, points: original.cyclingRoute!.points };
+  legs[index] = { ...walkingLeg(walking, +original.departure!), bicycleWithTraveller: true };
+  return navigationTrip({ ...trip, journey: { ...trip.journey!, transitLegs: legs },
+    options: { ...trip.options, cyclingPosition, bicycleAtOrigin: true, maxBikeMinutes: 30, minBikeMinutes: 8 } });
+}
+
+it("current UI navigation can use transport after end-only riding without restoring consumed riding or boardings", () => {
+  const trip = placedJourney("end-only"), point = { ...c, lon: 8.05 };
+  const progress = advanceProgress(trip.stages[2], fix(point), null, now)!;
+  const used = trip.stages[2].minutes * progress.highWaterM / trip.stages[2].lengthM;
+  const before = JSON.stringify(trip);
+  assert.equal(navigationReplan(trip, 2, false, progress, fix(point), now).options.maxBoardings, 0,
+    "The exact legacy API retains its end-only restriction");
+  const request = navigationReplan(automaticCyclingTrip(trip), 2, false, progress, fix(point), now);
+  assert.equal(request.options.maxBoardings, 3);
+  assert.equal(request.options.maxBikeMinutes, Math.floor(30 - used));
+  assert.equal(request.options.minBikeMinutes, Math.max(0, Math.ceil(8 - used - 1e-9)));
+  assert.equal(request.options.bicycleAtOrigin, true); assert.equal(request.options.cyclingFinished, false);
+  assert.equal(request.bikeOnly, false); assert.equal(JSON.stringify(trip), before);
+  trip.options.maxBoardings = 1;
+  assert.equal(navigationReplan(automaticCyclingTrip(trip), 2, false, progress, fix(point), now).options.maxBoardings, 0,
+    "The removed placement rule must not refund the one genuinely consumed boarding");
+});
+
+it("current UI navigation and onward recovery clear only the completed start-only phase", () => {
+  const trip = placedJourney("start-only"), before = JSON.stringify(trip);
+  assert.equal(navigationReplan(trip, 2, false, null, fix(c), now).options.cyclingFinished, true);
+  const request = navigationReplan(automaticCyclingTrip(trip), 2, false, null, fix(c), now);
+  assert.equal(request.options.cyclingFinished, false); assert.equal(request.options.maxBikeMinutes, 20);
+  assert.equal(request.options.minBikeMinutes, 0); assert.equal(request.options.maxBoardings, 3);
+  assert.equal(request.options.bicycleAtOrigin, true); assert.equal(JSON.stringify(trip), before);
+  const end = { ...c, lon: 8.08, label: "E" };
+  const onward = navigationTrip({ ...trip, destination: end, journey: { ...trip.journey!, arrival: at(80), totalMinutes: 80,
+    transitLegs: [...trip.journey!.transitLegs, ride(trip.destination, end, 60, 80)] } });
+  assert.equal(confirmedOnwardRequest(onward, 3, true, +at(50)).options.cyclingFinished, true);
+  const recovery = confirmedOnwardRequest(automaticCyclingTrip(onward), 3, true, +at(50));
+  assert.equal(recovery.options.cyclingFinished, false); assert.equal(recovery.options.maxBikeMinutes, 20);
+  assert.equal(recovery.options.maxBoardings, 3); assert.equal(recovery.options.bicycleAtOrigin, true);
 });
 
 function locationHarness() {
@@ -225,8 +271,9 @@ it("recovers from an explicitly confirmed boarding stop with consumed budgets an
  assert.equal(next.recovery.completed.length,1);assert.equal(next.recovery.originalPriceReusable,false);assert.equal(JSON.stringify(trip),before);
  assert.equal(next.options.horizonMinutes,trip.options.horizonMinutes);
  assert.throws(()=>confirmedOnwardRequest(trip,1,true,now+86400000),/another day/);
- trip.options.takeBikeOnTransit=false;trip.options.cyclingPosition="start-only";
+ trip.options.bicycleAtOrigin=true;trip.options.takeBikeOnTransit=false;trip.options.cyclingPosition="start-only";
  assert.equal(confirmedOnwardRequest(trip,1,true,now).options.bicycleAtOrigin,true);
+ assert.equal(!!confirmedOnwardRequest(trip,1,true,now).options.walkingOnly,false);
  trip.options.cyclingPosition="end-only";assert.equal(confirmedOnwardRequest(trip,1,true,now).options.bicycleAtOrigin,true);
 });
 it("bounds recovery by imminent boarding rather than excluding onward journeys longer than two hours",()=>{

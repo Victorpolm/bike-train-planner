@@ -143,14 +143,14 @@ it("merges identical journeys while preserving different categories in the three
   const identical = recommend([j], [j], [j], options);
   assert.equal(identical.identical, true); assert.equal(identical.proposals.length, 1);
   assert.equal(identical.proposals[0].wins.length, 3);
-  const faster: Journey = { ...j, id: "faster-with-more-active-time", totalMinutes: 30,
+  const faster: Journey = { ...j, id: "faster-with-more-active-time", totalMinutes: 32,
     originStation: { ...j.originStation, bikeMinutes: 5 } };
   const different = recommend([j], [j, faster], [j, faster], options);
   const shared = different.proposals.find(p => p.journey.id === j.id)!;
   assert.equal(different.proposals.length, 2); assert.equal(different.identical, false);
   assert.ok(shared.wins[0].categories.includes("Fastest"));
-  assert.deepEqual(shared.wins[1].categories, ["Least cycling"]);
-  assert.equal(shared.wins[1].extraMinutes, 10);
+  assert.deepEqual(shared.wins[1].categories, ["Less effort"]);
+  assert.equal(shared.wins[1].extraMinutes, 8);
 });
 
 it("compares the reported Zürich night totals against cycling without suppressing either scope", () => {

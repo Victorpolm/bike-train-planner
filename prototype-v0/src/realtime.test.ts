@@ -8,6 +8,8 @@ import { realtimeJourney } from "./realtimeJourney.ts";
 import { applyRealtimeService } from "./realtimeService.ts";
 import { addOjpConnections } from "./ojpClient.ts";
 import { carriageForLeg } from "./bicycleCarriage.ts";
+import { journeyDataReport } from "./journeyDataQuality.ts";
+import { DEFAULT_FARE_PROFILE } from "./fares.ts";
 import { DEFAULT_OPTIONS, emptyNetwork, solve } from "./model.ts";
 import { solveWaypoints } from "./waypoints.ts";
 import { boardingCheck } from "./transferTimes.ts";
@@ -42,7 +44,8 @@ it("parses the retained real explanatory OJP response at its recorded check time
  assert.equal(createHash("sha256").update(raw).digest("hex"),"380fc6480b9321402f11513155dc5c0a249222b2341b002fa7c9190f4c1971a7");
  assert.equal((raw.match(/<(?:[\w-]+:)?EstimatedTime>/g)??[]).length,34);
  const legs=parseOjpConnections(raw,false).filter(l=>l.mode==="transit");
- assert.equal(legs.filter(l=>l.realtime?.estimatedDeparture||l.realtime?.estimatedArrival).length,7);
+ assert.equal(legs.filter(l=>!l.intermediateExit&&(l.realtime?.estimatedDeparture||l.realtime?.estimatedArrival)).length,7);
+ assert.equal(legs.filter(l=>l.intermediateExit&&(l.realtime?.estimatedDeparture||l.realtime?.estimatedArrival)).length,10);
  assert.ok(legs.every(l=>l.realtime&&!realtimeStale(l.realtime,Date.parse("2026-10-11T19:28:17Z"))));
  assert.ok(legs.some(l=>l.realtime?.estimatedDeparture!==l.departure||l.realtime?.estimatedArrival!==l.arrival));
 });
@@ -97,10 +100,28 @@ it("refreshes bicycle restrictions and reservation requirements on the selected 
  const updates=new Map([[realtimeKey(leg),{bicycleEvidence:changed.bicycleEvidence,bicycleAttributes:changed.bicycleAttributes}]]);
  const checked=realtimeJourney(raw,new Map(),3,undefined,updates,+time(0));
  assert.equal(checked.feasibility,"broken");assert.match(checked.issues.join(" "),/bicycle carriage is prohibited/);
- assert.equal(realtimeJourney(raw,new Map(),3,undefined,updates,+time(0),undefined,false).feasibility,"broken", "a fallback preference cannot erase recorded carriage");
- const passenger={...raw,transitLegs:raw.transitLegs.map(l=>({...l,bicycleOnBoard:false}))};
- assert.notEqual(realtimeJourney(passenger,new Map(),3,undefined,updates,+time(0)).feasibility,"broken");
+ assert.equal(realtimeJourney(raw,new Map(),3,undefined,updates,+time(0),undefined,false).feasibility,"broken",
+  "Recorded bicycle carriage remains authoritative if the global preference changes");
+ const legacy={...raw,transitLegs:raw.transitLegs.map(l=>({...l,bicycleOnBoard:undefined}))};
+ assert.notEqual(realtimeJourney(legacy,new Map(),3,undefined,updates,+time(0),undefined,false).feasibility,"broken");
  assert.equal(leg.bicycleEvidence,originalEvidence);assert.equal(changed.departure,leg.departure);assert.equal(changed.ojp,leg.ojp);
+});
+it("keeps a passenger-only prefix feasible and excludes its bicycle ban from reservation reporting", () => {
+  const f = fixture(), raw = solve(f.network, f.origin, f.destination, time(0), f.options, "baseline").journeys[0];
+  const leg = raw.transitLegs[0];
+  const details = parseOjpDetails(xml("", ref.departure, ref.arrival), ref);
+  const banned = applyRealtimeService(leg, { ...details, rule: { ...details.rule, permission: "prohibited",
+    bikeReservation: "required", notes: ["Bicycles prohibited"] } });
+  const passenger = { ...raw, transitLegs: [{ ...banned, bicycleOnBoard: false }, ...raw.transitLegs.slice(1)] };
+  const checked = realtimeJourney(passenger, new Map(), 3, undefined, undefined, +time(0));
+  assert.notEqual(checked.feasibility, "broken");
+  const report = journeyDataReport(passenger, DEFAULT_FARE_PROFILE);
+  assert.equal(report.services[0].permission, "bicycle-off-transit");
+  assert.equal(report.services[0].reservation, "not-applicable");
+  assert.equal(report.services[0].bicycleOnBoard, false);
+  assert.equal(report.services[1].bicycleOnBoard, true);
+  const carrying = { ...passenger, transitLegs: [{ ...banned, bicycleOnBoard: true }, ...raw.transitLegs.slice(1)] };
+  assert.equal(realtimeJourney(carrying, new Map(), 3, undefined, undefined, +time(0)).feasibility, "broken");
 });
 it("uses late and early estimates in both solvers and excludes cancelled services in every scope", () => {
   const f = fixture(), first = f.network.edges.get("first")!.leg;

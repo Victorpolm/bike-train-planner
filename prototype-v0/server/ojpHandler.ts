@@ -1,10 +1,16 @@
+import { ServerTiming } from "./serverTiming.ts";
 import { createFormationService, formationKey, type FormationEnvironment } from "./formationService.ts";
 import { claimApiCall, coolDownApi, QuotaError, quotaResponse, type QuotaEnvironment, type QuotaGate } from "./apiQuota.ts";
 import { mergeOjpConnections, ojpTripInfoRequest, ojpTripRequest, parseOjpDetails,
-  type OjpQuery, type OjpReference } from "../src/ojp.ts";
+  type OjpConnections, type OjpQuery, type OjpReference } from "../src/ojp.ts";
 import { providerFailure } from "./providerFailure.ts";
 import { retainedConnections } from "./retainedFare.ts";
 import { waitFor } from "../src/http.ts";
+import { enrichHrdfReservation } from "./hrdfReservations.ts";
+import { resolveOjpQuery, resolveStopIdentities } from "./stopIdentity.ts";
+import { enrichConnectionTransfers } from "./ojpTransfers.ts";
+import { bundledTransferData } from "./transferFeeds.ts";
+import type { TransferFeedProvider } from "./stationTransferHandler.ts";
 
 export type OjpEnvironment = QuotaEnvironment & FormationEnvironment & { OJP_API_KEY?: string };
 const ENDPOINT = "https://api.opentransportdata.swiss/ojp20";
@@ -50,7 +56,7 @@ function withAbort<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
     void promise.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort));
   });
 }
-type OjpWork = { promise: Promise<unknown>; controller: AbortController; subscribers: number; settled: boolean };
+type OjpWork = { promise: Promise<unknown>; controller: AbortController; subscribers: number; settled: boolean; timing: ServerTiming };
 async function subscribe(work: OjpWork, signal: AbortSignal) {
   work.subscribers++;
   try { return await withAbort(work.promise, signal); }
@@ -66,19 +72,23 @@ export function createOjpHandler(fetcher: typeof fetch = fetch, paceMilliseconds
   const cache = new Map<string, { expires: number; data: unknown }>();
   const pending = new Map<string, OjpWork>();
   let queue: Promise<unknown> = Promise.resolve(), lastCall = 0, blockedUntil = 0, activeKey = "";
-  const requestOjp = (payload: string, key: string, signal: AbortSignal, env: OjpEnvironment) => {
+  const requestOjp = (payload: string, key: string, signal: AbortSignal, env: OjpEnvironment, timing: ServerTiming) => {
+    const queuedAt = performance.now();
     const task = queue.then(async () => {
+      timing.add("queue", performance.now() - queuedAt);
       signal.throwIfAborted();
       if (Date.now() < blockedUntil) throw new Error("OJP temporarily unavailable");
       const pause = Math.max(0, paceMilliseconds - (Date.now() - lastCall));
-      await waitFor(pause, signal);
+      await timing.measure("pacing", () => waitFor(pause, signal));
       signal.throwIfAborted();
-      await quota(env, key, signal);
+      await timing.measure("quota", () => quota(env, key, signal, timing));
       signal.throwIfAborted();
       lastCall = Date.now();
       const controller = new AbortController(), timer = setTimeout(() => controller.abort(new DOMException("OJP provider timed out", "TimeoutError")), 15_000);
       const upstreamSignal = AbortSignal.any([signal, controller.signal]);
       let phase = "request";
+      const upstreamStarted = performance.now();
+      timing.count("ojp_calls");
       try {
         // The hosted runtime rejects redirect:"error". Manual returns 3xx for
         // rejection below, without forwarding the authorization header.
@@ -99,13 +109,13 @@ export function createOjpHandler(fetcher: typeof fetch = fetch, paceMilliseconds
         // Do not log exception messages, request bodies, headers or credentials.
         console.warn("OJP upstream request failed", phase, providerFailure(error));
         throw error;
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); timing.add("upstream", performance.now() - upstreamStarted); }
     });
     queue = task.catch(() => {});
     // Queued/expired callers finish promptly and never send their stale work.
     return withAbort(task, signal);
   };
-  return async (request: Request, env: OjpEnvironment): Promise<Response> => {
+  const handle = async (request: Request, env: OjpEnvironment, timing: ServerTiming, transfers: TransferFeedProvider): Promise<Response> => {
     const path = new URL(request.url).pathname, key = env.OJP_API_KEY?.trim().replace(/^Bearer\s+/i, "").trim();
     if (path === "/api/ojp/status" && request.method === "GET") return json({ available: !!key, formationAvailable: !!formationKey(env) });
     if (!["/api/ojp/connections", "/api/ojp/tripinfo"].includes(path)) return json({ error: "Not found" }, 404);
@@ -125,15 +135,40 @@ export function createOjpHandler(fetcher: typeof fetch = fetch, paceMilliseconds
     if (activeKey !== configurationKey) return json({ error: "Journey service configuration changed. Please try again." }, 503);
     const isConnections = path.endsWith("connections");
     if (!(isConnections ? validQuery(body) : validRef(body))) return json({ error: "Invalid journey references" }, 400);
+    if (isConnections) body = await resolveOjpQuery(body);
+    if (activeKey !== configurationKey) return json({ error: "Journey service configuration changed. Please try again." }, 503);
     if (request.signal.aborted) return json({ error: "Journey check cancelled." }, 499);
     const cacheKey = path + JSON.stringify(isConnections
-      ? [body.from.lat, body.from.lon, body.to.lat, body.to.lon, body.departure, !!body.arriveBy]
+      ? [body.from.id, body.from.reference, body.from.lat, body.from.lon, body.to.id, body.to.reference, body.to.lat, body.to.lon, body.departure, !!body.arriveBy]
       : [body.journeyRef, body.operatingDay, body.fromRef, body.toRef, body.departure, body.arrival]);
+    const reply = async (data: unknown): Promise<Response> => {
+      let value = data;
+      if (isConnections) {
+        // Resolve from the current dated loader on every response, including
+        // timetable-cache hits. Never pin a transfer edition in the OJP cache.
+        // Slow successor-feed loading must not consume the client's 35s deadline.
+        const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 500);
+        try {
+          value = await timing.measure("transfers", () => withAbort(enrichConnectionTransfers(data as OjpConnections, transfers),
+            AbortSignal.any([request.signal, controller.signal])));
+          timing.count("transfer_endpoints", (value as OjpConnections).stationTransfers?.length ?? 0);
+        } catch { /* Missing enrichment keeps the existing client hydration path. */ }
+        finally { clearTimeout(timer); }
+      }
+      if (request.signal.aborted) return json({ error: "Journey check cancelled." }, 499);
+      if (activeKey !== configurationKey) return json({ error: "Journey service configuration changed. Please try again." }, 503);
+      return json(value);
+    };
     const cached = cache.get(cacheKey);
-    if (cached && cached.expires > Date.now()) return json(cached.data);
+    if (cached && cached.expires > Date.now()) { timing.count("cache_hits"); return reply(cached.data); }
     try {
       const existing = pending.get(cacheKey);
-      if (existing) return json(await subscribe(existing, request.signal));
+      if (existing) {
+        timing.count("coalesced");
+        const value = await subscribe(existing, request.signal);
+        timing.include(existing.timing);
+        return reply(value);
+      }
       // Bound distinct outstanding checks per isolate. Identical subscribers
       // share a slot; cache hits remain available while the queue is full.
       if (pending.size >= 4 || Date.now() < blockedUntil) {
@@ -145,27 +180,39 @@ export function createOjpHandler(fetcher: typeof fetch = fetch, paceMilliseconds
       // Finish before the 35s client deadlines, including bounded formation checks.
       const timer = setTimeout(() => controller.abort(new DOMException("Journey check timed out", "TimeoutError")),
         Math.min(timeoutMs, isConnections ? 30_000 : 28_000));
-      const work: OjpWork = { promise: Promise.resolve(), controller, subscribers: 0, settled: false };
+      const work: OjpWork = { promise: Promise.resolve(), controller, subscribers: 0, settled: false, timing };
       const task = (async () => {
       const checked = new Date().toISOString();
       let data: unknown;
       if (isConnections) {
-        const unfiltered = await retainedConnections(await requestOjp(ojpTripRequest(body, false, checked), key, signal, env), false, key);
+        const unfilteredXml = await requestOjp(ojpTripRequest(body, false, checked), key, signal, env, timing);
+        const unfiltered = await timing.measure("parse", () => retainedConnections(unfilteredXml, false, key));
         let filtered: Awaited<ReturnType<typeof retainedConnections>> = { legs: [], sources: [] }, warnings: string[] = [];
-        try { filtered = await retainedConnections(await requestOjp(ojpTripRequest(body, true, checked), key, signal, env), true, key); }
+        try {
+          const filteredXml = await requestOjp(ojpTripRequest(body, true, checked), key, signal, env, timing);
+          filtered = await timing.measure("parse", () => retainedConnections(filteredXml, true, key));
+        }
         catch { signal.throwIfAborted(); warnings = ["The bicycle-filtered search could not finish. Unverified services remain unknown."]; }
         const legs = mergeOjpConnections(unfiltered.legs, filtered.legs);
-        // Enrich a bounded selection before permission filtering. Remaining services
-        // are checked on selection and refresh, using the same exact references.
-        if (formationKey(env)) for (const leg of legs.filter(l => l.formationReference).slice(0, 3)) {
-          if (Date.now() - Date.parse(checked) > 20_000) break;
-          leg.formation = await checkFormation(leg.formationReference, env, signal);
-        }
+        await timing.measure("parse", async () => {
+          for (const leg of legs) if (leg.reference) {
+            leg.stopIdentities = await resolveStopIdentities(leg.reference.fromRef, leg.reference.toRef);
+            if (leg.rule) leg.rule = await enrichHrdfReservation(leg.rule, leg.reference);
+          }
+        });
+        // Publish timetable evidence first. At most four competitive exact-service
+        // checks are requested progressively by the client, instead of checking
+        // three formations blindly for every station pair before returning it.
         data = { legs, checked, warnings,
           fareSources: [...new Map([...unfiltered.sources, ...filtered.sources].map(s => [s.id, s])).values()] };
       } else {
-        const details = parseOjpDetails(await requestOjp(ojpTripInfoRequest(body, checked), key, signal, env), body);
-        details.formation = await checkFormation(details.formationReference, env, signal);
+        const rawDetails = await requestOjp(ojpTripInfoRequest(body, checked), key, signal, env, timing);
+        const details = timing.sync("parse", () => parseOjpDetails(rawDetails, body));
+        await timing.measure("parse", async () => {
+          details.stopIdentities = await resolveStopIdentities(body.fromRef, body.toRef);
+          details.rule = await enrichHrdfReservation(details.rule, body);
+        });
+        details.formation = await checkFormation(details.formationReference, env, signal, timing);
         data = details;
       }
       signal.throwIfAborted();
@@ -179,7 +226,7 @@ export function createOjpHandler(fetcher: typeof fetch = fetch, paceMilliseconds
         if (pending.get(cacheKey) === work) pending.delete(cacheKey);
       });
       pending.set(cacheKey, work);
-      return json(await subscribe(work, request.signal));
+      return reply(await subscribe(work, request.signal));
     } catch (error) {
       if (error instanceof QuotaError) return quotaResponse(error);
       if (request.signal.aborted || error instanceof Error && error.name === "AbortError") return json({ error: "Journey check cancelled. Please retry if needed." }, 499);
@@ -187,6 +234,10 @@ export function createOjpHandler(fetcher: typeof fetch = fetch, paceMilliseconds
       console.warn("OJP journey or service check failed");
       return json({ error: "The bicycle information service could not complete this check. Permission remains unverified." }, 502);
     }
+  };
+  return async (request: Request, env: OjpEnvironment, transfers: TransferFeedProvider = bundledTransferData): Promise<Response> => {
+    const timing = new ServerTiming();
+    return timing.response(await handle(request, env, timing, transfers));
   };
 }
 

@@ -23,21 +23,22 @@ function evidenced(attributes: ReturnType<typeof attr>[], changes: Partial<Trans
     departure: leg.departure!.toISOString(), service: leg.service, operator: leg.operator,
     source: { title: "Dated service", url: "https://example.test", checked }, conditions: [] }, interpretBicycleAttributes(attributes), checked) };
 }
-it("recognises plain bicycle provision without inventing a reservation exemption or ignoring a ban", () => {
+it("uses a general Swiss reservation fallback for plain bicycle provision while retaining bans", () => {
   const unknownOperator = { operator: "Unmapped" };
   const plain = evidenced([attr("A__VH")], unknownOperator);
   assert.equal(carriageForLeg(plain).permission, "confirmed");
-  assert.equal(bicycleStatus(plain).title, "Bikes allowed · Reservation requirement not verified");
+  assert.equal(bicycleStatus(plain).title, "Bikes allowed · No reservation required · Carriage subject to available space");
+  assert.equal(bicycleStatus(plain).reservationBasis?.label,"General rule");
   assert.equal(bicycleStatus(evidenced([attr("A__VH"), attr("A__VN")])).icon, "prohibited");
   assert.equal(bicycleStatus(evidenced([attr("A__VH"), attr("A__VI")])).permission, "Bikes restricted to international travel");
   assert.equal(searchBicycleAttributes({ "1_4.3_VH": "" })[0].code, "A__VH");
 });
 it("uses SBB's dated calendar when the symbol is absent, and an exact bicycle R when supplied", () => {
-  assert.equal(bicycleStatus(train()).title, "Bikes allowed · No reservation required");
+  assert.equal(bicycleStatus(train()).title, "Bikes allowed · No reservation required · Carriage subject to available space");
   const friday = train({ departure: new Date("2026-10-30T10:00:00Z"), arrival: new Date("2026-10-30T11:00:00Z") });
   assert.equal(bicycleStatus(friday).icon, "reservation");
-  assert.equal(bicycleStatus(evidenced([attr("A__VR")])).title, "Bikes allowed · Reservation required");
-  assert.equal(bicycleStatus(evidenced([attr("A___R", "Seat reservation required")])).title, "Bikes allowed · No reservation required");
+  assert.equal(bicycleStatus(evidenced([attr("A__VR")])).title, "Bikes allowed · Reservation required · Carriage subject to available space");
+  assert.equal(bicycleStatus(evidenced([attr("A___R", "Seat reservation required")])).title, "Bikes allowed · No reservation required · Carriage subject to available space");
   for (const category of ["EC", "ICE", "RJX"]) assert.equal(bicycleStatus(train({ category, service: category + " 1" })).icon, "reservation");
 });
 it("recognises explicit complete bilingual/multilingual statements but not conditional or passenger wording", () => {
@@ -63,10 +64,32 @@ it("distinguishes missing bike permission, profile compatibility and conflicting
   assert.match(bicycleStatus(conflict).title, /Reservation rules conflict/);
   assert.equal(carriageForLeg(conflict).bikeReservation, "unknown");
 });
-it("exposes the affected service for each unresolved requirement in a mixed journey", () => {
+it("suppresses exemption badges on prohibited services while retaining the underlying reservation evidence", () => {
+  const banned = evidenced([attr("A__VN")], { category: "S", service: "S5", to: "Jona", toId: "8503111" });
+  assert.equal(carriageForLeg(banned).bikeReservation, "not-required");
+  const status = bicycleStatus(banned);
+  assert.equal(status.reservationBasis, null); assert.equal(status.reservationApplicability, "not-applicable");
+  assert.equal(status.reservation, "Not applicable — bicycles are not permitted");
+  assert.doesNotMatch(status.title, /reservation/i);
+  const required = evidenced([attr("A__VN"), attr("A__VR")]);
+  assert.equal(carriageForLeg(required).bikeReservation, "required");
+  assert.equal(bicycleStatus(required).reservationApplicability, "not-applicable");
+});
+it("qualifies known reservation rules while bicycle carriage or configuration remains uncertain", () => {
+  const peak = train({ category: "S", service: "S5", to: "Jona", toId: "8503111",
+    departure: new Date("2026-11-10T07:30:00+01:00"), arrival: new Date("2026-11-10T07:50:00+01:00") });
+  const status = bicycleStatus(peak);
+  assert.equal(carriageForLeg(peak).bikeReservation, "not-required");
+  assert.equal(status.reservationApplicability, "conditional"); assert.equal(status.reservationBasis, null);
+  assert.match(status.reservation, /^If bicycle carriage is permitted:/);
+  const profile = { ...DEFAULT_FARE_PROFILE, bicycle: { ...DEFAULT_BICYCLE, selfLoading: false } };
+  assert.match(bicycleStatus(evidenced([attr("A__VR")]), profile).reservation, /^If bicycle carriage is permitted: reservation required$/);
+});
+it("keeps missing bus permission separate from a resolved reservation default", () => {
   const summary = bicycleJourneySummary([evidenced([attr("A__VR")]), train({ operator: "Unmapped", service: "Bus 99", category: "B" })])!;
   assert.match(summary, /Reservation required: IC 1/);
-  assert.match(summary, /Reservation requirement not verified: Bus 99/);
+  assert.match(summary, /bicycle information incomplete on Bus 99/);
+  assert.doesNotMatch(summary,/Reservation requirement not verified: Bus 99/);
   assert.doesNotMatch(summary, /No reservation required/);
 });
 it("preserves Text-form attributes from XML through graph conversion and exact-service refresh", () => {

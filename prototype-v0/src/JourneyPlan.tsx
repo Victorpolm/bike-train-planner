@@ -1,5 +1,5 @@
-import { bicycleOnTransitLeg } from "./bicycleAvailability";
 import TransitTime from "./ui/TransitTime";
+import SbbJourneyLinks from "./ui/SbbJourneyLinks";
 import BicycleServiceStatus from "./ui/BicycleServiceStatus";
 import { departureTiming, arrivalTiming, type Timing } from "./realtime";
 import { arrivalTime, effectivePlatform, realtimeStale, type TransitRealtime } from "./realtime";
@@ -13,6 +13,7 @@ import { journeySteps } from "./itinerary";
 import { formatMinutes, type Journey, type Place } from "./routing";
 import { journeyStops } from "./mapData";
 import BicycleCarriageDetails, { type EvidenceUpdate } from "./BicycleCarriageDetails";
+import { bicycleOnTransitLeg } from "./bicycleAvailability";
 
 const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Zurich",
@@ -45,21 +46,27 @@ export default function JourneyPlan({
   fareProfile?: FareProfile;
   boardingMinutes?: number;
   takeBikeOnTransit?: boolean;
-  walkingOnly?: boolean;
-  cyclingPosition?: import("./model").CyclingPosition;
   onEvidence?: EvidenceUpdate;
 }) {
   const stopNumbers = new Map(journeyStops(journey).map((stop) => [stop.id, stop.number]));
+  const bicycleTransit = journey.transitLegs.filter((leg) =>
+    bicycleOnTransitLeg(leg, takeBikeOnTransit),
+  );
+  const bicycleActions = journey.transitLegs.filter((leg) => leg.bicycleAction);
   return (
     <section id={id} className="journey-plan" aria-labelledby={`${id}-heading`}>
       <div className="plan-heading">
         <h3 id={`${id}-heading`}>Your travel plan</h3>
         <p>{day.format(journey.startTime)} · Swiss local time</p>
-        {journey.transitLegs.some((leg) => leg.bicycleAction) && (
+        {bicycleActions.length > 0 && (
           <p>
-            Pick up or leave your bicycle only at the explicit stops below. Parking availability and
-            the path between a rack and platform are not verified. Confirm each action while
-            following the journey.
+            Bike actions:{" "}
+            {bicycleActions
+              .map(
+                (leg) =>
+                  `${leg.bicycleAction === "collect" ? "Pick up" : "Leave"} at ${leg.to ?? leg.from ?? "the selected stop"}`,
+              )
+              .join(" → ")}
           </p>
         )}
         {!!journey.waypoints?.length && (
@@ -74,6 +81,12 @@ export default function JourneyPlan({
           </p>
         )}
       </div>
+      <SbbJourneyLinks
+        legs={journey.transitLegs}
+        takeBike={takeBikeOnTransit}
+        profile={fareProfile}
+        explain
+      />
       {journey.transitLegs.some((l) => l.mode === "transit") && (
         <section className="realtime-status" aria-label="Live public transport updates">
           <div className="realtime-heading">
@@ -160,15 +173,6 @@ export default function JourneyPlan({
                   )}
                 </p>
               )}
-              {leg?.bicycleAction && (
-                <p>
-                  Confirm when you have {leg.bicycleAction === "park" ? "left" : "collected"} the
-                  bicycle at this point. No handling time is included.
-                </p>
-              )}
-              {leg?.mode === "transit" && !bicycleOnTransitLeg(leg, takeBikeOnTransit) && (
-                <p>Travelling without a bicycle on this service.</p>
-              )}
               {extraServiceName && <p className="plan-service">Service {leg.serviceName}</p>}
               {leg?.operator && <p className="plan-service">Operator {leg.operator}</p>}
               {leg && bicycleOnTransitLeg(leg, takeBikeOnTransit) && (
@@ -176,6 +180,15 @@ export default function JourneyPlan({
                   <BicycleServiceStatus leg={leg} profile={fareProfile} />
                 </p>
               )}
+              {leg?.mode === "transit" && !bicycleOnTransitLeg(leg, takeBikeOnTransit) && (
+                <p className="plan-note">Passenger-only section · no bicycle on this service.</p>
+              )}
+              {(step.mode === "walk" || step.mode === "bike") &&
+                typeof leg?.bicycleWithTraveller === "boolean" && (
+                  <p className="plan-note">
+                    {leg.bicycleWithTraveller ? "With bike" : "Without bike"}
+                  </p>
+                )}
               <div className="plan-stop">
                 <TransitTime
                   timing={
@@ -320,9 +333,7 @@ export default function JourneyPlan({
               )}
               {step.mode === "walk" && (
                 <p className="plan-note">
-                  {(leg?.bicycleWithTraveller ?? takeBikeOnTransit)
-                    ? "Push your bicycle while walking. "
-                    : "Continue on foot. "}
+                  Continue on foot.{" "}
                   {leg?.walkingRoute
                     ? "The checked pedestrian route is shown; step-free access is not verified."
                     : "The timetable allowance includes any provider buffer; the continuous path, lifts and steps are not verified."}
@@ -332,26 +343,25 @@ export default function JourneyPlan({
           );
         })}
       </ol>
-      {journey.transitLegs.some((leg) => bicycleOnTransitLeg(leg, takeBikeOnTransit)) && (
+      {bicycleTransit.length > 0 && (
         <section className="journey-bicycle-requirements" aria-labelledby={`${id}-bicycle-heading`}>
           <h3 id={`${id}-bicycle-heading`}>Bicycle on public transport</h3>
           <p>
-            Check each service below. Permission does not guarantee space or complete a reservation.
+            Check each service where your bicycle travels with you. Permission does not guarantee
+            space or complete a reservation.
           </p>
-          {journey.transitLegs
-            .filter((leg) => bicycleOnTransitLeg(leg, takeBikeOnTransit))
-            .map((leg, index) => (
-              <section className="service-requirements" key={`${journey.id}:${index}`}>
-                <h4>
-                  {leg.service} · {leg.from} → {leg.to}
-                </h4>
-                <p>
-                  <TransitTime timing={departureTiming(leg, realtime?.now)} /> ·{" "}
-                  {leg.operator ?? "Operator not supplied"}
-                </p>
-                <BicycleCarriageDetails profile={fareProfile} leg={leg} onEvidence={onEvidence} />
-              </section>
-            ))}
+          {bicycleTransit.map((leg, index) => (
+            <section className="service-requirements" key={`${journey.id}:${index}`}>
+              <h4>
+                {leg.service} · {leg.from} → {leg.to}
+              </h4>
+              <p>
+                <TransitTime timing={departureTiming(leg, realtime?.now)} /> ·{" "}
+                {leg.operator ?? "Operator not supplied"}
+              </p>
+              <BicycleCarriageDetails profile={fareProfile} leg={leg} onEvidence={onEvidence} />
+            </section>
+          ))}
         </section>
       )}
       <FareDetails journey={journey} profile={fareProfile} takeBikeOnTransit={takeBikeOnTransit} />
@@ -360,6 +370,8 @@ export default function JourneyPlan({
           Bicycle guidance uses your saved bicycle and traveller profile. Check uncertain departures
           with the operator. Permission does not guarantee space or make a reservation; this app
           does not book bicycle spaces. Times and platforms come from the timetable service.
+          {bicycleActions.some((leg) => leg.bicycleAction === "park") &&
+            " Parking availability and the path from a rack to the platform are not verified."}
         </p>
       </InfoDisclosure>
     </section>

@@ -30,6 +30,7 @@ The repository is the durable source of truth. Distinguish facts, decisions, hyp
 - Represent unknown bicycle permission as unknown, never as allowed.
 - Avoid claiming objective route safety from incomplete infrastructure data.
 - Update the relevant documentation whenever durable project knowledge changes.
+- Keep README, PROJECT_STATE and DECISIONS concise and current. Update summaries in place; use Git history for old wording and link detailed evidence instead of duplicating release chronologies.
 
 ## Verification
 

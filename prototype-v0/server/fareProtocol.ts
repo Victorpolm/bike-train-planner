@@ -165,35 +165,104 @@ export function retainedFareTrip(trips: FareTrip[], expected: FareSegment[]): { 
     [prefix + "Transfers"]: String(segments.length - 1), [prefix + "Leg"]: legs };
   return { trip: { raw, name: base.name, namespaces: base.namespaces, firstLeg, lastLeg, segments }, source: "assembled" };
 }
-export function fareRequest(trip: FareTrip, profile: "full" | "half-fare" | "bicycle") {
+export function fareRequest(trip: FareTrip, profile: "full" | "half-fare" | "bicycle", age = 30, travelClass: "first" | "second" = "second") {
+  if (!Number.isInteger(age) || age < 6 || age > 120 || !["first", "second"].includes(travelClass)) throw new Error("Unsupported fare traveller");
   const raw = structuredClone(trip.raw), id = Object.keys(raw).find(k => local(k) === "Id");
   if (!id) throw new Error("Missing trip id"); raw[id] = "farequote";
   const tripXml = new XMLBuilder({ ignoreAttributes: false }).build({ [trip.name]: { ...trip.namespaces, ...raw } });
-  const entitlement = profile === "half-fare" ? "<EntitlementProduct><FareAuthorityRef>ch:1:NOVA</FareAuthorityRef><EntitlementProductRef>HTA</EntitlementProductRef><EntitlementProductName>Halbtax-Abonnement</EntitlementProductName></EntitlementProduct>" : "";
-  return envelope(`<OJPFareRequest><siri:RequestTimestamp>${new Date().toISOString()}</siri:RequestTimestamp><TripFareRequest>${tripXml}</TripFareRequest><Params><FareAuthorityFilter>ch:1:NOVA</FareAuthorityFilter><FareClass>secondClass</FareClass><Traveller><Age>25</Age><PassengerCategory>${profile === "bicycle" ? "Bicycle" : "Adult"}</PassengerCategory><EntitlementProducts>${entitlement}</EntitlementProducts></Traveller></Params></OJPFareRequest>`);
+  const entitlement = profile === "half-fare" && age >= 16 ? "<EntitlementProduct><FareAuthorityRef>ch:1:NOVA</FareAuthorityRef><EntitlementProductRef>HTA</EntitlementProductRef><EntitlementProductName>Halbtax-Abonnement</EntitlementProductName></EntitlementProduct>" : "";
+  return envelope(`<OJPFareRequest><siri:RequestTimestamp>${new Date().toISOString()}</siri:RequestTimestamp><TripFareRequest>${tripXml}</TripFareRequest><Params><FareAuthorityFilter>ch:1:NOVA</FareAuthorityFilter><FareClass>${profile === "bicycle" ? "second" : travelClass}Class</FareClass><Traveller><Age>${profile === "bicycle" ? 30 : age}</Age><PassengerCategory>${profile === "bicycle" ? "Bicycle" : "Adult"}</PassengerCategory><EntitlementProducts>${entitlement}</EntitlementProducts></Traveller></Params></OJPFareRequest>`);
 }
-export function parseFare(xml: string, trip: FareTrip, profile: "full" | "half-fare" | "bicycle"): FareOffer | null {
+function fareValidity(product: Xml, trip: FareTrip, category: string) {
+  const first = Date.parse(trip.segments[0]?.departure ?? ""), last = Date.parse(trip.segments.at(-1)?.arrival ?? "");
+  const covers = (period: unknown): boolean => {
+    if (period === undefined) return true;
+    if (!period || typeof period !== "object" || Array.isArray(period)) return false;
+    if (Object.keys(period).some(k => !k.startsWith("@_") && !["StartTime", "EndTime"].includes(local(k)))) return false;
+    const from = text(field(period as Xml, "StartTime")), until = text(field(period as Xml, "EndTime"));
+    const instant = (s: string) => /^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d\d:\d\d)$/.test(s) && Number.isFinite(Date.parse(s));
+    return !!(from || until) && Number.isFinite(first) && Number.isFinite(last)
+      && (!from || instant(from) && Date.parse(from) <= first) && (!until || instant(until) && last < Date.parse(until));
+  };
+  const quota = field(product, "FareQuota"), categories = list(field(product, "ValidFor")).map(text);
+  const period = field(product, "ValidityPeriod"), cards = list<Xml | string>(field(product, "RequiredCard"));
+  const valid = (quota === undefined || text(quota) !== "" && Number.isInteger(Number(text(quota))) && Number(text(quota)) > 0)
+    && (!categories.length || categories.includes(category)) && covers(period)
+    && cards.every(card => typeof card === "string" || covers(field(card, "ValidityPeriod")));
+  // The current OJP–NOVA mapper emits none of these additional constraints.
+  // Preserve supplied prose, but do not guess duration anchoring, tariff-zone
+  // membership, booking deadlines, or extension-specific refund/validity rules.
+  const understood = new Set(["FareProductId", "FareProductName", "FareAuthorityRef", "FareAuthorityText", "ProtoProduct",
+    "Price", "NetPrice", "Currency", "VatRate", "FareQuota", "FareClass", "RequiredCard", "ValidFor", "ValidityPeriod", "InfoUrl", "SaleUrl"]);
+  const cardFields = new Set(["FareAuthorityRef", "EntitlementProductRef", "ValidityPeriod", "EntitlementProductName"]);
+  const unresolved = Object.keys(product).some(k => !k.startsWith("@_") && !understood.has(local(k)))
+    || cards.some(card => typeof card !== "string" && Object.keys(card).some(k => !k.startsWith("@_") && !cardFields.has(local(k))));
+  const conditions: string[] = [];
+  const collect = (value: unknown, depth = 0) => {
+    if (!value || typeof value !== "object" || depth > 6 || conditions.length >= 8) return;
+    for (const [key, nested] of Object.entries(value)) {
+      if (/^(?:ValidityDurationText|ValidityAreaText|BookingNote|RefundConditions|ExchangeConditions)$/.test(local(key))) {
+        for (const item of list(nested)) { const note = text(item); if (note && conditions.length < 8) conditions.push(note.slice(0, 1000)); }
+      } else for (const item of list(nested)) collect(item, depth + 1);
+    }
+  };
+  collect(product);
+  if (unresolved) conditions.push("Additional validity or booking conditions have not been verified.");
+  const from = text(field(period, "StartTime")), until = text(field(period, "EndTime"));
+  return { valid, understood: !unresolved, conditions,
+    ...(period ? { validity: { ...(from ? { from } : {}), ...(until ? { until } : {}) } } : {}) };
+}
+
+function parseFareOffers(xml: string, trip: FareTrip, profile: "full" | "half-fare" | "bicycle", travelClass: "first" | "second" = "second", age = 30): FareOffer[] {
   const document = parse(xml), service = field(field(field(document, "OJP"), "OJPResponse"), "ServiceDelivery");
   const data = field(document, "OJPFareDelivery") ?? list<Xml>(field(service, "OJPFareDelivery"))[0];
   if (!data || text(field(data, "Status")) !== "true" || field(data, "ErrorCondition") || field(service, "ErrorCondition")) throw new Error("No fare delivery");
   const offers: FareOffer[] = [];
   for (const result of list<Xml>(field(data, "FareResult"))) {
-    if (text(field(result, "Id")) !== "farequote") continue;
+    if (text(field(result, "Id")) !== "farequote" || field(result, "ErrorCondition") !== undefined) continue;
     for (const scope of list<Xml>(field(result, "TripFareResult"))) {
-      if (text(field(scope, "FromLegIdRef")) !== trip.firstLeg || text(field(scope, "ToLegIdRef")) !== trip.lastLeg) continue;
+      if (text(field(scope, "FromLegIdRef")) !== trip.firstLeg || text(field(scope, "ToLegIdRef")) !== trip.lastLeg || field(scope, "ErrorCondition") !== undefined) continue;
       for (const product of list<Xml>(field(scope, "FareProduct"))) {
         const price = text(field(product, "Price")), chf = Number(price), productId = text(field(product, "FareProductId"));
         const cards = list<Xml | string>(field(product, "RequiredCard")).map(c => typeof c === "string" ? c : text(field(c, "EntitlementProductRef")));
         if (!price || !Number.isFinite(chf) || chf < 0 || text(field(product, "Currency")) !== "CHF"
-          || !(text(field(product, "FareClass")) === "secondClass" || profile === "bicycle" && !text(field(product, "FareClass")))
+          || !(text(field(product, "FareClass")) === `${profile === "bicycle" ? "second" : travelClass}Class` || profile === "bicycle" && !text(field(product, "FareClass")))
           || text(field(product, "ProtoProduct")) === "true" || productId === "2361"
           || cards.some(c => c !== "HTA" || profile !== "half-fare")) continue;
-        offers.push({ chf, productId, product: text(field(product, "FareProductName")) || productId, flexibility: productId === "125" ? "flexible" : productId === "84004" ? "train-bound" : "unknown", availability: productId === "84004" ? "capacity-limited" : "unknown" });
+        const offer: FareOffer = { chf, productId, product: text(field(product, "FareProductName")) || productId,
+          flexibility: productId === "125" ? "flexible" : productId === "84004" ? "train-bound" : "unknown",
+          availability: productId === "84004" ? "capacity-limited" : "unknown" };
+        if (profile !== "bicycle") {
+          const validity = fareValidity(product, trip, age < 16 ? "Child" : "Adult");
+          if (!validity.valid) continue;
+          if (!validity.understood && offer.flexibility === "flexible") offer.flexibility = "unknown";
+          Object.assign(offer, { currency: "CHF", travelClass, requiredCards: [...new Set(cards)],
+            scope: { fromLegId: trip.firstLeg, toLegId: trip.lastLeg }, conditions: validity.conditions,
+            conditionsVerified: validity.understood && offer.flexibility !== "unknown",
+            ...(validity.validity ? { validity: validity.validity } : {}),
+            ...(text(field(product, "FareAuthorityRef")) ? { authorityRef: text(field(product, "FareAuthorityRef")) } : {}) });
+        }
+        offers.push(offer);
       }
     }
   }
   // Prefer the ordinary through ticket when offered; otherwise retain the
   // named cheapest complete product. Never add overlapping product alternatives.
   offers.sort((a, b) => Number(b.productId === "125") - Number(a.productId === "125") || a.chf - b.chf);
-  return offers[0] ?? null;
+  return offers;
+}
+
+export function parseFare(xml: string, trip: FareTrip, profile: "full" | "half-fare" | "bicycle", travelClass: "first" | "second" = "second"): FareOffer | null {
+  return parseFareOffers(xml, trip, profile, travelClass)[0] ?? null;
+}
+
+/** Keep the provider baseline and cheaper, understood products from one response. */
+export function parseFareComparison(xml: string, trip: FareTrip, profile: "full" | "half-fare", travelClass: "first" | "second" = "second", age = 30) {
+  const offers = parseFareOffers(xml, trip, profile, travelClass, age), baseline = offers[0] ?? null;
+  // Unknown product conditions must not become an asserted cheaper choice.
+  // All amounts are already adjusted by the provider for this traveller.
+  const cheaper = baseline ? offers.filter(o => o.chf < baseline.chf && o.conditionsVerified === true) : [];
+  const alternatives = [...new Map(cheaper.map(o => [JSON.stringify(o), o])).values()]
+    .sort((a, b) => a.chf - b.chf || a.productId.localeCompare(b.productId)).slice(0, 8);
+  return { baseline, alternatives };
 }

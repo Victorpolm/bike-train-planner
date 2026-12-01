@@ -36,9 +36,16 @@ it("applies the seasonal Swiss IC reservation calendar including exceptions and 
 it("verifies covered Swiss services without treating rush-hour regional trains or replacements as verified", () => {
   assert.equal(bicyclePermission(leg()), "confirmed");
   assert.equal(carriageForLeg(leg(undefined, { category: "IR", service: "IR 35" })).bikeReservation, "not-required");
-  assert.equal(bicyclePermission(leg(undefined, { operator: "OJP:33", category: "RE" })), "confirmed");
-  assert.equal(bicyclePermission(leg(undefined, { operator: "RhB", category: "RE" })), "confirmed");
-  assert.equal(carriageForLeg(leg(undefined, { operator: "RhB", category: "RE" })).bikeReservation, "unknown");
+  const reviewed = "2026-11-28T10:00:00+01:00";
+  assert.equal(bicyclePermission(leg(reviewed, { operator: "OJP:33", category: "RE" })), "confirmed");
+  assert.equal(bicyclePermission(leg(reviewed, { operator: "RhB", category: "RE" })), "confirmed");
+  assert.equal(carriageForLeg(leg(reviewed, { operator: "RhB", category: "RE" })).bikeReservation, "not-required");
+  const rhb = carriageForLeg(leg(reviewed, { operator: "RhB", category: "RE" }));
+  assert.equal(rhb.providerPolicyInference, true);
+  assert.equal(rhb.reservationSource?.checked, "2026-11-28");
+  assert.equal(rhb.reservationSource?.url, "https://www.rhb.ch/en/transport/rail-bike/");
+  assert.equal(bicyclePermission(leg(undefined, { operator: "OJP:33", category: "RE" })), "uncertain", "New review bounds do not assert unverified earlier permission");
+  assert.equal(bicyclePermission(leg(undefined, { operator: "RhB", category: "RE" })), "uncertain");
   assert.equal(operatorBicycleRule(leg(undefined, { operator: "RhB", category: "PE" })), null);
   assert.equal(operatorBicycleRule(leg(undefined, { category: "EV" })), null);
   assert.equal(operatorBicycleRule(leg(undefined, { toId: "8000105" })), null);

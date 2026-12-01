@@ -1,0 +1,3834 @@
+{
+  "checked": "2026-11-12T12:46:54.021Z",
+  "note": "Captured original transit legs and integration quote. Train ICE is the pre-fix category; fare payloads and transfer hydration omitted.",
+  "legs": [
+    {
+      "realtime": {
+        "checkedAt": "2026-11-12T12:35:41.056Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": "2026-11-12T13:18:00.000Z",
+        "estimatedArrival": "2026-11-12T13:48:00.000Z",
+        "departurePlatform": null,
+        "arrivalPlatform": null,
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [
+        {
+          "point": {
+            "lat": 47.2728,
+            "lon": 8.91396
+          },
+          "toRef": "ch:1:sloid:73586::53",
+          "seconds": 60,
+          "departure": "2026-11-12T13:18:00.000Z",
+          "operatingDay": "2026-11-12",
+          "checked": "2026-11-12T12:35:28.337Z"
+        },
+        {
+          "point": {
+            "lat": 47.2728,
+            "lon": 8.91396
+          },
+          "toRef": "ch:1:sloid:73586::53",
+          "seconds": 60,
+          "departure": "2026-11-12T13:18:00.000Z",
+          "operatingDay": "2026-11-12",
+          "checked": "2026-11-12T12:35:39.058Z"
+        }
+      ],
+      "mode": "transit",
+      "from": "Wald ZH, Bahnhof",
+      "to": "Rapperswil SG, Bahnhof",
+      "departure": "2026-11-12T13:18:00.000Z",
+      "arrival": "2026-11-12T13:48:00.000Z",
+      "service": "B 885",
+      "transferRules": [],
+      "serviceName": "885",
+      "category": "B",
+      "operator": "ojp:838",
+      "direction": "Rapperswil SG, Bahnhof",
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100637:plan:48534077-bad5-4795-b085-7a0cae52c908",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:73586::53",
+        "toRef": "ch:1:sloid:76090::50",
+        "fromOrder": 1,
+        "toOrder": 21,
+        "departure": "2026-11-12T13:18:00.000Z",
+        "arrival": "2026-11-12T13:48:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      },
+      "stopIdentities": {
+        "departure": {
+          "ref": "ch:1:sloid:73586::53",
+          "stationId": "8573586",
+          "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+          "edition": "20260930"
+        },
+        "arrival": {
+          "ref": "ch:1:sloid:76090::50",
+          "stationId": "8576090",
+          "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+          "edition": "20260930"
+        }
+      },
+      "fromId": "8573586",
+      "toId": "ch:1:sloid:76090",
+      "fromPoint": {
+        "id": "8573586",
+        "name": "Wald ZH, Bahnhof",
+        "lat": 47.272799,
+        "lon": 8.913965,
+        "kind": "bus",
+        "distanceKm": 0.488,
+        "bikeMinutes": 2.010664148895278,
+        "walkMinutes": 0.9893358511047219,
+        "cyclingRoute": {
+          "id": "47.274770,8.912660>47.272799,8.913965",
+          "from": {
+            "label": "Map point · 47.27477, 8.91266",
+            "lat": 47.27477,
+            "lon": 8.91266
+          },
+          "to": {
+            "id": "8573586",
+            "name": "Wald ZH, Bahnhof",
+            "lat": 47.272799,
+            "lon": 8.913965,
+            "kind": "bus",
+            "distanceKm": 0.24026441929150533,
+            "bikeMinutes": 1,
+            "walkMinutes": 0
+          },
+          "points": [
+            {
+              "lon": 8.912638,
+              "lat": 47.274774,
+              "elevationM": 613.5,
+              "distanceM": 0
+            },
+            {
+              "lon": 8.912567,
+              "lat": 47.274639,
+              "elevationM": 613.25,
+              "distanceM": 15.900788052875686
+            },
+            {
+              "lon": 8.912834,
+              "lat": 47.274569,
+              "elevationM": 614,
+              "distanceM": 37.44497199413234
+            },
+            {
+              "lon": 8.913055,
+              "lat": 47.27451,
+              "elevationM": 614,
+              "distanceM": 55.32015932835669
+            },
+            {
+              "lon": 8.913171,
+              "lat": 47.274455,
+              "elevationM": 614.25,
+              "distanceM": 65.97165753499355
+            },
+            {
+              "lon": 8.913363,
+              "lat": 47.27433,
+              "elevationM": 614.5,
+              "distanceM": 85.9995975578406
+            },
+            {
+              "lon": 8.913414,
+              "lat": 47.274296,
+              "elevationM": 614.5,
+              "distanceM": 91.38110569372716
+            },
+            {
+              "lon": 8.913354,
+              "lat": 47.274232,
+              "elevationM": 614.25,
+              "distanceM": 99.79537186581886
+            },
+            {
+              "lon": 8.913303,
+              "lat": 47.274182,
+              "elevationM": 614,
+              "distanceM": 106.54074292886344
+            },
+            {
+              "lon": 8.913275,
+              "lat": 47.274154,
+              "elevationM": 613.75,
+              "distanceM": 110.2943255599232
+            },
+            {
+              "lon": 8.91321,
+              "lat": 47.274162,
+              "elevationM": 613.75,
+              "distanceM": 115.26650975976992
+            },
+            {
+              "lon": 8.913178,
+              "lat": 47.274156,
+              "elevationM": 613.75,
+              "distanceM": 117.76532458750127
+            },
+            {
+              "lon": 8.913142,
+              "lat": 47.274137,
+              "elevationM": 613.75,
+              "distanceM": 121.19817380396363
+            },
+            {
+              "lon": 8.913116,
+              "lat": 47.274106,
+              "elevationM": 613.75,
+              "distanceM": 125.15490623004548
+            },
+            {
+              "lon": 8.913113,
+              "lat": 47.274083,
+              "elevationM": 613.5,
+              "distanceM": 127.71632979139116
+            },
+            {
+              "lon": 8.913125,
+              "lat": 47.274053,
+              "elevationM": 613.5,
+              "distanceM": 131.1646958824044
+            },
+            {
+              "lon": 8.913154,
+              "lat": 47.274029,
+              "elevationM": 613.5,
+              "distanceM": 134.60746449077044
+            },
+            {
+              "lon": 8.913195,
+              "lat": 47.274015,
+              "elevationM": 613.25,
+              "distanceM": 138.0621803484923
+            },
+            {
+              "lon": 8.913241,
+              "lat": 47.274013,
+              "elevationM": 613.25,
+              "distanceM": 141.5315652085651
+            },
+            {
+              "lon": 8.913251,
+              "lat": 47.273978,
+              "elevationM": 613.25,
+              "distanceM": 145.48649049892802
+            },
+            {
+              "lon": 8.913251,
+              "lat": 47.273946,
+              "elevationM": 613,
+              "distanceM": 149.03633604192038
+            },
+            {
+              "lon": 8.913238,
+              "lat": 47.273894,
+              "elevationM": 613,
+              "distanceM": 154.88723260059305
+            },
+            {
+              "lon": 8.913198,
+              "lat": 47.273793,
+              "elevationM": 612.75,
+              "distanceM": 166.48888584086941
+            },
+            {
+              "lon": 8.913124,
+              "lat": 47.273657,
+              "elevationM": 612.25,
+              "distanceM": 182.57103179732428
+            },
+            {
+              "lon": 8.913,
+              "lat": 47.273435,
+              "elevationM": 611.75,
+              "distanceM": 208.9073239312482
+            },
+            {
+              "lon": 8.912967,
+              "lat": 47.273382,
+              "elevationM": 611.5,
+              "distanceM": 215.2898924207449
+            },
+            {
+              "lon": 8.912903,
+              "lat": 47.273283,
+              "elevationM": 611.25,
+              "distanceM": 227.28224952830325
+            },
+            {
+              "lon": 8.912818,
+              "lat": 47.273164,
+              "elevationM": 611,
+              "distanceM": 241.95187280002148
+            },
+            {
+              "lon": 8.912691,
+              "lat": 47.272994,
+              "elevationM": 610.5,
+              "distanceM": 263.0947469070581
+            },
+            {
+              "lon": 8.912635,
+              "lat": 47.272919,
+              "elevationM": 610.25,
+              "distanceM": 272.42148921298207
+            },
+            {
+              "lon": 8.912504,
+              "lat": 47.272738,
+              "elevationM": 610,
+              "distanceM": 294.7907170195472
+            },
+            {
+              "lon": 8.912479,
+              "lat": 47.272704,
+              "elevationM": 610,
+              "distanceM": 299.00577098659676
+            },
+            {
+              "lon": 8.912253,
+              "lat": 47.272392,
+              "elevationM": 610.5,
+              "distanceM": 337.5711560773466
+            },
+            {
+              "lon": 8.912315,
+              "lat": 47.272373,
+              "elevationM": 611.25,
+              "distanceM": 342.6917590567707
+            },
+            {
+              "lon": 8.912396,
+              "lat": 47.272352,
+              "elevationM": 612.25,
+              "distanceM": 349.2184875346241
+            },
+            {
+              "lon": 8.912425,
+              "lat": 47.272352,
+              "elevationM": 612.75,
+              "distanceM": 351.4013000353363
+            },
+            {
+              "lon": 8.91247,
+              "lat": 47.272356,
+              "elevationM": 613.25,
+              "distanceM": 354.81736461808117
+            },
+            {
+              "lon": 8.912549,
+              "lat": 47.272374,
+              "elevationM": 613.25,
+              "distanceM": 361.089957300128
+            },
+            {
+              "lon": 8.913315,
+              "lat": 47.272679,
+              "elevationM": 616,
+              "distanceM": 427.94057221248903
+            },
+            {
+              "lon": 8.913581,
+              "lat": 47.272781,
+              "elevationM": 616.75,
+              "distanceM": 450.93825360816027
+            },
+            {
+              "lon": 8.91365,
+              "lat": 47.272697,
+              "elevationM": 617,
+              "distanceM": 461.6061733104138
+            },
+            {
+              "lon": 8.91376,
+              "lat": 47.272715,
+              "elevationM": 617,
+              "distanceM": 470.1231316064685
+            },
+            {
+              "lon": 8.913958,
+              "lat": 47.272804,
+              "elevationM": 617,
+              "distanceM": 488
+            }
+          ],
+          "distanceKm": 0.488,
+          "ridingSeconds": 120.63984893371669,
+          "minutes": 3,
+          "startGapM": 1.7183278812644922,
+          "endGapM": 0.7668284057379725,
+          "connectorMinutes": 0.03727734430503697,
+          "source": "BRouter",
+          "fetchedAt": 1794486917381,
+          "sections": [
+            {
+              "startM": 0,
+              "endM": 15.900788052875686,
+              "tags": {
+                "reversedirection": "yes",
+                "highway": "footway",
+                "surface": "asphalt",
+                "estimated_noise_class": "1",
+                "swisstopo:objektart": "16",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48811810"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared path",
+              "speedLimit": "Unknown",
+              "mode": "push",
+              "reasons": [
+                "Footpath without mapped riding permission: estimated as walking."
+              ],
+              "pathType": "Footpath",
+              "seconds": 14.310709247588116
+            },
+            {
+              "startM": 15.900788052875686,
+              "endM": 37.44497199413234,
+              "tags": {
+                "highway": "residential",
+                "surface": "asphalt",
+                "lit": "yes",
+                "estimated_noise_class": "1",
+                "estimated_river_class": "3",
+                "maxspeed": "50",
+                "lanes": "1",
+                "sidewalk": "no",
+                "cycleway:both": "no",
+                "oneway": "no",
+                "swisstopo:objektart": "11",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48769608"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 4.70421399551595
+            },
+            {
+              "startM": 37.44497199413234,
+              "endM": 91.38110569372716,
+              "tags": {
+                "highway": "residential",
+                "surface": "asphalt",
+                "lit": "yes",
+                "estimated_noise_class": "4",
+                "maxspeed": "50",
+                "lanes": "1",
+                "sidewalk": "right",
+                "cycleway:both": "no",
+                "oneway": "no",
+                "swisstopo:objektart": "10",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48386537"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 11.777058518692208
+            },
+            {
+              "startM": 91.38110569372716,
+              "endM": 106.54074292886344,
+              "tags": {
+                "reversedirection": "yes",
+                "highway": "primary",
+                "surface": "asphalt",
+                "lit": "yes",
+                "estimated_noise_class": "5",
+                "maxspeed": "50",
+                "estimated_traffic_class": "6",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "oneway": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "47029162"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 2.295524677007982
+            },
+            {
+              "startM": 106.54074292886344,
+              "endM": 110.2943255599232,
+              "tags": {
+                "reversedirection": "yes",
+                "highway": "primary",
+                "surface": "asphalt",
+                "lit": "yes",
+                "estimated_noise_class": "5",
+                "maxspeed": "50",
+                "estimated_traffic_class": "6",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "oneway": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "47015257"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 0.395892503595777
+            },
+            {
+              "startM": 110.2943255599232,
+              "endM": 125.15490623004548,
+              "tags": {
+                "highway": "primary",
+                "surface": "concrete",
+                "lit": "yes",
+                "estimated_noise_class": "5",
+                "maxspeed": "50",
+                "estimated_traffic_class": "6",
+                "lanes": "1",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "junction": "roundabout",
+                "cycleway:right": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "47015258"
+              },
+              "surface": "Paved",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 1.5673539294701349
+            },
+            {
+              "startM": 125.15490623004548,
+              "endM": 131.1646958824044,
+              "tags": {
+                "highway": "primary",
+                "surface": "concrete",
+                "lit": "yes",
+                "estimated_noise_class": "5",
+                "maxspeed": "50",
+                "estimated_traffic_class": "6",
+                "lanes": "1",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "junction": "roundabout",
+                "cycleway:right": "no",
+                "route_bicycle_rcn": "yes"
+              },
+              "surface": "Paved",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 0.6338559465478983
+            },
+            {
+              "startM": 131.1646958824044,
+              "endM": 138.0621803484923,
+              "tags": {
+                "highway": "primary",
+                "surface": "concrete",
+                "lit": "yes",
+                "estimated_noise_class": "5",
+                "maxspeed": "50",
+                "estimated_traffic_class": "6",
+                "lanes": "1",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "junction": "roundabout",
+                "cycleway:right": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "47015267"
+              },
+              "surface": "Paved",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 0.7274816254736031
+            },
+            {
+              "startM": 138.0621803484923,
+              "endM": 141.5315652085651,
+              "tags": {
+                "highway": "primary",
+                "surface": "concrete",
+                "lit": "yes",
+                "estimated_noise_class": "5",
+                "maxspeed": "50",
+                "estimated_traffic_class": "6",
+                "lanes": "1",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "junction": "roundabout",
+                "cycleway:right": "no",
+                "route_bicycle_rcn": "yes"
+              },
+              "surface": "Paved",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 0.3659180023976293
+            },
+            {
+              "startM": 141.5315652085651,
+              "endM": 145.48649049892802,
+              "tags": {
+                "highway": "tertiary",
+                "surface": "concrete",
+                "lit": "yes",
+                "estimated_noise_class": "4",
+                "estimated_traffic_class": "4",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "cycleway:both": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48223270"
+              },
+              "surface": "Paved",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "Unknown",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 0.41712822884993284
+            },
+            {
+              "startM": 145.48649049892802,
+              "endM": 149.03633604192038,
+              "tags": {
+                "highway": "tertiary",
+                "surface": "concrete",
+                "lit": "yes",
+                "estimated_noise_class": "4",
+                "estimated_traffic_class": "4",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "cycleway:both": "no",
+                "route_bicycle_rcn": "yes"
+              },
+              "surface": "Paved",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "Unknown",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 0.37440423657251104
+            },
+            {
+              "startM": 149.03633604192038,
+              "endM": 154.88723260059305,
+              "tags": {
+                "highway": "tertiary",
+                "surface": "concrete",
+                "lit": "yes",
+                "estimated_noise_class": "4",
+                "estimated_traffic_class": "4",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "cycleway:both": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48223271"
+              },
+              "surface": "Paved",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "Unknown",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 0.6170974012204857
+            },
+            {
+              "startM": 154.88723260059305,
+              "endM": 182.57103179732428,
+              "tags": {
+                "highway": "tertiary",
+                "surface": "asphalt",
+                "lit": "yes",
+                "estimated_noise_class": "3",
+                "maxspeed": "50",
+                "estimated_traffic_class": "4",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "cycleway:both": "no",
+                "oneway": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48223271"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 2.9198261102202787
+            },
+            {
+              "startM": 182.57103179732428,
+              "endM": 208.9073239312482,
+              "tags": {
+                "highway": "tertiary",
+                "surface": "asphalt",
+                "lit": "yes",
+                "estimated_noise_class": "3",
+                "maxspeed": "50",
+                "estimated_traffic_class": "4",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "cycleway:both": "no",
+                "oneway": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48223249"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 2.8615915633048994
+            },
+            {
+              "startM": 208.9073239312482,
+              "endM": 294.7907170195472,
+              "tags": {
+                "highway": "tertiary",
+                "surface": "asphalt",
+                "lit": "yes",
+                "maxspeed": "50",
+                "estimated_traffic_class": "4",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "cycleway:both": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48231884"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 9.928837790148394
+            },
+            {
+              "startM": 294.7907170195472,
+              "endM": 299.00577098659676,
+              "tags": {
+                "highway": "tertiary",
+                "surface": "asphalt",
+                "lit": "yes",
+                "maxspeed": "50",
+                "estimated_traffic_class": "4",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "cycleway:both": "no",
+                "route_bicycle_rcn": "yes"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 0.4872954550426032
+            },
+            {
+              "startM": 299.00577098659676,
+              "endM": 337.5711560773466,
+              "tags": {
+                "highway": "tertiary",
+                "surface": "asphalt",
+                "lit": "yes",
+                "maxspeed": "50",
+                "estimated_traffic_class": "4",
+                "lanes": "2",
+                "foot": "use_sidepath",
+                "sidewalk": "separate",
+                "cycleway:both": "no",
+                "route_bicycle_rcn": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48943208"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 21.827367071696603
+            },
+            {
+              "startM": 337.5711560773466,
+              "endM": 450.93825360816027,
+              "tags": {
+                "highway": "residential",
+                "surface": "asphalt",
+                "lit": "yes",
+                "maxspeed": "50",
+                "lanes": "2",
+                "sidewalk": "no",
+                "cycleway:both": "no",
+                "oneway": "no",
+                "psv": "yes",
+                "swisstopo:objektart": "9",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48231886",
+                "swisstopo:hiking_id": "3786151"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 54.83447830250551
+            },
+            {
+              "startM": 450.93825360816027,
+              "endM": 461.6061733104138,
+              "tags": {
+                "highway": "service",
+                "surface": "asphalt",
+                "lit": "yes",
+                "maxspeed": "50",
+                "oneway": "no",
+                "swisstopo:objektart": "10",
+                "swisstopo:verkehrsbeschraenkung": "100",
+                "swisstopo:belagsart": "100",
+                "swisstopo:road_id": "48274355"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared with traffic",
+              "speedLimit": "48–56 km/h",
+              "mode": "cycle",
+              "reasons": [],
+              "pathType": "Road",
+              "seconds": 3.9045235754542915
+            },
+            {
+              "startM": 461.6061733104138,
+              "endM": 470.1231316064685,
+              "tags": {
+                "highway": "footway",
+                "surface": "asphalt",
+                "footway": "crossing",
+                "crossing": "unmarked"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared path",
+              "speedLimit": "Unknown",
+              "mode": "push",
+              "reasons": [
+                "Footpath without mapped riding permission: estimated as walking."
+              ],
+              "pathType": "Footpath",
+              "seconds": 7.665262466449252
+            },
+            {
+              "startM": 470.1231316064685,
+              "endM": 488,
+              "tags": {
+                "reversedirection": "yes",
+                "highway": "footway",
+                "surface": "asphalt"
+              },
+              "surface": "Asphalt",
+              "infrastructure": "Shared path",
+              "speedLimit": "Unknown",
+              "mode": "push",
+              "reasons": [
+                "Footpath without mapped riding permission: estimated as walking."
+              ],
+              "pathType": "Footpath",
+              "seconds": 16.08918155417833
+            }
+          ],
+          "pace": {
+            "flatSpeedKmh": 20,
+            "electricAssist": false
+          },
+          "turnCount": 7,
+          "elevation": [
+            {
+              "lon": 8.912638,
+              "lat": 47.274774,
+              "elevationM": 613.5166908500566,
+              "distanceM": 0
+            },
+            {
+              "distanceM": 100,
+              "lat": 47.274230483195865,
+              "lon": 8.913352452859785,
+              "elevationM": 614.1493822004652
+            },
+            {
+              "distanceM": 200,
+              "lat": 47.2735100836869,
+              "lon": 8.913041938635928,
+              "elevationM": 611.9052945538048
+            },
+            {
+              "distanceM": 300,
+              "lat": 47.272695956531706,
+              "lon": 8.912473173641557,
+              "elevationM": 610.145994442224
+            },
+            {
+              "distanceM": 400,
+              "lat": 47.27255152361798,
+              "lon": 8.912994846201224,
+              "elevationM": 614.8506227850697
+            },
+            {
+              "distanceM": 488,
+              "lat": 47.272804,
+              "lon": 8.913958,
+              "elevationM": 617
+            }
+          ],
+          "elevationCoverage": 1,
+          "ascentM": 7,
+          "descentM": 4,
+          "steep": [],
+          "terrainBaseSeconds": 134.38456178517188,
+          "pushingSeconds": 38.065153268215695,
+          "carryingSeconds": 0,
+          "blocked": false,
+          "topoCheck": {
+            "status": "checked",
+            "matchedMetres": 444.36209928794017,
+            "checkedAt": "2026-11-12T12:35:17.767Z",
+            "note": "Matched mapped roads and hiking paths; this is not a certification of bicycle access."
+          },
+          "preference": "simplest",
+          "alternativesChecked": 1,
+          "preferenceNote": "Only one usable path was returned; alternatives could not be compared. Fewer turns can mean busier roads."
+        }
+      },
+      "toPoint": {
+        "id": "ch:1:sloid:76090",
+        "name": "Rapperswil SG, Bahnhof",
+        "lat": 47.22508,
+        "lon": 8.81696
+      },
+      "geometry": [
+        {
+          "id": "8573586",
+          "name": "Wald ZH, Bahnhof",
+          "lat": 47.272799,
+          "lon": 8.913965,
+          "kind": "bus",
+          "distanceKm": 0.488,
+          "bikeMinutes": 2.010664148895278,
+          "walkMinutes": 0.9893358511047219,
+          "cyclingRoute": {
+            "id": "47.274770,8.912660>47.272799,8.913965",
+            "from": {
+              "label": "Map point · 47.27477, 8.91266",
+              "lat": 47.27477,
+              "lon": 8.91266
+            },
+            "to": {
+              "id": "8573586",
+              "name": "Wald ZH, Bahnhof",
+              "lat": 47.272799,
+              "lon": 8.913965,
+              "kind": "bus",
+              "distanceKm": 0.24026441929150533,
+              "bikeMinutes": 1,
+              "walkMinutes": 0
+            },
+            "points": [
+              {
+                "lon": 8.912638,
+                "lat": 47.274774,
+                "elevationM": 613.5,
+                "distanceM": 0
+              },
+              {
+                "lon": 8.912567,
+                "lat": 47.274639,
+                "elevationM": 613.25,
+                "distanceM": 15.900788052875686
+              },
+              {
+                "lon": 8.912834,
+                "lat": 47.274569,
+                "elevationM": 614,
+                "distanceM": 37.44497199413234
+              },
+              {
+                "lon": 8.913055,
+                "lat": 47.27451,
+                "elevationM": 614,
+                "distanceM": 55.32015932835669
+              },
+              {
+                "lon": 8.913171,
+                "lat": 47.274455,
+                "elevationM": 614.25,
+                "distanceM": 65.97165753499355
+              },
+              {
+                "lon": 8.913363,
+                "lat": 47.27433,
+                "elevationM": 614.5,
+                "distanceM": 85.9995975578406
+              },
+              {
+                "lon": 8.913414,
+                "lat": 47.274296,
+                "elevationM": 614.5,
+                "distanceM": 91.38110569372716
+              },
+              {
+                "lon": 8.913354,
+                "lat": 47.274232,
+                "elevationM": 614.25,
+                "distanceM": 99.79537186581886
+              },
+              {
+                "lon": 8.913303,
+                "lat": 47.274182,
+                "elevationM": 614,
+                "distanceM": 106.54074292886344
+              },
+              {
+                "lon": 8.913275,
+                "lat": 47.274154,
+                "elevationM": 613.75,
+                "distanceM": 110.2943255599232
+              },
+              {
+                "lon": 8.91321,
+                "lat": 47.274162,
+                "elevationM": 613.75,
+                "distanceM": 115.26650975976992
+              },
+              {
+                "lon": 8.913178,
+                "lat": 47.274156,
+                "elevationM": 613.75,
+                "distanceM": 117.76532458750127
+              },
+              {
+                "lon": 8.913142,
+                "lat": 47.274137,
+                "elevationM": 613.75,
+                "distanceM": 121.19817380396363
+              },
+              {
+                "lon": 8.913116,
+                "lat": 47.274106,
+                "elevationM": 613.75,
+                "distanceM": 125.15490623004548
+              },
+              {
+                "lon": 8.913113,
+                "lat": 47.274083,
+                "elevationM": 613.5,
+                "distanceM": 127.71632979139116
+              },
+              {
+                "lon": 8.913125,
+                "lat": 47.274053,
+                "elevationM": 613.5,
+                "distanceM": 131.1646958824044
+              },
+              {
+                "lon": 8.913154,
+                "lat": 47.274029,
+                "elevationM": 613.5,
+                "distanceM": 134.60746449077044
+              },
+              {
+                "lon": 8.913195,
+                "lat": 47.274015,
+                "elevationM": 613.25,
+                "distanceM": 138.0621803484923
+              },
+              {
+                "lon": 8.913241,
+                "lat": 47.274013,
+                "elevationM": 613.25,
+                "distanceM": 141.5315652085651
+              },
+              {
+                "lon": 8.913251,
+                "lat": 47.273978,
+                "elevationM": 613.25,
+                "distanceM": 145.48649049892802
+              },
+              {
+                "lon": 8.913251,
+                "lat": 47.273946,
+                "elevationM": 613,
+                "distanceM": 149.03633604192038
+              },
+              {
+                "lon": 8.913238,
+                "lat": 47.273894,
+                "elevationM": 613,
+                "distanceM": 154.88723260059305
+              },
+              {
+                "lon": 8.913198,
+                "lat": 47.273793,
+                "elevationM": 612.75,
+                "distanceM": 166.48888584086941
+              },
+              {
+                "lon": 8.913124,
+                "lat": 47.273657,
+                "elevationM": 612.25,
+                "distanceM": 182.57103179732428
+              },
+              {
+                "lon": 8.913,
+                "lat": 47.273435,
+                "elevationM": 611.75,
+                "distanceM": 208.9073239312482
+              },
+              {
+                "lon": 8.912967,
+                "lat": 47.273382,
+                "elevationM": 611.5,
+                "distanceM": 215.2898924207449
+              },
+              {
+                "lon": 8.912903,
+                "lat": 47.273283,
+                "elevationM": 611.25,
+                "distanceM": 227.28224952830325
+              },
+              {
+                "lon": 8.912818,
+                "lat": 47.273164,
+                "elevationM": 611,
+                "distanceM": 241.95187280002148
+              },
+              {
+                "lon": 8.912691,
+                "lat": 47.272994,
+                "elevationM": 610.5,
+                "distanceM": 263.0947469070581
+              },
+              {
+                "lon": 8.912635,
+                "lat": 47.272919,
+                "elevationM": 610.25,
+                "distanceM": 272.42148921298207
+              },
+              {
+                "lon": 8.912504,
+                "lat": 47.272738,
+                "elevationM": 610,
+                "distanceM": 294.7907170195472
+              },
+              {
+                "lon": 8.912479,
+                "lat": 47.272704,
+                "elevationM": 610,
+                "distanceM": 299.00577098659676
+              },
+              {
+                "lon": 8.912253,
+                "lat": 47.272392,
+                "elevationM": 610.5,
+                "distanceM": 337.5711560773466
+              },
+              {
+                "lon": 8.912315,
+                "lat": 47.272373,
+                "elevationM": 611.25,
+                "distanceM": 342.6917590567707
+              },
+              {
+                "lon": 8.912396,
+                "lat": 47.272352,
+                "elevationM": 612.25,
+                "distanceM": 349.2184875346241
+              },
+              {
+                "lon": 8.912425,
+                "lat": 47.272352,
+                "elevationM": 612.75,
+                "distanceM": 351.4013000353363
+              },
+              {
+                "lon": 8.91247,
+                "lat": 47.272356,
+                "elevationM": 613.25,
+                "distanceM": 354.81736461808117
+              },
+              {
+                "lon": 8.912549,
+                "lat": 47.272374,
+                "elevationM": 613.25,
+                "distanceM": 361.089957300128
+              },
+              {
+                "lon": 8.913315,
+                "lat": 47.272679,
+                "elevationM": 616,
+                "distanceM": 427.94057221248903
+              },
+              {
+                "lon": 8.913581,
+                "lat": 47.272781,
+                "elevationM": 616.75,
+                "distanceM": 450.93825360816027
+              },
+              {
+                "lon": 8.91365,
+                "lat": 47.272697,
+                "elevationM": 617,
+                "distanceM": 461.6061733104138
+              },
+              {
+                "lon": 8.91376,
+                "lat": 47.272715,
+                "elevationM": 617,
+                "distanceM": 470.1231316064685
+              },
+              {
+                "lon": 8.913958,
+                "lat": 47.272804,
+                "elevationM": 617,
+                "distanceM": 488
+              }
+            ],
+            "distanceKm": 0.488,
+            "ridingSeconds": 120.63984893371669,
+            "minutes": 3,
+            "startGapM": 1.7183278812644922,
+            "endGapM": 0.7668284057379725,
+            "connectorMinutes": 0.03727734430503697,
+            "source": "BRouter",
+            "fetchedAt": 1794486917381,
+            "sections": [
+              {
+                "startM": 0,
+                "endM": 15.900788052875686,
+                "tags": {
+                  "reversedirection": "yes",
+                  "highway": "footway",
+                  "surface": "asphalt",
+                  "estimated_noise_class": "1",
+                  "swisstopo:objektart": "16",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48811810"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared path",
+                "speedLimit": "Unknown",
+                "mode": "push",
+                "reasons": [
+                  "Footpath without mapped riding permission: estimated as walking."
+                ],
+                "pathType": "Footpath",
+                "seconds": 14.310709247588116
+              },
+              {
+                "startM": 15.900788052875686,
+                "endM": 37.44497199413234,
+                "tags": {
+                  "highway": "residential",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "estimated_noise_class": "1",
+                  "estimated_river_class": "3",
+                  "maxspeed": "50",
+                  "lanes": "1",
+                  "sidewalk": "no",
+                  "cycleway:both": "no",
+                  "oneway": "no",
+                  "swisstopo:objektart": "11",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48769608"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 4.70421399551595
+              },
+              {
+                "startM": 37.44497199413234,
+                "endM": 91.38110569372716,
+                "tags": {
+                  "highway": "residential",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "estimated_noise_class": "4",
+                  "maxspeed": "50",
+                  "lanes": "1",
+                  "sidewalk": "right",
+                  "cycleway:both": "no",
+                  "oneway": "no",
+                  "swisstopo:objektart": "10",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48386537"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 11.777058518692208
+              },
+              {
+                "startM": 91.38110569372716,
+                "endM": 106.54074292886344,
+                "tags": {
+                  "reversedirection": "yes",
+                  "highway": "primary",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "estimated_noise_class": "5",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "6",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "oneway": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "47029162"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 2.295524677007982
+              },
+              {
+                "startM": 106.54074292886344,
+                "endM": 110.2943255599232,
+                "tags": {
+                  "reversedirection": "yes",
+                  "highway": "primary",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "estimated_noise_class": "5",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "6",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "oneway": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "47015257"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 0.395892503595777
+              },
+              {
+                "startM": 110.2943255599232,
+                "endM": 125.15490623004548,
+                "tags": {
+                  "highway": "primary",
+                  "surface": "concrete",
+                  "lit": "yes",
+                  "estimated_noise_class": "5",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "6",
+                  "lanes": "1",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "junction": "roundabout",
+                  "cycleway:right": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "47015258"
+                },
+                "surface": "Paved",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 1.5673539294701349
+              },
+              {
+                "startM": 125.15490623004548,
+                "endM": 131.1646958824044,
+                "tags": {
+                  "highway": "primary",
+                  "surface": "concrete",
+                  "lit": "yes",
+                  "estimated_noise_class": "5",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "6",
+                  "lanes": "1",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "junction": "roundabout",
+                  "cycleway:right": "no",
+                  "route_bicycle_rcn": "yes"
+                },
+                "surface": "Paved",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 0.6338559465478983
+              },
+              {
+                "startM": 131.1646958824044,
+                "endM": 138.0621803484923,
+                "tags": {
+                  "highway": "primary",
+                  "surface": "concrete",
+                  "lit": "yes",
+                  "estimated_noise_class": "5",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "6",
+                  "lanes": "1",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "junction": "roundabout",
+                  "cycleway:right": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "47015267"
+                },
+                "surface": "Paved",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 0.7274816254736031
+              },
+              {
+                "startM": 138.0621803484923,
+                "endM": 141.5315652085651,
+                "tags": {
+                  "highway": "primary",
+                  "surface": "concrete",
+                  "lit": "yes",
+                  "estimated_noise_class": "5",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "6",
+                  "lanes": "1",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "junction": "roundabout",
+                  "cycleway:right": "no",
+                  "route_bicycle_rcn": "yes"
+                },
+                "surface": "Paved",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 0.3659180023976293
+              },
+              {
+                "startM": 141.5315652085651,
+                "endM": 145.48649049892802,
+                "tags": {
+                  "highway": "tertiary",
+                  "surface": "concrete",
+                  "lit": "yes",
+                  "estimated_noise_class": "4",
+                  "estimated_traffic_class": "4",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "cycleway:both": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48223270"
+                },
+                "surface": "Paved",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "Unknown",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 0.41712822884993284
+              },
+              {
+                "startM": 145.48649049892802,
+                "endM": 149.03633604192038,
+                "tags": {
+                  "highway": "tertiary",
+                  "surface": "concrete",
+                  "lit": "yes",
+                  "estimated_noise_class": "4",
+                  "estimated_traffic_class": "4",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "cycleway:both": "no",
+                  "route_bicycle_rcn": "yes"
+                },
+                "surface": "Paved",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "Unknown",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 0.37440423657251104
+              },
+              {
+                "startM": 149.03633604192038,
+                "endM": 154.88723260059305,
+                "tags": {
+                  "highway": "tertiary",
+                  "surface": "concrete",
+                  "lit": "yes",
+                  "estimated_noise_class": "4",
+                  "estimated_traffic_class": "4",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "cycleway:both": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48223271"
+                },
+                "surface": "Paved",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "Unknown",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 0.6170974012204857
+              },
+              {
+                "startM": 154.88723260059305,
+                "endM": 182.57103179732428,
+                "tags": {
+                  "highway": "tertiary",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "estimated_noise_class": "3",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "4",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "cycleway:both": "no",
+                  "oneway": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48223271"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 2.9198261102202787
+              },
+              {
+                "startM": 182.57103179732428,
+                "endM": 208.9073239312482,
+                "tags": {
+                  "highway": "tertiary",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "estimated_noise_class": "3",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "4",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "cycleway:both": "no",
+                  "oneway": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48223249"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 2.8615915633048994
+              },
+              {
+                "startM": 208.9073239312482,
+                "endM": 294.7907170195472,
+                "tags": {
+                  "highway": "tertiary",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "4",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "cycleway:both": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48231884"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 9.928837790148394
+              },
+              {
+                "startM": 294.7907170195472,
+                "endM": 299.00577098659676,
+                "tags": {
+                  "highway": "tertiary",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "4",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "cycleway:both": "no",
+                  "route_bicycle_rcn": "yes"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 0.4872954550426032
+              },
+              {
+                "startM": 299.00577098659676,
+                "endM": 337.5711560773466,
+                "tags": {
+                  "highway": "tertiary",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "maxspeed": "50",
+                  "estimated_traffic_class": "4",
+                  "lanes": "2",
+                  "foot": "use_sidepath",
+                  "sidewalk": "separate",
+                  "cycleway:both": "no",
+                  "route_bicycle_rcn": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48943208"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 21.827367071696603
+              },
+              {
+                "startM": 337.5711560773466,
+                "endM": 450.93825360816027,
+                "tags": {
+                  "highway": "residential",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "maxspeed": "50",
+                  "lanes": "2",
+                  "sidewalk": "no",
+                  "cycleway:both": "no",
+                  "oneway": "no",
+                  "psv": "yes",
+                  "swisstopo:objektart": "9",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48231886",
+                  "swisstopo:hiking_id": "3786151"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 54.83447830250551
+              },
+              {
+                "startM": 450.93825360816027,
+                "endM": 461.6061733104138,
+                "tags": {
+                  "highway": "service",
+                  "surface": "asphalt",
+                  "lit": "yes",
+                  "maxspeed": "50",
+                  "oneway": "no",
+                  "swisstopo:objektart": "10",
+                  "swisstopo:verkehrsbeschraenkung": "100",
+                  "swisstopo:belagsart": "100",
+                  "swisstopo:road_id": "48274355"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared with traffic",
+                "speedLimit": "48–56 km/h",
+                "mode": "cycle",
+                "reasons": [],
+                "pathType": "Road",
+                "seconds": 3.9045235754542915
+              },
+              {
+                "startM": 461.6061733104138,
+                "endM": 470.1231316064685,
+                "tags": {
+                  "highway": "footway",
+                  "surface": "asphalt",
+                  "footway": "crossing",
+                  "crossing": "unmarked"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared path",
+                "speedLimit": "Unknown",
+                "mode": "push",
+                "reasons": [
+                  "Footpath without mapped riding permission: estimated as walking."
+                ],
+                "pathType": "Footpath",
+                "seconds": 7.665262466449252
+              },
+              {
+                "startM": 470.1231316064685,
+                "endM": 488,
+                "tags": {
+                  "reversedirection": "yes",
+                  "highway": "footway",
+                  "surface": "asphalt"
+                },
+                "surface": "Asphalt",
+                "infrastructure": "Shared path",
+                "speedLimit": "Unknown",
+                "mode": "push",
+                "reasons": [
+                  "Footpath without mapped riding permission: estimated as walking."
+                ],
+                "pathType": "Footpath",
+                "seconds": 16.08918155417833
+              }
+            ],
+            "pace": {
+              "flatSpeedKmh": 20,
+              "electricAssist": false
+            },
+            "turnCount": 7,
+            "elevation": [
+              {
+                "lon": 8.912638,
+                "lat": 47.274774,
+                "elevationM": 613.5166908500566,
+                "distanceM": 0
+              },
+              {
+                "distanceM": 100,
+                "lat": 47.274230483195865,
+                "lon": 8.913352452859785,
+                "elevationM": 614.1493822004652
+              },
+              {
+                "distanceM": 200,
+                "lat": 47.2735100836869,
+                "lon": 8.913041938635928,
+                "elevationM": 611.9052945538048
+              },
+              {
+                "distanceM": 300,
+                "lat": 47.272695956531706,
+                "lon": 8.912473173641557,
+                "elevationM": 610.145994442224
+              },
+              {
+                "distanceM": 400,
+                "lat": 47.27255152361798,
+                "lon": 8.912994846201224,
+                "elevationM": 614.8506227850697
+              },
+              {
+                "distanceM": 488,
+                "lat": 47.272804,
+                "lon": 8.913958,
+                "elevationM": 617
+              }
+            ],
+            "elevationCoverage": 1,
+            "ascentM": 7,
+            "descentM": 4,
+            "steep": [],
+            "terrainBaseSeconds": 134.38456178517188,
+            "pushingSeconds": 38.065153268215695,
+            "carryingSeconds": 0,
+            "blocked": false,
+            "topoCheck": {
+              "status": "checked",
+              "matchedMetres": 444.36209928794017,
+              "checkedAt": "2026-11-12T12:35:17.767Z",
+              "note": "Matched mapped roads and hiking paths; this is not a certification of bicycle access."
+            },
+            "preference": "simplest",
+            "alternativesChecked": 1,
+            "preferenceNote": "Only one usable path was returned; alternatives could not be compared. Fewer turns can mean busier roads."
+          }
+        },
+        {
+          "id": "ch:1:sloid:76090",
+          "name": "Rapperswil SG, Bahnhof",
+          "lat": 47.22508,
+          "lon": 8.81696
+        }
+      ],
+      "ojp": {
+        "journeyRef": "ch:1:sjyid:100637:plan:48534077-bad5-4795-b085-7a0cae52c908",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:73586::53",
+        "toRef": "ch:1:sloid:76090::50",
+        "fromOrder": 1,
+        "toOrder": 21,
+        "departure": "2026-11-12T13:18:00.000Z",
+        "arrival": "2026-11-12T13:48:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          }
+        ]
+      },
+      "bicycleEvidence": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        },
+        "fromId": "8573586",
+        "toId": "ch:1:sloid:76090",
+        "departure": "2026-11-12T13:18:00.000Z",
+        "service": "B 885",
+        "operator": "ojp:838",
+        "source": {
+          "title": "OJP bicycle-compatible search",
+          "url": "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojptriprequest-2-0/",
+          "checked": "2026-11-12T12:35:39.058Z"
+        },
+        "conditions": [],
+        "prerequisites": {
+          "bikeTicket": "unknown",
+          "bikeReservation": "unknown",
+          "reservationUnspecified": true,
+          "conditionsChecked": true
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-12T12:35:41.056Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": "2026-11-12T14:03:12.000Z",
+        "estimatedArrival": "2026-11-12T14:56:48.000Z",
+        "departurePlatform": "2",
+        "arrivalPlatform": "5",
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [],
+      "mode": "transit",
+      "from": "Rapperswil SG",
+      "to": "Sargans",
+      "departure": "2026-11-12T14:03:00.000Z",
+      "arrival": "2026-11-12T14:57:00.000Z",
+      "service": "S17",
+      "transferRules": [
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100637:plan:48534077-bad5-4795-b085-7a0cae52c908",
+          "incomingOperatingDay": "2026-11-12",
+          "operatingDay": "2026-11-12",
+          "fromRef": "ch:1:sloid:76090::50",
+          "toRef": "ch:1:sloid:3110:2:2",
+          "arrival": "2026-11-12T13:48:00.000Z",
+          "departure": "2026-11-12T14:03:00.000Z",
+          "seconds": 240,
+          "kind": "walk",
+          "checked": "2026-11-12T12:35:28.337Z"
+        },
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100001:18553-001",
+          "incomingOperatingDay": "2026-11-12",
+          "operatingDay": "2026-11-12",
+          "fromRef": "ch:1:sloid:3110:2:3",
+          "toRef": "ch:1:sloid:3110:2:2",
+          "arrival": "2026-11-12T14:01:00.000Z",
+          "departure": "2026-11-12T14:03:00.000Z",
+          "seconds": 84,
+          "kind": "guaranteedConnection",
+          "checked": "2026-11-12T12:35:28.337Z"
+        },
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100637:plan:48534077-bad5-4795-b085-7a0cae52c908",
+          "incomingOperatingDay": "2026-11-12",
+          "operatingDay": "2026-11-12",
+          "fromRef": "ch:1:sloid:76090::50",
+          "toRef": "ch:1:sloid:3110:2:2",
+          "arrival": "2026-11-12T13:48:00.000Z",
+          "departure": "2026-11-12T14:03:00.000Z",
+          "seconds": 240,
+          "kind": "walk",
+          "checked": "2026-11-12T12:35:39.058Z"
+        },
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100001:18553-001",
+          "incomingOperatingDay": "2026-11-12",
+          "operatingDay": "2026-11-12",
+          "fromRef": "ch:1:sloid:3110:2:3",
+          "toRef": "ch:1:sloid:3110:2:2",
+          "arrival": "2026-11-12T14:01:00.000Z",
+          "departure": "2026-11-12T14:03:00.000Z",
+          "seconds": 84,
+          "kind": "guaranteedConnection",
+          "checked": "2026-11-12T12:35:39.058Z"
+        }
+      ],
+      "serviceName": "S17",
+      "category": "S",
+      "operator": "ojp:82",
+      "direction": "Sargans",
+      "departurePlatform": "2",
+      "arrivalPlatform": "5",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100061:12357-001",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:3110:2:2",
+        "toRef": "ch:1:sloid:9411:3:5",
+        "fromOrder": 1,
+        "toOrder": 14,
+        "departure": "2026-11-12T14:03:00.000Z",
+        "arrival": "2026-11-12T14:57:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      },
+      "formationReference": {
+        "operator": "ojp:82",
+        "evu": "SOB",
+        "trainNumber": "12357",
+        "from": "Rapperswil SG",
+        "to": "Sargans",
+        "departure": "2026-11-12T14:03:00.000Z",
+        "arrival": "2026-11-12T14:57:00.000Z",
+        "journeyRef": "ch:1:sjyid:100061:12357-001",
+        "operatingDay": "2026-11-12"
+      },
+      "stopIdentities": {
+        "departure": {
+          "ref": "ch:1:sloid:3110:2:2",
+          "stationId": "8503110",
+          "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+          "edition": "20260930"
+        },
+        "arrival": {
+          "ref": "ch:1:sloid:9411:3:5",
+          "stationId": "8509411",
+          "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+          "edition": "20260930"
+        }
+      },
+      "fromId": "ch:1:sloid:3110",
+      "toId": "ch:1:sloid:9411",
+      "fromPoint": {
+        "id": "ch:1:sloid:3110",
+        "name": "Rapperswil SG",
+        "lat": 47.22469,
+        "lon": 8.81686
+      },
+      "toPoint": {
+        "id": "ch:1:sloid:9411",
+        "name": "Sargans",
+        "lat": 47.04521,
+        "lon": 9.44461
+      },
+      "geometry": [
+        {
+          "id": "ch:1:sloid:3110",
+          "name": "Rapperswil SG",
+          "lat": 47.22469,
+          "lon": 8.81686
+        },
+        {
+          "id": "ch:1:sloid:9411",
+          "name": "Sargans",
+          "lat": 47.04521,
+          "lon": 9.44461
+        }
+      ],
+      "ojp": {
+        "journeyRef": "ch:1:sjyid:100061:12357-001",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:3110:2:2",
+        "toRef": "ch:1:sloid:9411:3:5",
+        "fromOrder": 1,
+        "toOrder": 14,
+        "departure": "2026-11-12T14:03:00.000Z",
+        "arrival": "2026-11-12T14:57:00.000Z",
+        "bikeFiltered": true,
+        "attributes": [
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "A__NF",
+            "text": "Niederflureinstieg",
+            "scope": "service"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108350_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108351_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108352_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108354_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108355_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_108441_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112408_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112407_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112406_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112404_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112403_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112402_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp91017MH_InfoCall60_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          }
+        ]
+      },
+      "bicycleEvidence": {
+        "permission": "allowed",
+        "basis": "ojp-filter",
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        },
+        "fromId": "ch:1:sloid:3110",
+        "toId": "ch:1:sloid:9411",
+        "departure": "2026-11-12T14:03:00.000Z",
+        "service": "S17",
+        "operator": "ojp:82",
+        "source": {
+          "title": "OJP bicycle-compatible search",
+          "url": "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojptriprequest-2-0/",
+          "checked": "2026-11-12T12:35:39.058Z"
+        },
+        "conditions": [],
+        "prerequisites": {
+          "bikeTicket": "unknown",
+          "bikeReservation": "unknown",
+          "reservationUnspecified": true,
+          "conditionsChecked": true
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-12T12:35:39.379Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": "2026-11-12T15:03:48.000Z",
+        "estimatedArrival": "2026-11-12T15:22:06.000Z",
+        "departurePlatform": "3",
+        "arrivalPlatform": "9",
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [],
+      "mode": "transit",
+      "from": "Sargans",
+      "to": "Chur",
+      "departure": "2026-11-12T15:03:00.000Z",
+      "arrival": "2026-11-12T15:22:00.000Z",
+      "service": "Train ICE",
+      "transferRules": [
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100061:12357-001",
+          "incomingOperatingDay": "2026-11-12",
+          "operatingDay": "2026-11-12",
+          "fromRef": "ch:1:sloid:9411:3:5",
+          "toRef": "ch:1:sloid:9411:2:3",
+          "arrival": "2026-11-12T14:57:00.000Z",
+          "departure": "2026-11-12T15:03:00.000Z",
+          "seconds": 180,
+          "kind": "walk",
+          "checked": "2026-11-12T12:35:28.337Z"
+        },
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100061:12357-001",
+          "incomingOperatingDay": "2026-11-12",
+          "operatingDay": "2026-11-12",
+          "fromRef": "ch:1:sloid:9411:3:5",
+          "toRef": "ch:1:sloid:9411:2:3",
+          "arrival": "2026-11-12T14:57:00.000Z",
+          "departure": "2026-11-12T15:03:00.000Z",
+          "seconds": 180,
+          "kind": "walk",
+          "checked": "2026-11-12T12:35:39.058Z"
+        }
+      ],
+      "serviceName": "ICE",
+      "category": "Train",
+      "operator": "ojp:11",
+      "direction": "Chur",
+      "departurePlatform": "3",
+      "arrivalPlatform": "9",
+      "reference": {
+        "journeyRef": "ch:1:sjyid:100001:70279-934",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:9411:2:3",
+        "toRef": "ch:1:sloid:9000:5:9",
+        "fromOrder": 1,
+        "toOrder": 3,
+        "departure": "2026-11-12T15:03:00.000Z",
+        "arrival": "2026-11-12T15:22:00.000Z",
+        "bikeFiltered": false,
+        "attributes": [
+          {
+            "code": "ojp9100NYR_InfoCall65532_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112214_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112213_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112214_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112213_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "rule": {
+        "permission": "unknown",
+        "basis": "unassessed",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "unplanned": true,
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      },
+      "formationReference": {
+        "operator": "ojp:11",
+        "evu": "SBBP",
+        "trainNumber": "70279",
+        "from": "Sargans",
+        "to": "Chur",
+        "departure": "2026-11-12T15:03:00.000Z",
+        "arrival": "2026-11-12T15:22:00.000Z",
+        "journeyRef": "ch:1:sjyid:100001:70279-934",
+        "operatingDay": "2026-11-12"
+      },
+      "stopIdentities": {
+        "departure": {
+          "ref": "ch:1:sloid:9411:2:3",
+          "stationId": "8509411",
+          "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+          "edition": "20260930"
+        },
+        "arrival": {
+          "ref": "ch:1:sloid:9000:5:9",
+          "stationId": "8509000",
+          "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+          "edition": "20260930"
+        }
+      },
+      "fromId": "ch:1:sloid:9411",
+      "toId": "ch:1:sloid:9000",
+      "fromPoint": {
+        "id": "ch:1:sloid:9411",
+        "name": "Sargans",
+        "lat": 47.04521,
+        "lon": 9.44461
+      },
+      "toPoint": {
+        "id": "ch:1:sloid:9000",
+        "name": "Chur",
+        "lat": 46.85377,
+        "lon": 9.52943
+      },
+      "geometry": [
+        {
+          "id": "ch:1:sloid:9411",
+          "name": "Sargans",
+          "lat": 47.04521,
+          "lon": 9.44461
+        },
+        {
+          "id": "ch:1:sloid:9000",
+          "name": "Chur",
+          "lat": 46.85377,
+          "lon": 9.52943
+        }
+      ],
+      "ojp": {
+        "journeyRef": "ch:1:sjyid:100001:70279-934",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:9411:2:3",
+        "toRef": "ch:1:sloid:9000:5:9",
+        "fromOrder": 1,
+        "toOrder": 3,
+        "departure": "2026-11-12T15:03:00.000Z",
+        "arrival": "2026-11-12T15:22:00.000Z",
+        "bikeFiltered": false,
+        "attributes": [
+          {
+            "code": "ojp9100NYR_InfoCall65532_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112214_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112213_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112401_1",
+            "text": "Aussteigeseite: Links",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112214_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          },
+          {
+            "code": "ojp9100NYR_InfoCall65532_112213_1",
+            "text": "Aussteigeseite: Rechts",
+            "scope": "stop"
+          }
+        ]
+      },
+      "bicycleEvidence": {
+        "permission": "unknown",
+        "basis": "unassessed",
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        },
+        "fromId": "ch:1:sloid:9411",
+        "toId": "ch:1:sloid:9000",
+        "departure": "2026-11-12T15:03:00.000Z",
+        "service": "Train ICE",
+        "operator": "ojp:11",
+        "source": {
+          "title": "OJP dated service conditions",
+          "url": "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojptriprequest-2-0/",
+          "checked": "2026-11-12T12:35:39.058Z"
+        },
+        "conditions": [],
+        "prerequisites": {
+          "bikeTicket": "unknown",
+          "bikeReservation": "unknown",
+          "reservationUnspecified": true,
+          "conditionsChecked": true
+        }
+      }
+    },
+    {
+      "realtime": {
+        "checkedAt": "2026-11-12T12:35:29.007Z",
+        "providerTimestampVerified": true,
+        "estimatedDeparture": null,
+        "estimatedArrival": null,
+        "departurePlatform": null,
+        "arrivalPlatform": null,
+        "cancelled": false,
+        "departureCancelled": false,
+        "arrivalCancelled": false,
+        "undefinedDelay": false
+      },
+      "accessRules": [],
+      "mode": "transit",
+      "from": "Chur, Postautostation",
+      "to": "Laax GR, posta",
+      "departure": "2026-11-12T15:27:00.000Z",
+      "arrival": "2026-11-12T16:10:00.000Z",
+      "service": "B 81",
+      "transferRules": [
+        {
+          "incomingJourneyRef": "ch:1:sjyid:100001:70279-934",
+          "incomingOperatingDay": "2026-11-12",
+          "operatingDay": "2026-11-12",
+          "fromRef": "ch:1:sloid:9000:5:9",
+          "toRef": "ch:1:sloid:75112",
+          "arrival": "2026-11-12T15:22:00.000Z",
+          "departure": "2026-11-12T15:27:00.000Z",
+          "seconds": 180,
+          "kind": "walk",
+          "checked": "2026-11-12T12:35:28.337Z"
+        }
+      ],
+      "serviceName": "81",
+      "category": "B",
+      "operator": "ojp:801",
+      "direction": "Laax posta Expressbus",
+      "departurePlatform": null,
+      "arrivalPlatform": null,
+      "reference": {
+        "journeyRef": "ojp:96263:5:H:j26:65526",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:75112",
+        "toRef": "ch:1:sloid:9786",
+        "fromOrder": 1,
+        "toOrder": 14,
+        "departure": "2026-11-12T15:27:00.000Z",
+        "arrival": "2026-11-12T16:10:00.000Z",
+        "bikeFiltered": false,
+        "attributes": []
+      },
+      "rule": {
+        "permission": "unknown",
+        "basis": "unassessed",
+        "bikeReservation": "unknown",
+        "reservationUnspecified": true,
+        "notes": [],
+        "attributes": [],
+        "unplanned": true,
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        }
+      },
+      "stopIdentities": {
+        "departure": {
+          "ref": "ch:1:sloid:75112",
+          "stationId": "8575112",
+          "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+          "edition": "20260930"
+        },
+        "arrival": {
+          "ref": "ch:1:sloid:9786",
+          "stationId": "8509786",
+          "source": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/gtfs/",
+          "edition": "20260930"
+        }
+      },
+      "fromId": "ch:1:sloid:75112",
+      "toId": "8509786",
+      "fromPoint": {
+        "id": "ch:1:sloid:75112",
+        "name": "Chur, Postautostation",
+        "lat": 46.85288,
+        "lon": 9.52774
+      },
+      "toPoint": {
+        "id": "8509786",
+        "name": "Laax GR, posta",
+        "lat": 46.806506,
+        "lon": 9.2581,
+        "kind": "bus",
+        "distanceKm": 0,
+        "bikeMinutes": 0,
+        "walkMinutes": 0,
+        "cyclingRoute": {
+          "id": "46.806506,9.258100>46.806492,9.258086",
+          "from": {
+            "id": "8509786",
+            "name": "Laax GR, posta",
+            "lat": 46.806506,
+            "lon": 9.2581,
+            "kind": "bus",
+            "distanceKm": 0,
+            "bikeMinutes": 0,
+            "walkMinutes": 0
+          },
+          "to": {
+            "label": "Laax GR, posta",
+            "stopId": "8509786",
+            "lat": 46.806492,
+            "lon": 9.258086
+          },
+          "points": [],
+          "distanceKm": 0,
+          "ridingSeconds": 0,
+          "minutes": 0,
+          "ascentM": 0,
+          "descentM": 0,
+          "elevation": [],
+          "elevationCoverage": 1,
+          "steep": [],
+          "sections": [],
+          "startGapM": 0,
+          "endGapM": 0,
+          "connectorMinutes": 0,
+          "source": "same place",
+          "fetchedAt": 1794486912211
+        }
+      },
+      "geometry": [
+        {
+          "id": "ch:1:sloid:75112",
+          "name": "Chur, Postautostation",
+          "lat": 46.85288,
+          "lon": 9.52774
+        },
+        {
+          "id": "8509786",
+          "name": "Laax GR, posta",
+          "lat": 46.806506,
+          "lon": 9.2581,
+          "kind": "bus",
+          "distanceKm": 0,
+          "bikeMinutes": 0,
+          "walkMinutes": 0,
+          "cyclingRoute": {
+            "id": "46.806506,9.258100>46.806492,9.258086",
+            "from": {
+              "id": "8509786",
+              "name": "Laax GR, posta",
+              "lat": 46.806506,
+              "lon": 9.2581,
+              "kind": "bus",
+              "distanceKm": 0,
+              "bikeMinutes": 0,
+              "walkMinutes": 0
+            },
+            "to": {
+              "label": "Laax GR, posta",
+              "stopId": "8509786",
+              "lat": 46.806492,
+              "lon": 9.258086
+            },
+            "points": [],
+            "distanceKm": 0,
+            "ridingSeconds": 0,
+            "minutes": 0,
+            "ascentM": 0,
+            "descentM": 0,
+            "elevation": [],
+            "elevationCoverage": 1,
+            "steep": [],
+            "sections": [],
+            "startGapM": 0,
+            "endGapM": 0,
+            "connectorMinutes": 0,
+            "source": "same place",
+            "fetchedAt": 1794486912211
+          }
+        }
+      ],
+      "ojp": {
+        "journeyRef": "ojp:96263:5:H:j26:65526",
+        "operatingDay": "2026-11-12",
+        "fromRef": "ch:1:sloid:75112",
+        "toRef": "ch:1:sloid:9786",
+        "fromOrder": 1,
+        "toOrder": 14,
+        "departure": "2026-11-12T15:27:00.000Z",
+        "arrival": "2026-11-12T16:10:00.000Z",
+        "bikeFiltered": false,
+        "attributes": []
+      },
+      "bicycleEvidence": {
+        "permission": "unknown",
+        "basis": "unassessed",
+        "reservationTimetable": {
+          "status": "no-match",
+          "source": {
+            "title": "Swiss HRDF bicycle-reservation timetable",
+            "url": "https://opentransportdata.swiss/en/cookbook/timetable-cookbook/hafas-rohdaten-format-hrdf/",
+            "checked": "2026-11-02"
+          },
+          "edition": "30.10.2026 20:20:17",
+          "validFrom": "2025-12-14",
+          "validThrough": "2026-12-12"
+        },
+        "fromId": "ch:1:sloid:75112",
+        "toId": "8509786",
+        "departure": "2026-11-12T15:27:00.000Z",
+        "service": "B 81",
+        "operator": "ojp:801",
+        "source": {
+          "title": "OJP dated service conditions",
+          "url": "https://opentransportdata.swiss/en/cookbook/open-journey-planner-ojp-landing-page/ojptriprequest-2-0/",
+          "checked": "2026-11-12T12:35:28.337Z"
+        },
+        "conditions": [],
+        "prerequisites": {
+          "bikeTicket": "unknown",
+          "bikeReservation": "unknown",
+          "reservationUnspecified": true,
+          "conditionsChecked": true
+        },
+        "detailCheck": {
+          "status": "budget-exhausted"
+        }
+      }
+    }
+  ],
+  "quote": {
+    "status": "quoted",
+    "passenger": {
+      "chf": 56.4,
+      "productId": "125",
+      "product": "Streckenbillett",
+      "flexibility": "flexible",
+      "availability": "unknown"
+    },
+    "bicycle": {
+      "chf": 28.2,
+      "productId": "40245",
+      "product": "Velobillett",
+      "flexibility": "unknown",
+      "availability": "unknown"
+    },
+    "checked": "2026-11-12T12:46:51.705Z",
+    "environment": "test",
+    "traveller": {
+      "age": 30,
+      "travelClass": "second",
+      "passenger": "full"
+    },
+    "itinerarySource": "retained"
+  }
+}

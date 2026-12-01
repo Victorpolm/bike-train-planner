@@ -40,7 +40,8 @@ it("retains the complete trip through OJP, network merges and fare selection wit
   addOjpConnections(network, { legs: mergeOjpConnections(data.legs, filtered.legs), checked: new Date().toISOString(), warnings: [], fareSources: sources });
   // An older/fallback result cannot erase the retained source of an existing edge.
   addOjpConnections(network, { legs: data.legs, checked: new Date().toISOString(), warnings: [] });
-  const legs = [...network.edges.values()].map(e => e.leg).filter(l => l.mode === "transit");
+  // Select the original priced trip, not every alternative edge in the graph.
+  const legs = [...network.edges.values()].map(e => e.leg).filter(l => l.mode === "transit" && l.fareSources?.length);
   const query = fareQuery(legs, DEFAULT_FARE_PROFILE)!;
   assert.equal(query.sources?.length, 1);
   assert.ok(JSON.stringify(query).length > 8192, "real provider data exceeds the old request cap");
@@ -60,7 +61,7 @@ it("returns signed sources from the actual OJP handler and accepts them in a new
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }), env);
   assert.equal(response.status, 200);
   const data = await response.json(), network = emptyNetwork(); addOjpConnections(network, data);
-  const query = fareQuery([...network.edges.values()].map(e => e.leg), DEFAULT_FARE_PROFILE)!;
+  const query = fareQuery([...network.edges.values()].map(e => e.leg).filter(l => l.fareSources?.length), DEFAULT_FARE_PROFILE)!;
   for (let restart = 0; restart < 2; restart++) {
     let calls = 0;
     const quoteHandler = createFareHandler(async (url, options) => {
@@ -152,6 +153,7 @@ it("retains a walking connection from a third source when neither selected servi
     if (leg["ojp:TimedLeg"]) leg["ojp:TimedLeg"]["ojp:Service"]["ojp:JourneyRef"] += "-other-service";
   }
   const data = await retainedConnections(xml, false, secret);
+  data.legs = data.legs.filter(l => !l.intermediateExit);
   assert.ok(data.legs.filter(l => l.mode === "walk").every(l => l.fareSourceIds?.length));
   const sources = await Promise.all([...parts, connectorSource].map(t => signFareTrip(t, secret)));
   let index = 0;

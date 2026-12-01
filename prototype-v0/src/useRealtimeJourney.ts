@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { checkOjpTripInfo } from "./ojpClient.ts";
 import { failedRealtimeRefresh, platformChanged, realtimeKey, type TransitRealtime } from "./realtime.ts";
 import { realtimeJourney, type RealtimePlatforms } from "./realtimeJourney.ts";
-import { applyRealtimeService } from "./realtimeService.ts";
+import { applySelectedRealtimeService } from "./realtimeService.ts";
 import type { TravelProfile } from "./travelProfile.ts";
 import type { Journey } from "./routing.ts";
 
@@ -17,6 +17,7 @@ export function useRealtimeJourney(journey: Journey | null, enabled: boolean, bo
   const [attempt, retry] = useState(0);
   const [state, setState] = useState<{ key: string; updates: Map<string, TransitRealtime>; platforms: RealtimePlatforms; loading: boolean; failed: boolean; now: number }>(
     { key: "", updates: EMPTY_UPDATES, platforms: EMPTY_PLATFORMS, loading: false, failed: false, now: Date.now() });
+  const latest = useRef(state); latest.current = state;
   const records = state.key === key ? state.updates : EMPTY_UPDATES;
   const platforms = state.key === key ? state.platforms : EMPTY_PLATFORMS;
   const today = swissDay.format(new Date());
@@ -38,13 +39,15 @@ export function useRealtimeJourney(journey: Journey | null, enabled: boolean, bo
           try {
             const details = await checkOjpTripInfo(leg.ojp!, controller.signal);
             if (!details.realtime) throw new Error("No realtime response");
-            const updated = applyRealtimeService(leg, details);
+            const previous = latest.current.key === key ? latest.current.platforms.get(realtimeKey(leg)) : undefined;
+            const updated = applySelectedRealtimeService(leg, details, previous);
             if (platformChanged(updated, "arrival") || platformChanged(updated, "departure")) {
               const network = emptyNetwork(); network.edges.set("selected", { id: "selected", from: leg.fromId ?? "", to: leg.toId ?? "", leg: updated });
               await transfers.hydrate(network, controller.signal);
             }
             if (!disposed) setState(old => ({ ...old, key, updates: new Map(old.updates).set(realtimeKey(leg), details.realtime!),
               platforms: new Map(old.platforms).set(realtimeKey(leg), { stationArrival: updated.stationArrival, stationDeparture: updated.stationDeparture,
+                stopIdentities: updated.stopIdentities, formationReference: updated.formationReference, serviceIdentity: updated.serviceIdentity,
                 bicycleEvidence: updated.bicycleEvidence, bicycleAttributes: updated.bicycleAttributes }), now: Date.now() }));
           } catch { if (!disposed) {
             failed = true;

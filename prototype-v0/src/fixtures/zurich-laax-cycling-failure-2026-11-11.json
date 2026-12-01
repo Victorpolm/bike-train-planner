@@ -1,0 +1,10 @@
+{
+  "observedOn": "2026-11-11",
+  "source": "Live BRouter request through the version-91 CyclingClient, Simplest, 20 km/h, no electric assistance; terrain enrichment disabled for this provider diagnostic.",
+  "from": { "label": "Zürich HB", "stopId": "8503000", "lat": 47.3781762, "lon": 8.54021154 },
+  "to": { "label": "Laax GR, posta", "stopId": "8509786", "lat": 46.806492, "lon": 9.258086 },
+  "response": { "status": 400, "body": "operation killed by thread-priority-watchdog after 2 seconds\n" },
+  "elapsedMs": 10059,
+  "beforeFix": { "requests": 1, "route": null, "fallbackAttempted": false, "primaryRetried": false },
+  "scope": "Public station endpoints; the user's precise pins and settings were not supplied. This captures a provider failure, not route geometry or a successful journey."
+}

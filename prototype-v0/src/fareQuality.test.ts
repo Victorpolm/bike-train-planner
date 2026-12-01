@@ -33,6 +33,8 @@ it("retains a lower route quote and annual-bike-pass entitlement without extendi
 });
 it("keeps unknown reservation requirements, prohibited bicycles and interrupted bookings explicit",()=>{
   const b=bus();b.bicycleEvidence!.prerequisites!.bikeReservation="unknown";
+  b.bicycleEvidence!.prerequisites!.reservationUnspecified=false;
+  b.bicycleEvidence!.conditions=["Bicycle advance booking applies to selected departures; participation unresolved."];
   assert.equal(fareSummary([leg(),b],DEFAULT_FARE_PROFILE,quote).knownBikeTotal,null);
   b.bicycleEvidence!.permission="prohibited";assert.equal(fareSummary([leg(),b],DEFAULT_FARE_PROFILE,quote).totalChf,null);
   const stop={...leg(),mode:"stop" as const,departure:new Date("2026-10-11T09:00:00Z"),arrival:new Date("2026-10-11T09:05:00Z")};
@@ -74,14 +76,14 @@ it("rejects provider product2361 and emits the exactsecondClass enum",()=>{
   assert.equal(parseFare(xml,t,"full"),null);assert.equal(parseFare(xml,t,"half-fare"),null);
   assert.match(fareRequest(t,"full"),/<FareClass>secondClass<\/FareClass>/);
 });
-it("uses operator reservation defaults only for explicitly absent notes; conflict and unclassifiedunknown remain unknown",()=>{
+it("uses operator reservation defaults for missing API verdicts and legacy flags while retaining conflicts",()=>{
   const l=condition(leg({category:"IR",service:"IR35"}),"unknown",true);
   assert.equal(interpretBicycleAttributes([]).reservationUnspecified,true);
   assert.equal(carriageForLeg(l).bikeReservation,"not-required");
   l.bicycleEvidence!.conditions.push("The provider gives conflicting reservation conditions.");
   assert.equal(carriageForLeg(l).bikeReservation,"unknown");
   l.bicycleEvidence!.conditions=[];delete l.bicycleEvidence!.prerequisites!.reservationUnspecified;
-  assert.equal(carriageForLeg(l).bikeReservation,"unknown");
+  assert.equal(carriageForLeg(l).bikeReservation,"not-required");
 });
 it("uses exact imported SLOID/DIDOK mappings and invalidates carriage caches when mapping changes",()=>{
   const l=leg({fromId:"ch:1:sloid:3000",toId:"ch:1:sloid:9000",category:"IR",service:"IR35"});

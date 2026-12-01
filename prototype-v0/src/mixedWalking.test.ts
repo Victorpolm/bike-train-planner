@@ -6,6 +6,7 @@ import { solveWaypoints } from "./waypoints.ts";
 import { applyCyclingEdit } from "./cyclingEditor.ts";
 import { detourStages } from "./cyclingDetour.ts";
 import { navigationTrip, navigationReplan } from "./navigation.ts";
+import { withoutWalkingLimit } from "./walking.ts";
 import type { Point, TransitLeg } from "./routing.ts";
 const start = new Date("2026-11-01T08:00:00Z"), at = (m:number)=>new Date(+start+m*60000);
 const a={id:"A",name:"A",lat:47.3,lon:8.4}, b={id:"B",name:"B",lat:47.4,lon:8.5};
@@ -55,6 +56,20 @@ it("edits retain cycling budgets while using all walking time for connection fea
   const r={...stage.route,minutes:8,ridingSeconds:300,connectorMinutes:3};
   const edit=applyCyclingEdit(context,stage,[r]);assert.equal(metrics(edit.journey!).bike,5);assert.equal(metrics(edit.journey!).walk,3);
   assert.throws(()=>applyCyclingEdit(context,stage,[{...r,minutes:9,connectorMinutes:4}]),/miss|before/);
+});
+it("unlimited pushing keeps all elapsed time, cycling minima and exact onward connection checks",()=>{
+  const n=fixture();mixed(n,home,a,5,90);train(n,a,b,98,118);
+  const o=withoutWalkingLimit(options);
+  for(const mode of ["baseline","extended"] as const) for(const arriveBy of [undefined,at(118).toISOString()]) {
+    const j=solve(n,home,finish,start,{...o,arriveBy},mode).journeys[0];
+    assert.ok(j);assert.equal(metrics(j).bike,5);assert.equal(metrics(j).walk,90);assert.equal(+j.arrival,+at(118));
+    assert.equal(solve(n,home,finish,start,{...o,arriveBy,maxWalkingMinutes:60},mode).journeys.length,0);
+    assert.equal(solve(n,home,finish,start,{...o,arriveBy,maxBikeMinutes:6,minBikeMinutes:6},mode).journeys.length,0);
+    const stage=detourStages(j,null,home,finish,start)[0];
+    const context={journey:j,cycling:null,origin:home,destination:finish,start,options:{...o,arriveBy}};
+    assert.equal(metrics(applyCyclingEdit(context,stage,[stage.route]).journey!).walk,90);
+    assert.throws(()=>applyCyclingEdit(context,stage,[{...stage.route,minutes:96,connectorMinutes:91}]),/miss|before/);
+  }
 });
 it("legacy routes stay compatible and walking cannot manufacture a cycling minimum",()=>{
   const legacy={...zeroCycling(home,a),minutes:8};assert.equal(cyclingEffort(legacy).bike,8);
