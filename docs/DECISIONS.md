@@ -1,5 +1,11 @@
 # Decisions
 
+## 1 December 2026 — coordinate cycling requests and preserve selected-section proof budget
+
+**Evidence:** identical Zürich–Laax searches exhausted the four-call bicycle budget on later unselected full B81 departures before a cold cycling finish was ready; the warm repeat instead checked and confirmed the same Marcau section. Overlapping cycling requests also encountered BRouter's oldest-worker interruption, while an identical isolated request succeeded.
+
+**Decision implemented on the Site:** investigate current/prospective Commuter winners within the existing budget; retain broader investigation for other trip styles so unknown-reservation contenders remain eligible. Share actual BRouter request/body ownership across clients and keep parent/phase deadlines and cancellation. Use the existing 35-second OJP client envelope for optional investigations. Preserve exact-section matching, bans, uncertain capacity, route validation and conservative backup movement checks. Main receives only compatible request-coordination/deadline backports; the complete newer scheduler stays with the Site until the separate application synchronization. [Evidence, tests and release record](ZURICH_LAAX_RELIABILITY_2026-12-01.md).
+
 ## 26 November 2026 — constant bicycle status with explicit stop actions
 
 **Owner instruction:** Keep the interface simple. Bicycle status remains unchanged unless the user explicitly changes it.

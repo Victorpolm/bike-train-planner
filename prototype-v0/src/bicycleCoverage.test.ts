@@ -146,3 +146,63 @@ it("investigates unresolved exact sections once within a two-call budget and pre
   const noBudget = new OjpClient(signal,async()=>{throw new Error("Must not fetch");});
   await noBudget.investigateBicycles(n,()=>false);
 });
+
+it("retains a valid exact-service bicycle response arriving after the former twelve-second cutoff", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const n = network("b21"), id = [...n.edges.keys()][0];
+  n.edges.get(id)!.leg.bicycleEvidence!.permission = "unknown";
+  let sent = 0, claims = 0, providerSignal: AbortSignal | undefined;
+  const client = new OjpClient(new AbortController().signal, async (_url, init) => {
+    sent++; providerSignal = init!.signal!;
+    await new Promise<void>((resolve, reject) => {
+      const abort = () => { clearTimeout(timer); reject(providerSignal!.reason); };
+      const timer = setTimeout(() => { providerSignal!.removeEventListener("abort", abort); resolve(); }, 18_000);
+      providerSignal!.addEventListener("abort", abort, { once: true });
+    });
+    return Response.json({ rule: interpretBicycleAttributes([attr("A__VH")]), checked: fixture.b21.checked });
+  });
+  const task = client.investigateBicycles(n, calls => { claims += calls; return true; });
+  await new Promise(resolve => setImmediate(resolve));
+  t.mock.timers.tick(12_001);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(providerSignal!.aborted, false, "The endpoint's existing response window must remain available");
+  assert.equal(bicyclePermission(n.edges.get(id)!.leg), "uncertain");
+  t.mock.timers.tick(6000); await task;
+  assert.equal(bicyclePermission(n.edges.get(id)!.leg), "confirmed");
+  assert.equal(sent, 1); assert.equal(claims, 1); assert.equal(client.warnings.size, 0);
+});
+
+it("cancels a delayed bicycle investigation with the search and never grants permission from cancellation", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const n = network("b21"), id = [...n.edges.keys()][0];
+  n.edges.get(id)!.leg.bicycleEvidence!.permission = "unknown";
+  const controller = new AbortController();
+  let providerSignal: AbortSignal | undefined;
+  const client = new OjpClient(controller.signal, async (_url, init) => {
+    providerSignal = init!.signal!;
+    return new Promise((_resolve, reject) => providerSignal!.addEventListener("abort", () => reject(providerSignal!.reason), { once: true }));
+  });
+  const task = client.investigateBicycles(n, () => true);
+  const rejected = assert.rejects(task, { name: "AbortError" });
+  await new Promise(resolve => setImmediate(resolve));
+  t.mock.timers.tick(5000); controller.abort(); await rejected;
+  assert.equal(providerSignal!.aborted, true);
+  assert.equal(bicyclePermission(n.edges.get(id)!.leg), "uncertain");
+});
+
+it("keeps an unanswered bicycle investigation bounded by the existing endpoint timeout", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const n = network("b21"), id = [...n.edges.keys()][0];
+  n.edges.get(id)!.leg.bicycleEvidence!.permission = "unknown";
+  let providerSignal: AbortSignal | undefined;
+  const client = new OjpClient(new AbortController().signal, async (_url, init) => {
+    providerSignal = init!.signal!;
+    return new Promise((_resolve, reject) => providerSignal!.addEventListener("abort", () => reject(providerSignal!.reason), { once: true }));
+  });
+  const task = client.investigateBicycles(n, () => true);
+  await new Promise(resolve => setImmediate(resolve));
+  t.mock.timers.tick(35_000); await task;
+  assert.equal(providerSignal!.aborted, true);
+  assert.equal(bicyclePermission(n.edges.get(id)!.leg), "uncertain");
+  assert.match([...client.warnings].join(" "), /unavailable/);
+});

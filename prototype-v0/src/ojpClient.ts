@@ -84,7 +84,10 @@ export class OjpClient {
       if (!claim(1)) return;
       this.investigations.add(key);
       try {
-        const details = await fetchJson<OjpDetails>("/api/ojp/tripinfo", this.signal, 12_000, this.fetcher,
+        // The endpoint may queue and enrich the exact service. Use the same
+        // envelope as selected-service checks; the search signal still owns
+        // cancellation and the existing request count stays binding.
+        const details = await fetchJson<OjpDetails>("/api/ojp/tripinfo", this.signal, 35_000, this.fetcher,
           { method: "POST", headers: { "Content-Type": "application/json" }, body: key });
         if (!details.rule || !details.checked) throw new Error("Invalid service details");
         const updated = applyRealtimeService(leg, details);

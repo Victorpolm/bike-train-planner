@@ -1,5 +1,11 @@
 # Re.route — project state
 
+## 1 December 2026 — Zürich–Laax cycling and B81 reliability
+
+**Published:** owner-private Site **v122**, source `a70f7c9b8a421800b89316845056229dbb204bd3`, at 14:01:48 Europe/Zurich. The matching source/build publication succeeded.
+
+Two v121 searches reproduced missing cycling and cold/warm-dependent B81 permission for the same Marcau section. The Site now coordinates BRouter HTTP/body work and spends Commuter's existing bicycle-investigation budget on current/prospective recommendations. The compatible main backport adds shared BRouter ownership and the existing 35-second investigation envelope, without importing the newer exact-section scheduler. Both changed-client live searches retained the full 144.590 km cycling comparison and confirmed the selected B81 sections; space availability remains unknown. All 1,343 Site tests, 810 main tests and production builds pass. [Detailed evidence, publication and limits](ZURICH_LAAX_RELIABILITY_2026-12-01.md). The complete Site application import remains the separate draft PR #3.
+
 ## 26 November 2026 — bicycle status changes only at explicit stops
 
 Bicycle possession is constant by default, including ordinary intermediate visits. Pick up/Leave actions are visible, ordered stops; cycling placement and carriage willingness no longer imply parking or availability. The request, per-leg rules/fares, saved plans and navigation use the same status. [Current contract and verification](BICYCLE_STOP_ACTIONS_2026-11-26.md). This replaces historical implicit-custody descriptions below. The repository prototype passes **801 tests** and its production build; private Site **v106** passes **1,051 tests**, 51 rendered panels and production builds. The same feature is implemented separately in both source versions, preserving their existing work.

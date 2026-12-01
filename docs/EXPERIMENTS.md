@@ -1,5 +1,9 @@
 # Experiments and golden journeys
 
+## 2026-12-01 — Zürich–Laax cycling requests and exact B81 evidence
+
+Two actual 13:45 Swiss searches reproduced v121's missing complete cycling path and unknown/confirmed variation for the same B81 Marcau section. Two changed-client repetitions retain the 144.590 km comparison and confirm both displayed B81 sections, subject to space. Deterministic Site cases cover cold/warm cycling readiness, the four-call proof budget, confirmed-only recovery, bans and reservation contenders. Both source versions test shared BRouter body ownership, queued cancellation/expiry, independent clients and delayed OJP evidence under parent cancellation. Main passes 810 tests and its build; Site passes 1,343 and its builds. Live timings remain uncontrolled observations, and interactive phone/browser acceptance is unverified. [Inputs, results, sources and limits](ZURICH_LAAX_RELIABILITY_2026-12-01.md).
+
 ## 2026-11-26 — explicit pickup/leave stop regressions
 
 Synthetic golden journeys cover unchanged possession at ordinary stops; no automatic parking when carriage is disabled; passenger-only travel without a bike; ride → Leave → prohibited-bicycle passenger bus → Pick up → bicycle-compatible train; action order and final status; resource-preserving prefixes; arrive-by timing; exact action locations; save/replan confirmation; and reversal. These are deterministic correctness fixtures, not new live-provider or field observations. [Full contract and verification](BICYCLE_STOP_ACTIONS_2026-11-26.md).

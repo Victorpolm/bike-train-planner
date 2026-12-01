@@ -1,0 +1,1008 @@
+{
+  "query": {
+    "id": "zurich-laax-1345-first",
+    "from": {
+      "lat": 47.3781762,
+      "lon": 8.54021154,
+      "label": "Z\u00fcrich HB",
+      "stopId": "8503000",
+      "kind": "train"
+    },
+    "to": {
+      "label": "Laax GR, posta",
+      "stopId": "8509786",
+      "lat": 46.806492,
+      "lon": 9.258086,
+      "kind": "bus"
+    },
+    "start": "2026-12-01T13:45:00+01:00",
+    "mode": "baseline",
+    "options": {
+      "cyclingPosition": "anywhere",
+      "takeBikeOnTransit": true,
+      "maxWalkingMinutes": "unlimited",
+      "maxCyclingTransfers": 2,
+      "maxBikeMinutes": 30,
+      "maxAccessMinutes": 30,
+      "maxEgressMinutes": 30,
+      "maxIntermediateMinutes": 30,
+      "maxBoardings": 4,
+      "horizonMinutes": 1440,
+      "boardingMinutes": 3,
+      "extraTimeMinutes": 60,
+      "endpointPreference": "none",
+      "busPreference": "include-unknown",
+      "hills": {
+        "mode": "none",
+        "maxUphillPercent": 6,
+        "extraMinutes": 15
+      },
+      "climbOptimization": false,
+      "cyclingPace": {
+        "flatSpeedKmh": 25,
+        "electricAssist": false
+      },
+      "cyclingRoutePreference": "simplest",
+      "bicycleScope": "allow-uncertain",
+      "objectives": [
+        "fastest",
+        "less-effort"
+      ],
+      "bicycleAtOrigin": true,
+      "recommendationStyle": "commuter"
+    },
+    "acquisitionDepth": "initial"
+  },
+  "runs": [
+    {
+      "phase": "baseline",
+      "id": "zurich-laax-1345-first",
+      "captureSha256": "1d4796b6718d7d7164be36a72526b8c3972ab72dbaed247fd2cafdbf512fba3c",
+      "capturedAt": "2026-12-01T12:49:56.806Z",
+      "status": "routes_returned_limited",
+      "measured": {
+        "planWallMs": 90021.465035,
+        "firstResultMs": 5368.285610000001,
+        "firstTransitMs": 5367.721056,
+        "firstBikeOnlyMs": null,
+        "firstRetainedMixedMs": 14322.502568999998,
+        "firstDisplayedMixedMs": 14880.435791000002,
+        "requests": 48,
+        "requestErrors": 3,
+        "cumulativeBatchRequests": 48,
+        "stillPendingAfterAbort": 0
+      },
+      "cycling": {
+        "status": "unavailable",
+        "result": null
+      },
+      "selected": [
+        {
+          "categories": [
+            "Fastest"
+          ],
+          "arrival": "2026-12-01T15:17:00.000Z",
+          "metrics": {
+            "ascent": 9,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 132,
+            "leave": -1796130300000,
+            "bike": 2.1120436760923007,
+            "walk": 3.8879563239076993,
+            "active": 6,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 3
+          },
+          "transit": [
+            {
+              "service": "IC3",
+              "from": "Z\u00fcrich HB",
+              "to": "Chur",
+              "departure": "2026-12-01T13:07:00.000Z",
+              "arrival": "2026-12-01T14:22:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            },
+            {
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, Marcau",
+              "departure": "2026-12-01T14:28:00.000Z",
+              "arrival": "2026-12-01T15:14:00.000Z",
+              "permission": "uncertain",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "unassessed"
+            }
+          ]
+        },
+        {
+          "categories": [
+            "Less effort with transit"
+          ],
+          "arrival": "2026-12-01T15:18:00.000Z",
+          "metrics": {
+            "ascent": 0,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 133,
+            "leave": -1796130300000,
+            "bike": 0,
+            "walk": 3,
+            "active": 3,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 0
+          },
+          "transit": [
+            {
+              "service": "IC3",
+              "from": "Z\u00fcrich HB",
+              "to": "Chur",
+              "departure": "2026-12-01T13:07:00.000Z",
+              "arrival": "2026-12-01T14:22:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            },
+            {
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, posta",
+              "departure": "2026-12-01T14:28:00.000Z",
+              "arrival": "2026-12-01T15:18:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            }
+          ]
+        }
+      ],
+      "bicycleRequests": [
+        {
+          "index": 2,
+          "durationMs": 3706.694249,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "8509786",
+              "name": "Laax GR, posta",
+              "lat": 46.806492,
+              "lon": 9.258086
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 4,
+          "durationMs": 654.7754569999997,
+          "status": 200,
+          "body": {
+            "journeyRef": "ch:1:sjyid:100602:5197e99d-92f2-4cea-b229-f0f2294bcce1",
+            "operatingDay": "2026-12-01",
+            "fromRef": "ch:1:sloid:75112:0:478424",
+            "toRef": "ch:1:sloid:9786:0:710832",
+            "departure": "2026-12-01T14:28:00.000Z",
+            "arrival": "2026-12-01T15:18:00.000Z"
+          }
+        },
+        {
+          "index": 6,
+          "durationMs": 1646.8209459999998,
+          "status": 200,
+          "body": {
+            "journeyRef": "ch:1:sjyid:100602:483e62a5-e3cd-4b9b-b000-a18075eb0d58",
+            "operatingDay": "2026-12-01",
+            "fromRef": "ch:1:sloid:75112:0:90551",
+            "toRef": "ch:1:sloid:9786:0:118185",
+            "departure": "2026-12-01T14:57:00.000Z",
+            "arrival": "2026-12-01T15:44:00.000Z"
+          }
+        },
+        {
+          "index": 7,
+          "durationMs": 1375.7116490000008,
+          "status": 200,
+          "body": {
+            "journeyRef": "ch:1:sjyid:100602:07920443-1bbb-4a86-9329-b9dc2efd56a3",
+            "operatingDay": "2026-12-01",
+            "fromRef": "ch:1:sloid:75112:0:90551",
+            "toRef": "ch:1:sloid:9786:0:710832",
+            "departure": "2026-12-01T15:27:00.000Z",
+            "arrival": "2026-12-01T16:10:00.000Z"
+          }
+        },
+        {
+          "index": 8,
+          "durationMs": 1621.1342459999978,
+          "status": 200,
+          "body": {
+            "journeyRef": "ch:1:sjyid:100602:3eb7e87d-07e5-4b05-9fcb-fc4657b85edb",
+            "operatingDay": "2026-12-01",
+            "fromRef": "ch:1:sloid:75112:0:90551",
+            "toRef": "ch:1:sloid:9786:0:118185",
+            "departure": "2026-12-01T15:57:00.000Z",
+            "arrival": "2026-12-01T16:44:00.000Z"
+          }
+        },
+        {
+          "index": 13,
+          "durationMs": 3630.9194609999977,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "ch:1:sloid:9000",
+              "name": "Chur",
+              "lat": 46.85354,
+              "lon": 9.52866
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 20,
+          "durationMs": 2984.4797830000025,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "ch:1:sloid:9002",
+              "name": "Landquart",
+              "lat": 46.96559,
+              "lon": 9.55422
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 47,
+          "durationMs": 2737.733546000003,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503446",
+              "name": "Z\u00fcrich Landesmuseum (See)",
+              "lat": 47.379046,
+              "lon": 8.541577
+            },
+            "to": {
+              "id": "8509786",
+              "name": "Laax GR, posta",
+              "lat": 46.806506,
+              "lon": 9.2581
+            },
+            "departure": "2026-12-01T12:47:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "baseline",
+      "id": "zurich-laax-1345-repeat",
+      "captureSha256": "c60839b173affe7d31102a6e49ad37cfe16a6475f63fd29fdb88ffa92614bc19",
+      "capturedAt": "2026-12-01T12:51:27.086Z",
+      "status": "routes_returned",
+      "measured": {
+        "planWallMs": 23161.853482000006,
+        "firstResultMs": 2566.6476050000056,
+        "firstTransitMs": 2566.303025000001,
+        "firstBikeOnlyMs": null,
+        "firstRetainedMixedMs": 2582.974919,
+        "firstDisplayedMixedMs": 2583.0875150000065,
+        "requests": 14,
+        "requestErrors": 2,
+        "cumulativeBatchRequests": 62,
+        "stillPendingAfterAbort": 0
+      },
+      "cycling": {
+        "status": "unavailable",
+        "result": null
+      },
+      "selected": [
+        {
+          "categories": [
+            "Fastest"
+          ],
+          "arrival": "2026-12-01T15:17:00.000Z",
+          "metrics": {
+            "ascent": 9,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 132,
+            "leave": -1796130300000,
+            "bike": 2.1120436760923007,
+            "walk": 3.8879563239076993,
+            "active": 6,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 3
+          },
+          "transit": [
+            {
+              "service": "IC3",
+              "from": "Z\u00fcrich HB",
+              "to": "Chur",
+              "departure": "2026-12-01T13:07:00.000Z",
+              "arrival": "2026-12-01T14:22:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            },
+            {
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, Marcau",
+              "departure": "2026-12-01T14:28:00.000Z",
+              "arrival": "2026-12-01T15:14:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            }
+          ]
+        },
+        {
+          "categories": [
+            "Less effort with transit"
+          ],
+          "arrival": "2026-12-01T15:18:00.000Z",
+          "metrics": {
+            "ascent": 0,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 133,
+            "leave": -1796130300000,
+            "bike": 0,
+            "walk": 3,
+            "active": 3,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 0
+          },
+          "transit": [
+            {
+              "service": "IC3",
+              "from": "Z\u00fcrich HB",
+              "to": "Chur",
+              "departure": "2026-12-01T13:07:00.000Z",
+              "arrival": "2026-12-01T14:22:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            },
+            {
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, posta",
+              "departure": "2026-12-01T14:28:00.000Z",
+              "arrival": "2026-12-01T15:18:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            }
+          ]
+        }
+      ],
+      "bicycleRequests": [
+        {
+          "index": 2,
+          "durationMs": 2500.244697000002,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "8509786",
+              "name": "Laax GR, posta",
+              "lat": 46.806492,
+              "lon": 9.258086
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 4,
+          "durationMs": 1247.643744999994,
+          "status": 200,
+          "body": {
+            "journeyRef": "ch:1:sjyid:100602:5197e99d-92f2-4cea-b229-f0f2294bcce1",
+            "operatingDay": "2026-12-01",
+            "fromRef": "ch:1:sloid:75112:0:478424",
+            "toRef": "ch:1:sloid:9786:0:710832",
+            "departure": "2026-12-01T14:28:00.000Z",
+            "arrival": "2026-12-01T15:18:00.000Z"
+          }
+        },
+        {
+          "index": 5,
+          "durationMs": 9784.535053,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "ch:1:sloid:9000",
+              "name": "Chur",
+              "lat": 46.85354,
+              "lon": 9.52866
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 6,
+          "durationMs": 3563.6499380000023,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "ch:1:sloid:75112",
+              "name": "Chur, Postautostation",
+              "lat": 46.85293,
+              "lon": 9.52769
+            },
+            "to": {
+              "id": "ch:1:sloid:74683",
+              "name": "Laax GR, Marcau",
+              "lat": 46.8123,
+              "lon": 9.26283
+            },
+            "departure": "2026-12-01T14:28:00.000Z"
+          }
+        },
+        {
+          "index": 8,
+          "durationMs": 2708.9289439999993,
+          "status": 200,
+          "body": {
+            "journeyRef": "ch:1:sjyid:100602:483e62a5-e3cd-4b9b-b000-a18075eb0d58",
+            "operatingDay": "2026-12-01",
+            "fromRef": "ch:1:sloid:75112:0:90551",
+            "toRef": "ch:1:sloid:9786:0:118185",
+            "departure": "2026-12-01T14:57:00.000Z",
+            "arrival": "2026-12-01T15:44:00.000Z"
+          }
+        },
+        {
+          "index": 9,
+          "durationMs": 3052.956812999997,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "ch:1:sloid:9002",
+              "name": "Landquart",
+              "lat": 46.96559,
+              "lon": 9.55422
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "fixed",
+      "id": "zurich-laax-1345-first",
+      "captureSha256": "cf55c8f7d5192081fbbc5bc8c8d6e4f0042d0d34b9798b06130236053e65596f",
+      "capturedAt": "2026-12-01T12:55:44.821Z",
+      "status": "routes_returned",
+      "measured": {
+        "planWallMs": 53093.029624999996,
+        "firstResultMs": 6053.211707000002,
+        "firstTransitMs": 6052.647814,
+        "firstBikeOnlyMs": 9111.65657,
+        "firstRetainedMixedMs": 9382.080818000002,
+        "firstDisplayedMixedMs": 19588.441064,
+        "requests": 20,
+        "requestErrors": 0,
+        "cumulativeBatchRequests": 20,
+        "stillPendingAfterAbort": 0
+      },
+      "cycling": {
+        "status": "ready",
+        "result": {
+          "distanceKm": 144.59,
+          "minutes": 422,
+          "departure": "2026-12-01T12:45:00.000Z",
+          "arrival": "2026-12-01T19:47:00.000Z",
+          "outsideTimeWindow": false,
+          "routeCount": 1
+        }
+      },
+      "selected": [
+        {
+          "categories": [
+            "Fastest"
+          ],
+          "arrival": "2026-12-01T15:17:00.000Z",
+          "metrics": {
+            "ascent": 9,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 132,
+            "leave": -1796130300000,
+            "bike": 2.1120436760923007,
+            "walk": 3.8879563239076993,
+            "active": 6,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 3
+          },
+          "transit": [
+            {
+              "service": "IC3",
+              "from": "Z\u00fcrich HB",
+              "to": "Chur",
+              "departure": "2026-12-01T13:07:00.000Z",
+              "arrival": "2026-12-01T14:22:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            },
+            {
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, Marcau",
+              "departure": "2026-12-01T14:28:00.000Z",
+              "arrival": "2026-12-01T15:14:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            }
+          ]
+        },
+        {
+          "categories": [
+            "Less effort with transit"
+          ],
+          "arrival": "2026-12-01T15:18:00.000Z",
+          "metrics": {
+            "ascent": 0,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 133,
+            "leave": -1796130300000,
+            "bike": 0,
+            "walk": 3,
+            "active": 3,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 0
+          },
+          "transit": [
+            {
+              "service": "IC3",
+              "from": "Z\u00fcrich HB",
+              "to": "Chur",
+              "departure": "2026-12-01T13:07:00.000Z",
+              "arrival": "2026-12-01T14:22:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            },
+            {
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, posta",
+              "departure": "2026-12-01T14:28:00.000Z",
+              "arrival": "2026-12-01T15:18:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            }
+          ]
+        }
+      ],
+      "bicycleRequests": [
+        {
+          "index": 2,
+          "durationMs": 5969.043573000001,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "8509786",
+              "name": "Laax GR, posta",
+              "lat": 46.806492,
+              "lon": 9.258086
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 4,
+          "durationMs": 2332.4602129999985,
+          "status": 200,
+          "body": {
+            "journeyRef": "ch:1:sjyid:100602:5197e99d-92f2-4cea-b229-f0f2294bcce1",
+            "operatingDay": "2026-12-01",
+            "fromRef": "ch:1:sloid:75112:0:478424",
+            "toRef": "ch:1:sloid:9786:0:710832",
+            "departure": "2026-12-01T14:28:00.000Z",
+            "arrival": "2026-12-01T15:18:00.000Z"
+          }
+        },
+        {
+          "index": 11,
+          "durationMs": 7126.734564000002,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "ch:1:sloid:75112",
+              "name": "Chur, Postautostation",
+              "lat": 46.85293,
+              "lon": 9.52769
+            },
+            "to": {
+              "id": "ch:1:sloid:74683",
+              "name": "Laax GR, Marcau",
+              "lat": 46.8123,
+              "lon": 9.26283
+            },
+            "departure": "2026-12-01T14:28:00.000Z"
+          }
+        },
+        {
+          "index": 12,
+          "durationMs": 9774.419750999998,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "ch:1:sloid:9000",
+              "name": "Chur",
+              "lat": 46.85354,
+              "lon": 9.52866
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 17,
+          "durationMs": 2505.9156930000026,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "ch:1:sloid:9002",
+              "name": "Landquart",
+              "lat": 46.96559,
+              "lon": 9.55422
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "fixed",
+      "id": "zurich-laax-1345-repeat",
+      "captureSha256": "9001c7481353b86ad97b3d3a00b149c5a83ae06ef62e4ce8b4c63d0c4d178827",
+      "capturedAt": "2026-12-01T12:56:38.209Z",
+      "status": "routes_returned",
+      "measured": {
+        "planWallMs": 30108.134994,
+        "firstResultMs": 16.21273800000199,
+        "firstTransitMs": 9662.821625999997,
+        "firstBikeOnlyMs": 16.21235799999704,
+        "firstRetainedMixedMs": 9694.554396999993,
+        "firstDisplayedMixedMs": 9694.733212,
+        "requests": 9,
+        "requestErrors": 0,
+        "cumulativeBatchRequests": 29,
+        "stillPendingAfterAbort": 0
+      },
+      "cycling": {
+        "status": "ready",
+        "result": {
+          "distanceKm": 144.59,
+          "minutes": 422,
+          "departure": "2026-12-01T12:45:00.000Z",
+          "arrival": "2026-12-01T19:47:00.000Z",
+          "outsideTimeWindow": false,
+          "routeCount": 1
+        }
+      },
+      "selected": [
+        {
+          "categories": [
+            "Fastest"
+          ],
+          "arrival": "2026-12-01T15:17:00.000Z",
+          "metrics": {
+            "ascent": 9,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 132,
+            "leave": -1796130300000,
+            "bike": 2.1120436760923007,
+            "walk": 3.8879563239076993,
+            "active": 6,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 3
+          },
+          "transit": [
+            {
+              "service": "IC3",
+              "from": "Z\u00fcrich HB",
+              "to": "Chur",
+              "departure": "2026-12-01T13:07:00.000Z",
+              "arrival": "2026-12-01T14:22:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            },
+            {
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, Marcau",
+              "departure": "2026-12-01T14:28:00.000Z",
+              "arrival": "2026-12-01T15:14:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            }
+          ]
+        },
+        {
+          "categories": [
+            "Less effort with transit"
+          ],
+          "arrival": "2026-12-01T15:18:00.000Z",
+          "metrics": {
+            "ascent": 0,
+            "steepM": 0,
+            "excessM": 0,
+            "time": 133,
+            "leave": -1796130300000,
+            "bike": 0,
+            "walk": 3,
+            "active": 3,
+            "start": 0,
+            "end": 0,
+            "middle": 0,
+            "boardings": 2,
+            "activeStart": 0,
+            "activeEnd": 0
+          },
+          "transit": [
+            {
+              "service": "IC3",
+              "from": "Z\u00fcrich HB",
+              "to": "Chur",
+              "departure": "2026-12-01T13:07:00.000Z",
+              "arrival": "2026-12-01T14:22:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            },
+            {
+              "service": "B 81",
+              "from": "Chur, Postautostation",
+              "to": "Laax GR, posta",
+              "departure": "2026-12-01T14:28:00.000Z",
+              "arrival": "2026-12-01T15:18:00.000Z",
+              "permission": "confirmed",
+              "reservation": "not-required",
+              "subjectToSpace": true,
+              "capacityAvailability": "unknown",
+              "basis": "ojp-filter"
+            }
+          ]
+        }
+      ],
+      "bicycleRequests": [
+        {
+          "index": 1,
+          "durationMs": 9529.691238,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "8509786",
+              "name": "Laax GR, posta",
+              "lat": 46.806492,
+              "lon": 9.258086
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 3,
+          "durationMs": 882.652025000003,
+          "status": 200,
+          "body": {
+            "journeyRef": "ch:1:sjyid:100602:5197e99d-92f2-4cea-b229-f0f2294bcce1",
+            "operatingDay": "2026-12-01",
+            "fromRef": "ch:1:sloid:75112:0:478424",
+            "toRef": "ch:1:sloid:9786:0:710832",
+            "departure": "2026-12-01T14:28:00.000Z",
+            "arrival": "2026-12-01T15:18:00.000Z"
+          }
+        },
+        {
+          "index": 4,
+          "durationMs": 7645.607724000001,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "ch:1:sloid:9000",
+              "name": "Chur",
+              "lat": 46.85354,
+              "lon": 9.52866
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        },
+        {
+          "index": 5,
+          "durationMs": 3728.3817090000084,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "ch:1:sloid:75112",
+              "name": "Chur, Postautostation",
+              "lat": 46.85293,
+              "lon": 9.52769
+            },
+            "to": {
+              "id": "ch:1:sloid:74683",
+              "name": "Laax GR, Marcau",
+              "lat": 46.8123,
+              "lon": 9.26283
+            },
+            "departure": "2026-12-01T14:28:00.000Z"
+          }
+        },
+        {
+          "index": 6,
+          "durationMs": 3183.0058500000014,
+          "status": 200,
+          "body": {
+            "from": {
+              "id": "8503000",
+              "name": "Z\u00fcrich HB",
+              "lat": 47.3781762,
+              "lon": 8.54021154
+            },
+            "to": {
+              "id": "ch:1:sloid:9002",
+              "name": "Landquart",
+              "lat": 46.96559,
+              "lon": 9.55422
+            },
+            "departure": "2026-12-01T12:45:00.000Z"
+          }
+        }
+      ]
+    }
+  ],
+  "qualification": "Sequential live headless observations using frozen v121/current source and existing production APIs. Within each pair process caches are retained; server/provider caches and load are uncontrolled. Timings exclude page bootstrap/rendering and are not causal speedup estimates.",
+  "baseSiteCommit": "610b68d1659ab50aa4c4559a7fe59969dbe8326e",
+  "sourceFiles": [
+    {
+      "path": "src/api.ts",
+      "sha256": "47d93c1fd2197e459301f5a61504bd085b141416c8f27ad9ab7627058cb89fdf"
+    },
+    {
+      "path": "src/ojpClient.ts",
+      "sha256": "624fd5a63c0b010022fc1c77f63fdeac44a6a57884f39e547889f4f2c25b0c5d"
+    },
+    {
+      "path": "src/cyclingClient.ts",
+      "sha256": "90837e67ff125d412c4b79c28810cde68de82c1e4b783943cc3978ee1ee495d1"
+    },
+    {
+      "path": "src/brouterRequest.ts",
+      "sha256": "ca17b72131cd3415beee04f58fc360f8ad7837c7d73c15127f1518801b79fa36"
+    }
+  ]
+}
