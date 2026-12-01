@@ -39,7 +39,7 @@
     "application_modified_from_base": 153,
     "application_deleted_from_base": 0,
     "source_files_deferred": 731,
-    "preserved_repository_files": 175,
+    "preserved_repository_files": 174,
     "preservation_artifacts": 19,
     "intentional_source_formatting": 2,
     "intentional_source_export_cleanup": 4
@@ -7799,13 +7799,13 @@
     },
     {
       "destination_path": "AGENTS.md",
-      "destination_sha256": "1a8d36a11d8f4a3054d4e542c1bef2ca05542556b1a92e2f7904bdbf5a106453",
-      "destination_blob_sha1": "fcdb9b9cc3c343f66bc9271c35644bcd971d9195",
+      "destination_sha256": "5dd1d9f4e23041e288e99601978f4e1af0761e41b429becd77c9ae9b8f88e755",
+      "destination_blob_sha1": "9e37d53298ef5bcc8848107cb7923173aadf668d",
       "destination_mode": "100644",
-      "size_bytes": 2444,
+      "size_bytes": 2639,
       "base_blob_sha1": "fcdb9b9cc3c343f66bc9271c35644bcd971d9195",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
+      "disposition": "documentation-cleanup",
+      "reason": "Record the current-summary maintenance rule; access and permission instructions are unchanged."
     },
     {
       "destination_path": "CHATGPT_PROJECT_SETTING.md",
@@ -7829,23 +7829,13 @@
     },
     {
       "destination_path": "README.md",
-      "destination_sha256": "ed41ebaffbbe57df94b436025da798c2d0d4a34d75b6f21818d1e8b70ec3c3eb",
-      "destination_blob_sha1": "2a2dcc96a87a02ecaf1a0139aaff10173143f28a",
+      "destination_sha256": "3eab256f1814daaee381171b72e24c724b3ffd102ab5c3f18b7729601b4651fb",
+      "destination_blob_sha1": "6340243b784ed551b636400e9edaf73deac52568",
       "destination_mode": "100644",
-      "size_bytes": 30255,
+      "size_bytes": 3827,
       "base_blob_sha1": "2a2dcc96a87a02ecaf1a0139aaff10173143f28a",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
-    },
-    {
-      "destination_path": "Transfer in station.zip",
-      "destination_sha256": "170cbc1648b12b8f6adf51200c7cef80b56726a522671327f48ee8c584c1bc22",
-      "destination_blob_sha1": "61372cb23aa04f7ca33ffdf8ce1bb2ee7a9c5f15",
-      "destination_mode": "100644",
-      "size_bytes": 9064865,
-      "base_blob_sha1": "61372cb23aa04f7ca33ffdf8ce1bb2ee7a9c5f15",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
+      "disposition": "documentation-cleanup",
+      "reason": "Replace repeated release chronology with a current project entry point and task-oriented references."
     },
     {
       "destination_path": "data/transfers/2026-20261125.json",
@@ -8079,13 +8069,13 @@
     },
     {
       "destination_path": "docs/DECISIONS.md",
-      "destination_sha256": "b6a7d629845a30419fd5e70b32ec33d5aa857d906ba169cb3712d79e68a32226",
-      "destination_blob_sha1": "a161badec04d90534661e5f18ecc7d0f86f43a00",
+      "destination_sha256": "74be961c9e2174faaf2bf31c197aecf87b4421d585e60e144037d51573cb2fb7",
+      "destination_blob_sha1": "af3002a779fcc261bddaee26e33b9e4d7d33928c",
       "destination_mode": "100644",
-      "size_bytes": 127629,
+      "size_bytes": 8842,
       "base_blob_sha1": "a161badec04d90534661e5f18ecc7d0f86f43a00",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
+      "disposition": "documentation-cleanup",
+      "reason": "Condense active decisions and explicit supersessions; link the immutable prior journal and detailed evidence."
     },
     {
       "destination_path": "docs/EXPERIMENTS.md",
@@ -8149,13 +8139,13 @@
     },
     {
       "destination_path": "docs/FARES_PROFILES_AND_MONITORING_2026-10-11.md",
-      "destination_sha256": "b89dbac624169b3a9e6ba932209c634b6ed0fb7ede83c0121fc47b8db50832a0",
-      "destination_blob_sha1": "f0c52fd2466baf5365081eb5b96b3301c6518777",
+      "destination_sha256": "b48bacb8c0cacab09c03105d29d3ea8e4794f41a134246380d72dc5b7525a46c",
+      "destination_blob_sha1": "c50ef7d246c206cb7a39881289b2a834a9f66c8d",
       "destination_mode": "100644",
-      "size_bytes": 13987,
+      "size_bytes": 14010,
       "base_blob_sha1": "f0c52fd2466baf5365081eb5b96b3301c6518777",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
+      "disposition": "documentation-cleanup",
+      "reason": "Point the raw canary response to the byte-identical retained application fixture."
     },
     {
       "destination_path": "docs/FIRST_PROTOTYPE.md",
@@ -8499,13 +8489,13 @@
     },
     {
       "destination_path": "docs/PROJECT_STATE.md",
-      "destination_sha256": "1eb4d24020a404fccf63b02e61933f58375d000680d5416c34767aeb3ea2931e",
-      "destination_blob_sha1": "aff35324eeb498c5d694af8e32193760462708a0",
+      "destination_sha256": "4351bad19f7506898f9a42403022b9258ba0cc64b3f791140038d4f6b001b398",
+      "destination_blob_sha1": "9397861d442cde3894eb5ba49dec46ef66df9c28",
       "destination_mode": "100644",
-      "size_bytes": 45938,
+      "size_bytes": 6478,
       "base_blob_sha1": "aff35324eeb498c5d694af8e32193760462708a0",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
+      "disposition": "documentation-cleanup",
+      "reason": "Summarize current branch, source, CI and open work without duplicating historical release notes."
     },
     {
       "destination_path": "docs/PUBLIC_TRANSPORT_RELIABILITY_2026-10-11.md",
@@ -8536,6 +8526,16 @@
       "base_blob_sha1": "09d125a5654afa51044f0979a525d265c754221e",
       "disposition": "preserved-unchanged",
       "reason": "Pre-existing repository-level work retained outside application import"
+    },
+    {
+      "destination_path": "docs/REPOSITORY_HISTORY.md",
+      "destination_sha256": "6d5b70762322d3f294b88f72cec18deba66176dc84d23c41b0d825825f8f44b2",
+      "destination_blob_sha1": "7f72f0c592e03c5ecf1ba6c969e52780f4d7d70f",
+      "size_bytes": 2504,
+      "destination_mode": "100644",
+      "base_blob_sha1": null,
+      "disposition": "added-documentation",
+      "reason": "Compact guide to immutable prior documents, removed input hashes, recovery and retained canonical/runtime material."
     },
     {
       "destination_path": "docs/RESEARCH_LOG.md",
@@ -8639,23 +8639,23 @@
     },
     {
       "destination_path": "docs/STATION_TRANSFER_INTAKE_2026-10-06.md",
-      "destination_sha256": "c90229c33679088441078b22e452263897345c72ce8a88066963230f9cd811f2",
-      "destination_blob_sha1": "5b528eed07bcafcd04c96e8c9a33f6d5be64328b",
+      "destination_sha256": "ce1c1d53f81ca7e7d926747b7addfc3896410bcd33c032f6b67ae7fe734a76f7",
+      "destination_blob_sha1": "b396c89ccdff40e1bff40134be799cd59a4b46b7",
       "destination_mode": "100644",
-      "size_bytes": 4468,
+      "size_bytes": 4759,
       "base_blob_sha1": "5b528eed07bcafcd04c96e8c9a33f6d5be64328b",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
+      "disposition": "documentation-cleanup",
+      "reason": "Add recovery location for the historical source ZIP without altering intake evidence."
     },
     {
       "destination_path": "docs/STATION_TRANSFER_RUNTIME_2026-10-06.md",
-      "destination_sha256": "3ebea663598f0f20cba46a40304947de610614246e69287619af3db6c74944e0",
-      "destination_blob_sha1": "fef864811d4982d341affbb98550ddd4ad886481",
+      "destination_sha256": "9be6fd6a59c50592d7652e5f93a860fce643fe99a372a89bf5c1e5cf5366e484",
+      "destination_blob_sha1": "52d955ba89336a40f2d1af77e37adcb8555b0c60",
       "destination_mode": "100644",
-      "size_bytes": 9491,
+      "size_bytes": 9994,
       "base_blob_sha1": "fef864811d4982d341affbb98550ddd4ad886481",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
+      "disposition": "documentation-cleanup",
+      "reason": "Use Git recovery for the historical ZIP in source references and rebuild commands."
     },
     {
       "destination_path": "docs/SWISSTOPO_AND_FARES_2026-09-27.md",
@@ -9209,23 +9209,13 @@
     },
     {
       "destination_path": "docs/fixtures/ojp-canary-2026-10-11.README.md",
-      "destination_sha256": "c23e18e3b392a2474a49409b8188a7d48ec51d0d8c80e8b1198f42095cba6608",
-      "destination_blob_sha1": "23bea1e67d7c6a9b2b29b0befc2a0caf5338b510",
+      "destination_sha256": "46f074c3bbbe0da5c4ca8ffb24dc1c6f38458742fabe7886e18d7cfb581504c3",
+      "destination_blob_sha1": "7933b5722e8bb233e493ca56aa8c4d9bd530d93f",
       "destination_mode": "100644",
-      "size_bytes": 943,
+      "size_bytes": 1240,
       "base_blob_sha1": "23bea1e67d7c6a9b2b29b0befc2a0caf5338b510",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
-    },
-    {
-      "destination_path": "docs/fixtures/ojp-canary-2026-10-11.xml",
-      "destination_sha256": "380fc6480b9321402f11513155dc5c0a249222b2341b002fa7c9190f4c1971a7",
-      "destination_blob_sha1": "e85d4538a43e84b3286166f29e752e54629a9647",
-      "destination_mode": "100644",
-      "size_bytes": 438143,
-      "base_blob_sha1": "e85d4538a43e84b3286166f29e752e54629a9647",
-      "disposition": "preserved-unchanged",
-      "reason": "Pre-existing repository-level work retained outside application import"
+      "disposition": "documentation-cleanup",
+      "reason": "Retain capture provenance and point to the canonical fixture and historical recovery record."
     },
     {
       "destination_path": "docs/fixtures/tpg-ojp-2026-10-12.json",
@@ -9329,13 +9319,13 @@
     },
     {
       "destination_path": "prototype-v0/README.md",
-      "destination_sha256": "fb35540eafce9080d221e382f030291d5bdb8849492021152d469a669b544948",
-      "destination_blob_sha1": "ba0722b3d3175e9b8a458fa38bb45c5dea235c1b",
+      "destination_sha256": "2138841d365085ce695f750c9e5ce5b691fafd5ef0b287c4fddff6e9f3dcc966",
+      "destination_blob_sha1": "9bbe2d3a3e433be8af5e10d69cbe5cc26dd7c680",
       "destination_mode": "100644",
-      "size_bytes": 41523,
+      "size_bytes": 7708,
       "base_blob_sha1": "ba0722b3d3175e9b8a458fa38bb45c5dea235c1b",
-      "disposition": "preserved-unchanged",
-      "reason": "Documentation reconciliation deferred"
+      "disposition": "documentation-cleanup",
+      "reason": "Condense local setup, verification, provider limits and maintenance; preserve operational commands and recovery."
     },
     {
       "destination_path": "prototype-v0/src/bicycleActionRouting.test.ts",
@@ -16227,11 +16217,14 @@
     }
   ],
   "deletion_review": {
-    "deleted_paths": [],
+    "deleted_paths": [
+      "Transfer in station.zip",
+      "docs/fixtures/ojp-canary-2026-10-11.xml"
+    ],
     "destination_only_application_paths": [
       "prototype-v0/src/bicycleActionRouting.test.ts"
     ],
-    "decision": "Keep the sole original GitHub application path absent from Site source. No base files deleted."
+    "decision": "The Part 1 application import deleted no base files. The documentation cleanup intentionally removes only the two redundant repository inputs listed here; no application file is deleted, and the original GitHub-only application regression remains."
   },
   "previous_work": {
     "existing_v118_branch_pr_or_handoff": false,
@@ -16320,7 +16313,7 @@
       "tree_sha": "26ffc9db21676eea913d5b9d2c4c4fa655b04a15",
       "whitespace": "Active import and preservation snapshots pass git diff --check; the exact archived .patch retains standard blank context-line spaces.",
       "source_application_formatted": 2,
-      "tree_check_scope": "tree_sha and github_application_tree_matches_staged_tree retain the historical Part 1 import verification; source-relationship counts include the formatting and unused-export follow-ups.",
+      "tree_check_scope": "tree_sha, github_application_tree_matches_staged_tree and all_base_root_files_preserved retain the historical Part 1 verification. Source-relationship counts include formatting and unused-export follow-ups. The documentation_cleanup record accounts separately for current repository documentation changes and two intentional redundant-input removals.",
       "source_application_export_cleanup": 4
     },
     "credential_literal_scan": {
@@ -16365,16 +16358,16 @@
   },
   "remaining_tasks": {
     "part2": [
-      "Read HANDOFF, verify this manifest, and refresh the existing branch/PR and main; the Knip follow-up started at 650adf5 with the unchanged recorded base.",
-      "The two formatting failures and five Knip findings are resolved locally. Inspect the new PR CI run for the enclosing commit and scope the next task to its first demonstrated failing category.",
-      "Complete full JS/Python tests, presentation checks (including empty-results), and build in later bounded work; retain passing format/Knip gates and diagnose demonstrated failures only.",
+      "Refresh the existing branch/PR and main, verify the current manifest, and preserve later work; no branch recreation or automatic base reconciliation.",
+      "The two formatting failures and five Knip findings are resolved. Automatic PR runs 46472972823 and 46521222001 passed all configured CI gates; inspect CI for the current commit and scope any correction to a demonstrated failing category.",
+      "Use current CI evidence for configured JS/Python, formatting, Knip, presentation and build gates; complete the migration-specific acceptance and CI-coverage reviews below without treating a green pipeline as their completion.",
       "Review the three preservation merges and archived GitHub regression coverage without restoring superseded controls",
       "Verify frozen Zurich-Laax cases and affected bicycle-custody, routing, acquisition, reservation, time-budget and cancellation behavior",
       "Review runtime-index validity, fixture coverage and CI completeness; preserve existing trigger decisions",
       "Update handoff and manifest with corrections and exact verification evidence on this same draft PR"
     ],
     "part3": [
-      "Reconcile README, PROJECT_STATE, DECISIONS, app README, relevant reports/experiments and CI descriptions",
+      "Entry-document condensation and current-state summary are complete in documentation_cleanup. Reconcile remaining relevant reports/experiments and CI descriptions with the imported source and preservation review.",
       "Preserve historical decisions and GitHub-only knowledge; review Site evidence and benchmark material selectively",
       "Perform final review; do not merge or change the deployed Site without the applicable later instruction"
     ]
@@ -16551,8 +16544,197 @@
     },
     "post_push_ci": {
       "workflow": "Test and build",
-      "status": "Pending the automatic PR run for the enclosing commit; observe after the single push.",
-      "stop_condition": "Report the run URL, conclusion and next failing category, then stop without fixing another category or rerunning CI."
+      "status_at_commit_time": "Pending the automatic PR run for the enclosing commit; observe after the single push.",
+      "commit_sha": "8fa647a6a39ec5407f31fb3f1fc85ab407e76115",
+      "run_id": 46472972823,
+      "run_url": "https://github.com/Victorpolm/bike-train-planner/actions/runs/46472972823",
+      "status": "completed",
+      "conclusion": "success",
+      "observed_date": "2026-12-01",
+      "stop_condition": "Report the run URL, conclusion and next failing category, then stop without fixing another category or rerunning CI.",
+      "next_failure": null
     }
+  },
+  "documentation_cleanup": {
+    "recorded_date": "2026-12-01",
+    "starting_head_sha": "fe3366d65286e81d9beed8d65ca4fd0acba6817f",
+    "scope": "Condense current documentation, remove two redundant input copies, preserve Git history and all active runtime/test/source material. No application behavior change, source import, merge, publication or history rewrite.",
+    "intake_ci": {
+      "commit_sha": "fe3366d65286e81d9beed8d65ca4fd0acba6817f",
+      "run_id": 46521222001,
+      "run_url": "https://github.com/Victorpolm/bike-train-planner/actions/runs/46521222001",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "changed_preserved_files_previous_metadata": [
+      {
+        "destination_path": "AGENTS.md",
+        "destination_sha256": "1a8d36a11d8f4a3054d4e542c1bef2ca05542556b1a92e2f7904bdbf5a106453",
+        "destination_blob_sha1": "fcdb9b9cc3c343f66bc9271c35644bcd971d9195",
+        "size_bytes": 2444
+      },
+      {
+        "destination_path": "README.md",
+        "destination_sha256": "ed41ebaffbbe57df94b436025da798c2d0d4a34d75b6f21818d1e8b70ec3c3eb",
+        "destination_blob_sha1": "2a2dcc96a87a02ecaf1a0139aaff10173143f28a",
+        "size_bytes": 30255
+      },
+      {
+        "destination_path": "docs/DECISIONS.md",
+        "destination_sha256": "b6a7d629845a30419fd5e70b32ec33d5aa857d906ba169cb3712d79e68a32226",
+        "destination_blob_sha1": "a161badec04d90534661e5f18ecc7d0f86f43a00",
+        "size_bytes": 127629
+      },
+      {
+        "destination_path": "docs/FARES_PROFILES_AND_MONITORING_2026-10-11.md",
+        "destination_sha256": "b89dbac624169b3a9e6ba932209c634b6ed0fb7ede83c0121fc47b8db50832a0",
+        "destination_blob_sha1": "f0c52fd2466baf5365081eb5b96b3301c6518777",
+        "size_bytes": 13987
+      },
+      {
+        "destination_path": "docs/PROJECT_STATE.md",
+        "destination_sha256": "1eb4d24020a404fccf63b02e61933f58375d000680d5416c34767aeb3ea2931e",
+        "destination_blob_sha1": "aff35324eeb498c5d694af8e32193760462708a0",
+        "size_bytes": 45938
+      },
+      {
+        "destination_path": "docs/STATION_TRANSFER_INTAKE_2026-10-06.md",
+        "destination_sha256": "c90229c33679088441078b22e452263897345c72ce8a88066963230f9cd811f2",
+        "destination_blob_sha1": "5b528eed07bcafcd04c96e8c9a33f6d5be64328b",
+        "size_bytes": 4468
+      },
+      {
+        "destination_path": "docs/STATION_TRANSFER_RUNTIME_2026-10-06.md",
+        "destination_sha256": "3ebea663598f0f20cba46a40304947de610614246e69287619af3db6c74944e0",
+        "destination_blob_sha1": "fef864811d4982d341affbb98550ddd4ad886481",
+        "size_bytes": 9491
+      },
+      {
+        "destination_path": "docs/fixtures/ojp-canary-2026-10-11.README.md",
+        "destination_sha256": "c23e18e3b392a2474a49409b8188a7d48ec51d0d8c80e8b1198f42095cba6608",
+        "destination_blob_sha1": "23bea1e67d7c6a9b2b29b0befc2a0caf5338b510",
+        "size_bytes": 943
+      },
+      {
+        "destination_path": "prototype-v0/README.md",
+        "destination_sha256": "fb35540eafce9080d221e382f030291d5bdb8849492021152d469a669b544948",
+        "destination_blob_sha1": "ba0722b3d3175e9b8a458fa38bb45c5dea235c1b",
+        "size_bytes": 41523
+      }
+    ],
+    "added_documentation": [
+      "docs/REPOSITORY_HISTORY.md"
+    ],
+    "removed_inputs": [
+      {
+        "previous_inventory_entry": {
+          "destination_path": "Transfer in station.zip",
+          "destination_sha256": "170cbc1648b12b8f6adf51200c7cef80b56726a522671327f48ee8c584c1bc22",
+          "destination_blob_sha1": "61372cb23aa04f7ca33ffdf8ce1bb2ee7a9c5f15",
+          "destination_mode": "100644",
+          "size_bytes": 9064865,
+          "base_blob_sha1": "61372cb23aa04f7ca33ffdf8ce1bb2ee7a9c5f15",
+          "disposition": "preserved-unchanged",
+          "reason": "Pre-existing repository-level work retained outside application import"
+        },
+        "reason": "Historical bulk input is recoverable from Git; active compiled indexes and maintained yearly feeds are retained unchanged.",
+        "recovery_commit_sha": "fe3366d65286e81d9beed8d65ca4fd0acba6817f",
+        "recovery_path": "Transfer in station.zip"
+      },
+      {
+        "previous_inventory_entry": {
+          "destination_path": "docs/fixtures/ojp-canary-2026-10-11.xml",
+          "destination_sha256": "380fc6480b9321402f11513155dc5c0a249222b2341b002fa7c9190f4c1971a7",
+          "destination_blob_sha1": "e85d4538a43e84b3286166f29e752e54629a9647",
+          "destination_mode": "100644",
+          "size_bytes": 438143,
+          "base_blob_sha1": "e85d4538a43e84b3286166f29e752e54629a9647",
+          "disposition": "preserved-unchanged",
+          "reason": "Pre-existing repository-level work retained outside application import"
+        },
+        "reason": "Remove a duplicate raw response; the byte-identical canonical fixture remains at prototype-v0/src/fixtures/ojp-live-2026-10-11/trip.xml.",
+        "recovery_commit_sha": "fe3366d65286e81d9beed8d65ca4fd0acba6817f",
+        "recovery_path": "docs/fixtures/ojp-canary-2026-10-11.xml"
+      }
+    ],
+    "entry_documents": {
+      "paths": [
+        "README.md",
+        "docs/PROJECT_STATE.md",
+        "docs/DECISIONS.md"
+      ],
+      "before": {
+        "files": 3,
+        "bytes": 203822,
+        "words": 25524,
+        "lines": 1248
+      },
+      "after": {
+        "files": 3,
+        "bytes": 19147,
+        "words": 2341,
+        "lines": 156
+      }
+    },
+    "application_readme": {
+      "before": {
+        "files": 1,
+        "bytes": 41523,
+        "words": 5408,
+        "lines": 200
+      },
+      "after": {
+        "files": 1,
+        "bytes": 7708,
+        "words": 885,
+        "lines": 89
+      }
+    },
+    "removed_redundant_bytes": 9503008,
+    "provenance": "Original source/destination import references, all source mappings, original base_blob_sha1 values, preservation artifacts, app code/tests/assets/config and runtime datasets remain unchanged. Current preserved-file hashes are updated only for the recorded documentation; deleted entries move here with original metadata and immutable recovery references.",
+    "verification": {
+      "status": "passed",
+      "installation": {
+        "command": "npm ci --ignore-scripts --no-audit --no-fund",
+        "directory": "prototype-v0",
+        "exit_code": 0,
+        "packages_added": 104,
+        "cache": "scratch-only; not committed"
+      },
+      "manifest": {
+        "command": "python3 docs/migrations/site-v118/verify_manifest.py",
+        "exit_code": 0,
+        "files": 702,
+        "application_files": 511
+      },
+      "formatting": {
+        "command": "npm run format:check",
+        "directory": "prototype-v0",
+        "exit_code": 0
+      },
+      "knip": {
+        "command": "npm run check:unused",
+        "directory": "prototype-v0",
+        "exit_code": 0
+      },
+      "diff_check": {
+        "command": "git diff --check",
+        "exit_code": 0
+      },
+      "inventory_metadata": "Independently verified Git blob SHA-1 and byte sizes for all 702 current entries; source mappings, source/import references, original base hashes and unaffected entries match the starting head.",
+      "markdown_links": {
+        "changed_markdown_files": 11,
+        "local_links_checked": 82,
+        "missing": 0,
+        "inbound_links_to_removed_summary_anchors": 0
+      },
+      "scope_and_recovery": "Exactly 14 intended repository paths change; README is the only changed application path. Removed inputs were checked against their immutable Git objects; the retained XML has the same bytes/hash. Independent review compared 103 retained runtime, transfer, fixture and preservation artifacts byte-for-byte.",
+      "limits": "No new local full JavaScript/Python suite, production build or live/browser acceptance run for this documentation-only change. Existing automatic CI will run after the GitHub push; migration-specific acceptance remains open."
+    },
+    "post_push_ci": {
+      "workflow": "Test and build",
+      "status": "Pending the automatic run for the enclosing cleanup commit; report externally without a second documentation-only push."
+    },
+    "remaining_review": "Detailed historical-report reconciliation, archived regression/preservation review and live/field acceptance remain open. The v121 target is still unimported."
   }
 }

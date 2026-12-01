@@ -4,6 +4,8 @@
 
 _Implementation deployed 6 October 2026; source, release and regression audit recorded 7 October 2026._
 
+**Repository cleanup, 1 December 2026:** The original ZIP is now retained in Git history; [recovery and checksums](REPOSITORY_HISTORY.md#original-station-transfer-zip) are documented below. Compiled runtime indexes are unchanged. This report otherwise records the original integration.
+
 ## Status and provenance
 
 **Fact:** The owner approved merging both branches and using the supplied transfer ZIP. GitHub confirms both PRs merged into `main` on 6 October:
@@ -26,7 +28,7 @@ All **214 application files** match the version-53 source: nine existing files c
 
 ## Data contract and import
 
-The input is the owner's already committed `Transfer in station.zip`. [The intake audit](STATION_TRANSFER_INTAKE_2026-10-06.md) records its original validation. The runtime asset preserves these source facts:
+The input is the owner's original `Transfer in station.zip`, now [recoverable from Git history](REPOSITORY_HISTORY.md#original-station-transfer-zip). [The intake audit](STATION_TRANSFER_INTAKE_2026-10-06.md) records its original validation. The runtime asset preserves these source facts:
 
 | Attribute | Value |
 |---|---|
@@ -44,10 +46,11 @@ The input is the owner's already committed `Transfer in station.zip`. [The intak
 The committed JSON is a reproducible, compressed runtime lookup required by the Worker, not an additional copy of the bulk CSV files. To regenerate from `prototype-v0/`:
 
 ```bash
-python3 scripts/import-station-transfers.py "../Transfer in station.zip"
+git show fe3366d65286e81d9beed8d65ca4fd0acba6817f:"Transfer in station.zip" > /tmp/station-transfers-20260930.zip
+python3 scripts/import-station-transfers.py /tmp/station-transfers-20260930.zip
 ```
 
-The full source ZIP remains available for future scoped integration. Route/trip/calendar-specific minimums, coordinated connections and stay-on-board semantics are **not** generalized into passenger transfer rules. Their correct application requires matching timetable identities and, where applicable, trips, calendars/exceptions and stop times from the same edition.
+The full source ZIP remains available in Git history for future scoped integration. Route/trip/calendar-specific minimums, coordinated connections and stay-on-board semantics are **not** generalized into passenger transfer rules. Their correct application requires matching timetable identities and, where applicable, trips, calendars/exceptions and stop times from the same edition.
 
 ## Runtime behavior and model
 

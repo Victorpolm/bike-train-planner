@@ -2,7 +2,7 @@
 
 ## Scope and authoritative references
 
-Part 1 imports the complete frozen application into `prototype-v0/` on one branch and one draft PR. It does not merge into `main`, publish a Site version, or change the deployed Site. Comprehensive validation and documentation reconciliation remain separate parts.
+Part 1 imports the complete frozen application into `prototype-v0/` on one branch and one draft PR. It does not merge into `main`, publish a Site version, or change the deployed Site. Later bounded follow-ups are recorded below. Configured CI now passes; migration-specific validation and detailed documentation reconciliation remain open.
 
 | Reference | Exact value |
 | --- | --- |
@@ -23,7 +23,7 @@ GitHub confirmed the application commit on `sync/site-v118` and draft PR #3 targ
 
 No previous v118 migration directory, branch, PR, or synchronization commit was found at intake. The inspected repository contained earlier narrow feature backports, including cycling preferences and explicit bicycle stop actions. Those are not evidence of a previous complete v118 import.
 
-The repository is the durable source of truth. Read root `AGENTS.md`, `README.md`, `docs/PROJECT_STATE.md`, and `docs/DECISIONS.md`; their historical application descriptions have deliberately not been reconciled in Part 1.
+The repository is the durable source of truth. Read root `AGENTS.md`, `README.md`, `docs/PROJECT_STATE.md`, and `docs/DECISIONS.md`; their descriptions were deliberately left unchanged in Part 1. The 1 December cleanup below supplies concise current summaries while retaining the earlier wording in Git.
 
 ## Imported application and mappings
 
@@ -55,7 +55,7 @@ Three imported runtime files contain narrow merges of GitHub-only bicycle-custod
 
 `prototype-v0/src/bicycleActionRouting.test.ts` is retained unchanged from GitHub. `prototype-v0/src/bicycleNavigationContinuity.test.ts` adds three focused checks for the preservation merge: a passenger prefix toward another bicycle, resumption after collection while retaining the other parked record, and Site legacy-pickup resumption without duplicate collection.
 
-Root data, workflows, instructions, tools, scripts, and existing documentation remain unchanged. In particular, retain `data/transfers/2026-20261125.json`, `2027-20261125.json`, and `index.json`; these are the latest GitHub refresh at the imported base and serve the application's remote transfer lookup.
+At the end of Part 1, root data, workflows, instructions, tools, scripts, and existing documentation remained unchanged. Subsequent tooling and documentation changes are recorded separately; the cleanup below changes only documentation and two redundant repository inputs. In particular, retain `data/transfers/2026-20261125.json`, `2027-20261125.json`, and `index.json`; these are the latest GitHub refresh at the imported base and serve the application's remote transfer lookup.
 
 ## Preserved GitHub work for review
 
@@ -117,7 +117,21 @@ No suppression or Knip configuration change is needed. All four files remain cla
 
 **Verification:** Locked dependency installation (`npm ci --ignore-scripts --no-audit --no-fund`, scratch cache) passed. Knip `6.39.0` (`npm run check:unused`) and `npm run format:check` pass. The four existing `passengerTickets`, `routingRevision`, `ticinoBicycleRules` and `streetMovement` test files pass all 28 tests. The updated manifest verifies all 703 inventoried files / 511 application files; `git diff --check` passes. No new local full-suite, Python, presentation, production-build or live/browser acceptance result is claimed.
 
-**CI handoff:** Push the enclosing commit once to the existing branch/PR and observe its automatic `Test and build` PR run. The run is pending at commit time. Report its URL, conclusion and next failing category, then stop before fixing another category. Do not rerun CI or make another documentation push solely to record its result.
+**Observed CI result:** The Knip correction was pushed as `8fa647a6a39ec5407f31fb3f1fc85ab407e76115`. [Automatic run #64](https://github.com/Victorpolm/bike-train-planner/actions/runs/46472972823) completed successfully. It was pending when that commit was written; this later observation records success without changing the original local checks. No next failing CI category was observed.
+
+## 1 December 2026 — current summaries and redundant-input cleanup
+
+**Intake:** the existing branch/PR started at `fe3366d65286e81d9beed8d65ca4fd0acba6817f`; `main` remains `07926e5e0f244893545f4aaa144cd4056e309eed`. [Automatic run #65](https://github.com/Victorpolm/bike-train-planner/actions/runs/46521222001) passed all configured gates. The read-only update planner added at that head pins v121 as the next target; no v121 application import has occurred.
+
+**Documentation:** root README, PROJECT_STATE and DECISIONS now contain **2,341 words**, reduced from **25,524**. The application README falls from **5,408 to 885 words** while retaining setup, checks, provider limits and data-maintenance instructions. AGENTS adds a rule to maintain concise current summaries. Full previous wording remains at the immutable intake commit; [repository history](../../REPOSITORY_HISTORY.md) provides recovery. Focused dated evidence and unresolved migration snapshots remain.
+
+**Two removals:** the **9,064,865-byte** original station-transfer ZIP is retained in Git history; the current application uses unchanged compiled indexes and yearly feeds. The **438,143-byte** documentation XML duplicated `prototype-v0/src/fixtures/ojp-live-2026-10-11/trip.xml` byte-for-byte; the canonical test fixture and capture provenance remain. References and rebuild commands now use the canonical fixture or historical ZIP recovery. No application code, runtime data, tests, configuration or preservation snapshot changed. Git history was not rewritten.
+
+**Inventory:** `documentation_cleanup` in the manifest records previous document hashes, the complete removed entries and their recovery commit, and the new history guide. Current destination hashes/sizes are recalculated for the changed documentation. Original source mappings/hashes, base hashes and import references are unchanged. The current verified inventory is **702 files / 511 application files**; the earlier 703-file results above retain their historical meaning. The planner's v118 baseline remains pinned to its original historical manifest.
+
+**Local verification:** the manifest verifier passes **702 files / 511 application files**; independent blob-hash/size checks pass for every entry. `npm run format:check`, `npm run check:unused` and `git diff --check` pass. All 82 local links in the 11 changed Markdown files resolve, with no inbound links to removed entry-document anchors. Independent review confirms active decisions/setup and compares 103 retained runtime/fixture/preservation artifacts byte-for-byte. Full application tests/build were not repeated locally for this documentation-only change. The automatic CI run for the enclosing cleanup commit will be observed after the single push; its result will be reported without a second documentation-only push.
+
+**Open work:** this cleanup does not complete the remaining preservation review, detailed-report reconciliation or live/field acceptance. Continue through the [bounded update workflow](../UPDATE_WORKFLOW.md); do not delete the GitHub preservation archive before its useful coverage is classified.
 
 ## Resume from GitHub
 
@@ -151,8 +165,8 @@ If source reacquisition is needed, request source repository access for the exac
 
 ## Part 2 — comprehensive validation and preservation review
 
-1. Refresh GitHub branch/PR and CI state, verify the committed manifest, and inspect any changes to `main` since the recorded base. The bounded follow-ups above resolve the two formatting failures and five Knip findings, recording all intentional source differences. Inspect the new automatic PR run for the Knip correction and bound the next task to its first demonstrated failing category before proceeding to other checks.
-2. Run `npm test`, `npm run format:check`, `npm run check:unused`, Python importer tests, every relevant presentation check, and the production build. Record exact failures and their causes; preserve source/runtime data and fixture provenance.
+1. Refresh GitHub branch/PR and CI state, verify the committed manifest, and inspect any changes to `main` since the recorded base. The bounded follow-ups above resolve the two formatting failures and five Knip findings, recording all intentional source differences. Runs #64 and #65 passed; inspect CI for the current commit and bound any correction to a demonstrated failing category.
+2. Confirm current verification evidence for `npm test`, `npm run format:check`, `npm run check:unused`, Python importer tests, relevant presentation checks and the production build. Configured gates passed in runs #64 and #65; rerun affected checks as changes require. Record failures and preserve source/runtime data and fixture provenance.
 3. Review all three runtime preservation merges and the retained GitHub-only test. Adapt the archived action/navigation callback checks to v118 and confirm that physical custody changes only after explicit confirmation, including resume and legacy-pickup cases.
 4. Review the remaining archived tests and the backport patch. Distinguish useful independent regressions from coverage already present and assertions superseded by later explicit Site decisions. Do not restore removed product controls solely to satisfy old wording.
 5. Exercise the frozen Zürich HB–Laax regressions and the routing, cycling acquisition, reservation/carriage, budgets, and cancellation paths affected in v118. Separate offline correctness from live-provider timing and permissions evidence.
@@ -161,6 +175,6 @@ If source reacquisition is needed, request source repository access for the exac
 
 ## Part 3 — documentation reconciliation and final review
 
-Reconcile root README, `docs/PROJECT_STATE.md`, `docs/DECISIONS.md`, the application README, relevant reports, experiments, CI descriptions, and source links against the frozen Site documentation and validated application. Preserve historical decisions and GitHub-only knowledge; record superseded choices explicitly. Review the excluded benchmark material selectively, without activating an OTP trial or treating archived evidence as a fresh run.
+The entry-document cleanup above supplies concise current root README, PROJECT_STATE, DECISIONS and application README summaries. Continue reconciliation of relevant detailed reports, experiments, CI descriptions and source links against the frozen Site documentation and validated application. Preserve historical decisions and GitHub-only knowledge; record superseded choices explicitly. Review the excluded benchmark material selectively, without activating an OTP trial or treating archived evidence as a fresh run.
 
 Finish with a reviewable account of imported behavior, validation evidence, intentional differences, and unresolved limits. Merging or changing the deployed Site requires the applicable later instruction; neither occurred in Part 1.
