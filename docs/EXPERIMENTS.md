@@ -1,5 +1,11 @@
 # Experiments and golden journeys
 
+## 2026-12-01 — checked cycling visibility and B441 exact-course recovery
+
+The frozen v122 client retained 151.098 km / 463 modelled minutes of cycling in two Zürich HB–Laax 13:45 searches, ready in 9.766/9.203 seconds despite optional-profile failures. These headless observations isolate the display defect; they do not measure browser painting.
+
+Actual-App/MapView checks cover visible comparison, desktop/phone map selection, complete geometry and stable selection during transit updates. Captured B441 golden journeys plus controlled failure/identity variants cover exact fallback recovery in allow-uncertain and confirmed-only modes, published course bans, later identity contradictions, refresh continuity and immediate removal of invalid published results. Exact Ilanz–Vella cases are 844127 at 14:34 (permission only after proof) and 844137 at 17:04 (published prohibition wins). Live post-publication evidence and final test counts are in the [release report](CYCLING_VISIBILITY_AND_B441_2026-12-01.md).
+
 ## 2026-12-01 — Zürich–Laax cycling requests and exact B81 evidence
 
 Two actual 13:45 Swiss searches reproduced v121's missing complete cycling path and unknown/confirmed variation for the same B81 Marcau section. Two changed-client repetitions retain the 144.590 km comparison and confirm both displayed B81 sections, subject to space. Deterministic Site cases cover cold/warm cycling readiness, the four-call proof budget, confirmed-only recovery, bans and reservation contenders. Both source versions test shared BRouter body ownership, queued cancellation/expiry, independent clients and delayed OJP evidence under parent cancellation. Main passes 810 tests and its build; Site passes 1,343 and its builds. Live timings remain uncontrolled observations, and interactive phone/browser acceptance is unverified. [Inputs, results, sources and limits](ZURICH_LAAX_RELIABILITY_2026-12-01.md).

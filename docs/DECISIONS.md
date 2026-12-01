@@ -1,5 +1,13 @@
 # Decisions
 
+## 1 December 2026 — visible cycling and strict fallback service evidence
+
+**Correction:** successful headless route acquisition did not prove that the user could see and select the path. Checked cycling must remain visibly selectable even above the riding limit, with an explicit full-route map action. Recommendation constraints and Commuter's two-card limit stay intact.
+
+**Decision implemented on the Site:** retain structured fallback course identity and obtain permission only after a unique exact-service/section match of dated operator, course, stops and times. Preserve raw evidence, bans and reservation/capacity conditions; invalidate old visible results when later restrictions arrive. A later omission cannot resurrect revoked permission or erase a newer explicit allowance.
+
+**Source precedence:** four reviewed weekday courses from the 2026 official B441 timetable receive a narrow published prohibition for exactly matched Ilanz–Vella sections during 1–12 December. A positive API bicycle-filter match does not repeal that explicit restriction. Keep the disagreement visible and require a new review for successor timetable coverage. No general B441 allowance is inferred. Main retains the complete incremental Site patch and compatible map-fit backport; unrelated application synchronization stays separate. [Evidence and scope](CYCLING_VISIBILITY_AND_B441_2026-12-01.md).
+
 ## 1 December 2026 — coordinate cycling requests and preserve selected-section proof budget
 
 **Evidence:** identical Zürich–Laax searches exhausted the four-call bicycle budget on later unselected full B81 departures before a cold cycling finish was ready; the warm repeat instead checked and confirmed the same Marcau section. Overlapping cycling requests also encountered BRouter's oldest-worker interruption, while an identical isolated request succeeded.

@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-01T14:03:52.351Z",
+  "status": "passed",
+  "client": "Final actual TypeScript client imported from reroute-site/.sites-checkout",
+  "sources": {
+    "initialOjp": "Injected HTTP 502, no upstream request",
+    "fallback": {
+      "kind": "captured",
+      "file": "b441-search-ch.json",
+      "sha256": "6d1b26d79e4df21d77355acaeda7fbc106f34c9795410830487e40088d4637bd"
+    },
+    "proof": {
+      "kind": "live",
+      "endpoint": "https://bike-train-prototype-victorpolm.tim-gehrunge-2308.chatgpt.site/api/ojp/connections"
+    },
+    "prohibition": {
+      "kind": "reviewed published timetable rule in actual client",
+      "url": "https://widgets.oev-info.ch/publikation/jahresfpl/90.441.pdf"
+    }
+  },
+  "liveRequests": [
+    {
+      "source": "live",
+      "departure": "2026-12-01T13:34:00.000Z",
+      "status": 200,
+      "elapsedMs": 9899,
+      "providerChecked": "2026-12-01T14:03:57.604Z",
+      "courseNumbers": [
+        "844127",
+        "844131",
+        "844135",
+        "844137"
+      ]
+    },
+    {
+      "source": "live",
+      "departure": "2026-12-01T16:04:00.000Z",
+      "status": 200,
+      "elapsedMs": 2466,
+      "providerChecked": "2026-12-01T14:04:02.518Z",
+      "courseNumbers": [
+        "844137",
+        "844139",
+        "844141",
+        "844143"
+      ]
+    }
+  ],
+  "positive": {
+    "course": "844127",
+    "scheduledDeparture": "2026-12-01T13:34:00.000Z",
+    "clientAttempts": 2,
+    "capturedFallbackReads": 1,
+    "initialUnknownWasDisplayed": true,
+    "finalPermission": "confirmed",
+    "liveCourseIdentity": "844127",
+    "capturedCourseIdentity": "844127",
+    "evidenceBasis": "ojp-filter",
+    "evidenceChecked": "2026-12-01T14:03:57.604Z",
+    "reservation": "not-required",
+    "subjectToSpace": true,
+    "actualSpaceAvailability": "unknown",
+    "evidenceOperationsUsed": 2,
+    "evidenceOperationsLimit": 4,
+    "totalAcquisitionOperations": 5
+  },
+  "prohibition": {
+    "course": "844137",
+    "returned": true,
+    "liveRawPermission": "allowed",
+    "liveRawBasis": "ojp-filter",
+    "effectivePermission": "prohibited",
+    "permissionSource": "https://widgets.oev-info.ch/publikation/jahresfpl/90.441.pdf",
+    "statusReason": "published-timetable-prohibited"
+  },
+  "failures": []
+}

@@ -1,0 +1,313 @@
+{
+  "schema": "bike-train-bugfix-evidence-v1",
+  "reviewDate": "2026-12-01",
+  "timeZone": "Europe/Zurich",
+  "baselineSiteVersion": 122,
+  "baselineSiteCommit": "a70f7c9b8a421800b89316845056229dbb204bd3",
+  "mainBaselineCommit": "02ca7b31c8cb938170088e84736d4b14579cfe48",
+  "interpretation": "Headless route availability does not establish browser visibility. Optional BRouter failure retained the checked primary route. Display correction and exact fallback proof are separate changes.",
+  "baselineLiveObservations": [
+    {
+      "jobId": "zurich-laax-1345-first",
+      "sourceCommit": "a70f7c9b8a421800b89316845056229dbb204bd3",
+      "capturedAt": "2026-12-01T13:42:25.141Z",
+      "input": {
+        "id": "zurich-laax-1345-first",
+        "from": {
+          "lat": 47.3781762,
+          "lon": 8.54021154,
+          "label": "Zürich HB",
+          "stopId": "8503000",
+          "kind": "train"
+        },
+        "to": {
+          "label": "Laax GR, posta",
+          "stopId": "8509786",
+          "lat": 46.806492,
+          "lon": 9.258086,
+          "kind": "bus"
+        },
+        "start": "2026-12-01T13:45:00+01:00",
+        "mode": "baseline",
+        "options": {
+          "cyclingPosition": "anywhere",
+          "takeBikeOnTransit": true,
+          "maxWalkingMinutes": "unlimited",
+          "maxCyclingTransfers": 2,
+          "maxBikeMinutes": 30,
+          "maxAccessMinutes": 30,
+          "maxEgressMinutes": 30,
+          "maxIntermediateMinutes": 30,
+          "maxBoardings": 4,
+          "horizonMinutes": 1440,
+          "boardingMinutes": 3,
+          "extraTimeMinutes": 60,
+          "endpointPreference": "none",
+          "busPreference": "include-unknown",
+          "hills": {
+            "mode": "none",
+            "maxUphillPercent": 6,
+            "extraMinutes": 15
+          },
+          "climbOptimization": false,
+          "cyclingPace": {
+            "flatSpeedKmh": 25,
+            "electricAssist": false
+          },
+          "cyclingRoutePreference": "simplest",
+          "bicycleScope": "allow-uncertain",
+          "objectives": [
+            "fastest",
+            "less-effort"
+          ],
+          "bicycleAtOrigin": true,
+          "recommendationStyle": "commuter"
+        },
+        "acquisitionDepth": "initial"
+      },
+      "inputSha256": "a6245c599687cd78496ae1a7ad34d3c18c45ae85e51aefd80c07399b00425ad3",
+      "captureSha256": "9e391903caa7c07efcc1f78bf24b45d43ae03be149e8a587c787c0bacac0c5cc",
+      "measured": {
+        "planWallMs": 46953.689469000004,
+        "firstResultMs": 3170.9888570000003,
+        "firstTransitMs": 3170.3709930000005,
+        "firstBikeOnlyMs": 9765.777155000002,
+        "firstRetainedMixedMs": 14251.134407,
+        "firstDisplayedMixedMs": 16362.999184999999,
+        "requests": 19,
+        "requestErrors": 1,
+        "cumulativeBatchRequests": 19,
+        "stillPendingAfterAbort": 0
+      },
+      "bikeOnly": {
+        "status": "ready",
+        "result": {
+          "distanceKm": 151.098,
+          "minutes": 463,
+          "departure": "2026-12-01T12:45:00.000Z",
+          "arrival": "2026-12-01T20:28:00.000Z",
+          "outsideTimeWindow": false,
+          "routeCount": 1
+        }
+      }
+    },
+    {
+      "jobId": "zurich-laax-1345-repeat",
+      "sourceCommit": "a70f7c9b8a421800b89316845056229dbb204bd3",
+      "capturedAt": "2026-12-01T13:43:12.366Z",
+      "input": {
+        "id": "zurich-laax-1345-repeat",
+        "from": {
+          "lat": 47.3781762,
+          "lon": 8.54021154,
+          "label": "Zürich HB",
+          "stopId": "8503000",
+          "kind": "train"
+        },
+        "to": {
+          "label": "Laax GR, posta",
+          "stopId": "8509786",
+          "lat": 46.806492,
+          "lon": 9.258086,
+          "kind": "bus"
+        },
+        "start": "2026-12-01T13:45:00+01:00",
+        "mode": "baseline",
+        "options": {
+          "cyclingPosition": "anywhere",
+          "takeBikeOnTransit": true,
+          "maxWalkingMinutes": "unlimited",
+          "maxCyclingTransfers": 2,
+          "maxBikeMinutes": 30,
+          "maxAccessMinutes": 30,
+          "maxEgressMinutes": 30,
+          "maxIntermediateMinutes": 30,
+          "maxBoardings": 4,
+          "horizonMinutes": 1440,
+          "boardingMinutes": 3,
+          "extraTimeMinutes": 60,
+          "endpointPreference": "none",
+          "busPreference": "include-unknown",
+          "hills": {
+            "mode": "none",
+            "maxUphillPercent": 6,
+            "extraMinutes": 15
+          },
+          "climbOptimization": false,
+          "cyclingPace": {
+            "flatSpeedKmh": 25,
+            "electricAssist": false
+          },
+          "cyclingRoutePreference": "simplest",
+          "bicycleScope": "allow-uncertain",
+          "objectives": [
+            "fastest",
+            "less-effort"
+          ],
+          "bicycleAtOrigin": true,
+          "recommendationStyle": "commuter"
+        },
+        "acquisitionDepth": "initial"
+      },
+      "inputSha256": "df11e3b482fc0a9b3793426409decf344baf16c8ce61c536d620e61773fb86d5",
+      "captureSha256": "31aa5804effb26be4ebfef900cf78fca5d852d3318ed4a3408dc8cd4176496f7",
+      "measured": {
+        "planWallMs": 34952.232334,
+        "firstResultMs": 8189.6674490000005,
+        "firstTransitMs": 8189.481132999994,
+        "firstBikeOnlyMs": 9202.718091000002,
+        "firstRetainedMixedMs": 8214.537651000006,
+        "firstDisplayedMixedMs": 8214.689996000001,
+        "requests": 11,
+        "requestErrors": 1,
+        "cumulativeBatchRequests": 30,
+        "stillPendingAfterAbort": 0
+      },
+      "bikeOnly": {
+        "status": "ready",
+        "result": {
+          "distanceKm": 151.098,
+          "minutes": 463,
+          "departure": "2026-12-01T12:45:00.000Z",
+          "arrival": "2026-12-01T20:28:00.000Z",
+          "outsideTimeWindow": false,
+          "routeCount": 1
+        }
+      }
+    }
+  ],
+  "b441CapturesSha256": {
+    "b441-live.json": "2e785d34d775459934290093b91f0bcc2f3b7aa700d0b8d36bc394e63ea2bd0a",
+    "b441-details-live.json": "bfaa4e52f69cb5d9c6d63d43cab832bcd06dfb2c49b21810271e4b13e0807b5b",
+    "b441-search-ch.json": "6d1b26d79e4df21d77355acaeda7fbc106f34c9795410830487e40088d4637bd"
+  },
+  "b441RegressionFixtures": [
+    "src/fixtures/b441-bicycle-verification-2026-12-01.json",
+    "src/fixtures/postbus-b441-prohibited-2026-12-01.json"
+  ],
+  "b441Cases": [
+    {
+      "course": "844127",
+      "from": "Ilanz, Bahnhof/Post",
+      "to": "Vella, posta",
+      "departureSwiss": "2026-12-01T14:34",
+      "expected": "confirmed only after exact proof; subject to space; actual availability unknown"
+    },
+    {
+      "course": "844137",
+      "from": "Ilanz, Bahnhof/Post",
+      "to": "Vella, posta",
+      "departureSwiss": "2026-12-01T17:04",
+      "expected": "published timetable prohibition overrides positive OJP filter"
+    }
+  ],
+  "controlledFaults": [
+    "Initial OJP 502 followed by captured search.ch fallback",
+    "Wrong/missing/ambiguous course, operator, dates, stops and times",
+    "Contradictory later identity, fresh permission and subsequent omissions",
+    "Ban after publication before reranking completes"
+  ],
+  "verification": {
+    "siteTests": 1402,
+    "siteFailures": 0,
+    "mainTests": 810,
+    "presentation": {
+      "panels": 28,
+      "handlerChecks": 13,
+      "mapChecks": 5,
+      "status": "passed",
+      "map": "actual-draw-function-with-recording-adapter",
+      "browserInteraction": "not-tested"
+    },
+    "sourceMonitor": {
+      "on": "2026-12-01",
+      "uniqueUrls": 48,
+      "assertions": 52,
+      "counts": {
+        "current": 22,
+        "reviewDue": 26,
+        "expired": 0
+      },
+      "validationErrors": []
+    },
+    "browser": "not verified: managed preview relay unavailable",
+    "productionBuild": "Passed in the Site source workflow before committing and packaging the exact published source."
+  },
+  "changedSourceSha256": {
+    "public/data-source-register.html": "c6830d15b58947f7508b4f3d4442052d581eb6fceb1f06f80935e94a523f7b3c",
+    "public/data-source-register.json": "525e27de4450ebed00a8aebb42c55eb5b3e17eb0cb83da0f80ed70f1e742efbd",
+    "scripts/check-commuter-presentation.mjs": "7bfa8160f4c9f11d8d85491f9e79a6749a3783b81fb55c60de934ca603a475af",
+    "src/App.tsx": "9ba39f98d723701bbc06036d17bf1b429df04de21b43048a7b249722d0b87612",
+    "src/MapView.tsx": "42393cfaf8cdaa8ce55aa43750a34815e5d4c9b0ca75080c332567bcbcb68f87",
+    "src/api.ts": "ad99583737dc828abfcee41bd257e08754f02ba73fe04cd03e9b35a2d4b7f242",
+    "src/b441BicycleVerification.test.ts": "7150dda9065643d439264f08f3c71f0206e6450f9a7115c65fa814858bbc1ab7",
+    "src/bicycleFallbackScheduling.test.ts": "d593d88c06ce5fb18247677e07791d47f0eab7054aafc833a06c9a510a09dce1",
+    "src/bicyclePermission.ts": "afc4fc1531e384c36b4f9376c3a426f1e78abe9e3ca94c34aabf506c9340fcc3",
+    "src/bicycleStatus.ts": "68a55f79567a903ef640c0286cbecba0c13244651680913cc8426378e5d17f2a",
+    "src/fixtures/b441-bicycle-verification-2026-12-01.json": "05292b1ad0456c2f7a37439436b624d00e1b2087b953d8a1ea0b57d202750e92",
+    "src/fixtures/postbus-b441-prohibited-2026-12-01.json": "d89a8be997be69562552c418f64898e3b09780ea45a7203f7c5a0aa8ee3f9b4f",
+    "src/itinerary.ts": "825b1e80914fe89de435af8c39e643825a7c5faf918d4484faeca7fe815534ad",
+    "src/monitoredSources.ts": "87e7f16c4adcd502f6b4b9038d9578cebe480cff09c2e7886223510ca811ed98",
+    "src/ojp.ts": "b7756a9383217f8f4b1f9a7b31d842207ceced386783abd945eddfb274986248",
+    "src/ojpClient.ts": "39d43a004b63b6105984b51524ca20af8b1df5990604a6faa1732c7c46795869",
+    "src/operatorBicycleRules.ts": "9ac76608ed6f370d35b8031d406953e252472bc810b25c873aa223568391d7ab",
+    "src/operatorIdentity.ts": "062d03ef0c737a86f567f96669a9a8c2b157d40293db6129b14df4e2d380b414",
+    "src/postbusTimetableRules.test.ts": "c4864d0732332c3444361b9c051d7572f289081bf3f86c175821d31ba5601d45",
+    "src/postbusTimetableRules.ts": "8a34993256dcc807c29d466e6e17cf81aa731ce5f58c3529cb22a24b0b46f3c7",
+    "src/realtimeService.ts": "73c3e8c330bbb10d0942e2a4df1e746f2870f3deaf763f99beb74296b1682865",
+    "src/routing.ts": "429c553a0d0509ff616db8fe21fd838117f6d596f39ac108ec9be6b3fecc6e67",
+    "src/routingEvidenceSnapshot.test.ts": "1a5679b1d26a17a29744212c6f1bb8c8834dfd7e0669bfe7c5bc9fe396c29c95",
+    "src/routingEvidenceSnapshot.ts": "36d566c2df74026ceee52f1242020ce7969c248c6fd2e7894ce21d5eeda2e4e3",
+    "src/searchTimetable.ts": "f03d23044c0efe6eb868bdeca6703d73592c6fc5f535e4335f3d773c738aae61",
+    "src/styles.css": "b59f5693f86e4cedbecfc49f4eb8d3811ff1279a11e889ae1ed90de480ddee57",
+    "src/timetable.ts": "319e0403b528014b1a0d14130d1b6ce6d16939905c85857daa9b9f04201a8c2c"
+  },
+  "publication": {
+    "version": 123,
+    "sourceCommit": "7feca29d3f59f72edb6ea1c9f1de3a38d91a4c50",
+    "deploymentId": "appgdep_6b0ed3a9bdd88191b51e2e9d67754093",
+    "publishedAt": "2026-12-01T14:03:40.120981+00:00",
+    "audience": "owner-only",
+    "archiveSha256": "1afaf0ae63b867d8f7ba03fc0d806a2a616fdf093986b2c17494a53beb2c480b",
+    "patchPath": "docs/patches/site-v122-to-v123-cycling-b441.patch",
+    "patchSha256": "407ae04aa0d606f2a35bd4370fd758aafec985cbbfc30f3b5d45a3ab067f03e3",
+    "patchCheck": "passed against exact clean Site v122 source"
+  },
+  "postDeployment": {
+    "status": "passed",
+    "checkedAt": "2026-12-01T14:03:52.351Z",
+    "capture": "postdeployment.json",
+    "sha256": "e53d01790409f59df0320023b9fbb301bb0b9feb1dc5911b003650ef599ecbab",
+    "liveRequests": 2,
+    "injectedInitialOutage": true,
+    "fallbackSource": "captured search.ch response",
+    "exactSectionEvidence": "live deployed OJP server",
+    "positive": {
+      "course": "844127",
+      "scheduledDeparture": "2026-12-01T13:34:00.000Z",
+      "clientAttempts": 2,
+      "capturedFallbackReads": 1,
+      "initialUnknownWasDisplayed": true,
+      "finalPermission": "confirmed",
+      "liveCourseIdentity": "844127",
+      "capturedCourseIdentity": "844127",
+      "evidenceBasis": "ojp-filter",
+      "evidenceChecked": "2026-12-01T14:03:57.604Z",
+      "reservation": "not-required",
+      "subjectToSpace": true,
+      "actualSpaceAvailability": "unknown",
+      "evidenceOperationsUsed": 2,
+      "evidenceOperationsLimit": 4,
+      "totalAcquisitionOperations": 5
+    },
+    "prohibition": {
+      "course": "844137",
+      "returned": true,
+      "liveRawPermission": "allowed",
+      "liveRawBasis": "ojp-filter",
+      "effectivePermission": "prohibited",
+      "permissionSource": "https://widgets.oev-info.ch/publikation/jahresfpl/90.441.pdf",
+      "statusReason": "published-timetable-prohibited"
+    }
+  }
+}

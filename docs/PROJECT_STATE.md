@@ -1,5 +1,15 @@
 # Re.route — project state
 
+## 1 December 2026 — cycling visibility and B441 fallback follow-up
+
+**Published:** owner-private Site **v123**, source `7feca29d3f59f72edb6ea1c9f1de3a38d91a4c50`, at 15:03:40 Europe/Zurich. All 1,402 Site tests, 810 main tests and production builds pass. Post-publication live proof confirms course 844127 and the published-ban override for 844137.
+
+**Observed:** the user still could not see the cycling path after v122. Two fresh headless searches retained it, but Commuter put the checked comparison inside a closed disclosure. OJP acquisition failure could also strand search.ch B441 journeys without an investigable service identity.
+
+**Changed on the Site:** checked cycling has a visible row, full-route map action and selection-aware map fitting. The exact selected fallback course can obtain dated section proof within the existing investigation allowance. Permission, reservations and actual bicycle space remain separate. The official 2026 timetable supplies four tightly matched weekday B441 prohibitions through 12 December; 14:34 course 844127 can be confirmed, while 17:04 course 844137 remains prohibited despite the positive API filter.
+
+**Repository boundary:** main has the compatible one-line map-fit correction plus the complete incremental Site source patch and evidence. The newer official identity and selected-investigation pipeline remains in the Site source; full application import is still the separate draft PR #3. The report records publication and verification without claiming browser/phone acceptance or inventing the user's unspecified B441 journey. [Full record](CYCLING_VISIBILITY_AND_B441_2026-12-01.md).
+
 ## 1 December 2026 — Zürich–Laax cycling and B81 reliability
 
 **Published:** owner-private Site **v122**, source `a70f7c9b8a421800b89316845056229dbb204bd3`, at 14:01:48 Europe/Zurich. The matching source/build publication succeeded.

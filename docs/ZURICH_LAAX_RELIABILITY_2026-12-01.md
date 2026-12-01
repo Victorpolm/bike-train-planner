@@ -1,5 +1,7 @@
 # Zürich–Laax cycling and B81 reliability — 1 December 2026
 
+**Follow-up correction, 1 December:** the user still could not see the cycling path. The observations below established headless route availability, not usable browser presentation. The subsequent [cycling visibility and B441 follow-up](CYCLING_VISIBILITY_AND_B441_2026-12-01.md) fixes the hidden comparison and a separate fallback-evidence gap.
+
 ## Reproduction and established causes
 
 The reported input was reproduced twice with Zürich HB (`8503000`) → Laax GR, posta (`8509786`), **1 December 2026, 13:45 Europe/Zurich**, the current Commuter preset, 30 minutes of riding, unlimited walking and unknown bicycle permissions included. The frozen baseline is private Site v121, `610b68d1659ab50aa4c4559a7fe59969dbe8326e`. The user's exact form selections were not supplied; these are the established default settings and the endpoints used in the preceding Zürich–Laax investigations.

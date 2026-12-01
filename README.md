@@ -1,5 +1,7 @@
 # Re.route — Bike + Train Journey Planner
 
+**1 December — cycling visibility and B441 follow-up.** The Site now keeps checked cycling visibly selectable with **View cycling map** and recovers exact dated B441 evidence after a timetable fallback. Explicit published B441 course prohibitions override conflicting positive filter matches. Main contains the compatible map-fit correction, the complete incremental Site patch, and durable evidence; it does not silently replace the older application. [Findings, regression journeys and release receipt](docs/CYCLING_VISIBILITY_AND_B441_2026-12-01.md).
+
 **1 December — Zürich–Laax cycling and B81 reliability.** The Site coordinates BRouter requests and checks the selected Commuter journeys before spending its bicycle-evidence budget on later departures. Two repeated searches retain the full cycling path and confirm the same B81 sections. Main includes compatible request-coordination and deadline fixes, preserving its older application; full Site synchronization remains separate. [Evidence, tests and release record](docs/ZURICH_LAAX_RELIABILITY_2026-12-01.md).
 
 **26 November — explicit bicycle actions at stops.** Bicycle status stays unchanged by default. Intermediate stops offer **Keep current status**, **Pick up a bike** and **Leave a bike**; the planner updates walking/cycling, public-transport eligibility and bicycle charges on the relevant sections. [Behaviour, model and regression journeys](docs/BICYCLE_STOP_ACTIONS_2026-11-26.md).

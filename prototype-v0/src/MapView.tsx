@@ -1048,6 +1048,7 @@ export default function MapView({
       destination?.lon,
       ...waypoints.flatMap((w) => [w.id, w.place.lat, w.place.lon]),
       selectedJourney?.id ?? `bike-only:${cycling?.routes?.map((r) => r.id).join("|") ?? ""}`,
+      bikeOnlySelected,
     ].join("|");
     if (bounds.isValid() && fittedRef.current !== fitKey) {
       visibleBoundsRef.current = bounds;
