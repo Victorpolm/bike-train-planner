@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "feeds": [
     {
       "year": 2026,
-      "edition": "20261128",
-      "file": "2026-20261128.json",
-      "sha256": "aeca916deba26ead206c6e74db77e12a9c1b518cf43ea2a3b8b3e00333dd47f2",
-      "bytes": 1747379,
+      "edition": "20261202",
+      "file": "2026-20261202.json",
+      "sha256": "37208e5df33c4f895bab4c3d1f30ea718138a0a6f422c59fe7298efca94f5ff8",
+      "bytes": 1746611,
       "validFrom": "2025-12-14",
       "validThrough": "2026-12-12",
-      "source": "https://data.opentransportdata.swiss/dataset/3d2c18f9-9ef1-463f-a249-5c67604efd74/resource/f45a5a2c-2f09-4bdb-adf0-28a1370e2b49/download/gtfs_fp2026_20261128.zip"
+      "source": "https://data.opentransportdata.swiss/dataset/3d2c18f9-9ef1-463f-a249-5c67604efd74/resource/f93acb8c-f088-4063-9320-58bd56c84179/download/gtfs_fp2026_20261202.zip"
     },
     {
       "year": 2027,
-      "edition": "20261129",
-      "file": "2027-20261129.json",
-      "sha256": "f3364d5b63aec1e0c2b61e4ccba0662fbea46868416e15a595e658dfd73e346c",
-      "bytes": 1619514,
+      "edition": "20261202",
+      "file": "2027-20261202.json",
+      "sha256": "f6eb17a47bbb06a973a5ed2669c2f8b5d1f65a2727023f8451cd98a4fbb6aaa7",
+      "bytes": 1621498,
       "validFrom": "2026-12-13",
       "validThrough": "2027-12-11",
-      "source": "https://data.opentransportdata.swiss/dataset/10155d9d-5625-43a4-988c-88a69b3874ac/resource/022b4fd0-9f4a-47cb-aa88-af4d71f5ce94/download/gtfs_fp2027_20261129.zip"
+      "source": "https://data.opentransportdata.swiss/dataset/10155d9d-5625-43a4-988c-88a69b3874ac/resource/e93d2bc1-9f11-44dc-a159-fe303112879d/download/gtfs_fp2027_20261202.zip"
     }
   ]
 }
